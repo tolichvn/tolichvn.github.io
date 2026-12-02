@@ -26,13 +26,22 @@
   function seasonOf(m) { return m >= 2 && m <= 4 ? 0 : m >= 5 && m <= 7 ? 1 : m >= 8 && m <= 10 ? 2 : 3; }
 
   /* Tranh theo mùa: dùng ảnh trong assets/art nếu có */
-  function setArt(img, m) { if (!img) return; var s = SEASON[seasonOf(m)]; var src = (window.TL_ART != null ? window.TL_ART : "assets/art/") + s + ".webp"; if (img.getAttribute("src") !== src) img.setAttribute("src", src); img.alt = "Tranh đồng quê " + ["mùa xuân", "mùa hạ", "mùa thu", "mùa đông"][seasonOf(m)]; }
+  /* Mỗi tuần một tranh (w00–w51); thiếu tranh tuần thì dùng tranh theo mùa */
+  function setArt(img, m, d, y) {
+    if (!img) return;
+    var base = window.TL_ART != null ? window.TL_ART : "assets/art/", season = base + SEASON[seasonOf(m)] + ".webp", src = season;
+    if (d && y && window.TL_WEEKS) { var w = Math.min(51, Math.floor((L.jdFromDate(d, m, y) - L.jdFromDate(1, 1, y)) / 7)); if (window.TL_WEEKS.indexOf(w) >= 0) src = base + "w" + (w < 10 ? "0" : "") + w + ".webp"; }
+    img.onerror = function () { if (img.getAttribute("src") !== season) img.setAttribute("src", season); else img.style.visibility = "hidden"; };
+    img.style.visibility = "";
+    if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    img.alt = "Tranh kiểu Đông Hồ, " + ["mùa xuân", "mùa hạ", "mùa thu", "mùa đông"][seasonOf(m)];
+  }
 
   /* ---------- Tờ lịch ---------- */
   function renderSheet(root, s) {
     var I = L.dayInfo(s.d, s.m, s.y), Lu = I.lunar, f = L.festivals(s.d, s.m, s.y, Lu), sheet = $(".sheet", root);
     sheet.className = "sheet" + (I.dow === 6 ? " sat" : "") + (I.dow === 0 ? " sun" : "") + (f.length ? " holiday" : "");
-    setArt($(".sheet-art", root), s.m);
+    setArt($(".sheet-art", root), s.m, s.d, s.y);
     txt($("[data-f=my]", root), "Tháng " + s.m + " · " + s.y);
     txt($("[data-f=day]", root), s.d);
     txt($("[data-f=wd]", root), L.WD[I.dow]);
@@ -43,6 +52,7 @@
     txt($("[data-f=cmonth]", root), I.month);
     txt($("[data-f=cyear]", root), I.year);
     txt($("[data-f=term]", root), I.term);
+    var G = L.dayGod(Lu.m, I.dayChi); txt($("[data-f=god]", root), G.name + (G.good ? " · hoàng đạo" : " · hắc đạo"));
     txt($("[data-f=say]", root), "“" + SAYINGS[I.jd % SAYINGS.length] + "”");
     return I;
   }
@@ -167,7 +177,6 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initToday(); initHours(); initCountdown(); initConverter(); markToday();
-    $$("img.sheet-art,[data-art]").forEach(function (img) { img.addEventListener("error", function () { img.style.visibility = "hidden"; }); });
   });
   window.ToLich = { nowVN: nowVN, setArt: setArt };
 })();

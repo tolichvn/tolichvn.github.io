@@ -100,6 +100,10 @@
       hd: HD[dch % 6]
     };
   }
+  /* 12 thần trực ngày (Thanh Long, Minh Đường... ) — ngày hoàng đạo / hắc đạo theo tháng âm */
+  var THAN = ["Thanh Long", "Minh Đường", "Thiên Hình", "Chu Tước", "Kim Quỹ", "Kim Đường", "Bạch Hổ", "Ngọc Đường", "Thiên Lao", "Huyền Vũ", "Tư Mệnh", "Câu Trận"];
+  var THAN_HD = [1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0];
+  function dayGod(lm, dayChi) { var i = ((dayChi - ((lm - 1) % 6) * 2) % 12 + 12) % 12; return { name: THAN[i], good: !!THAN_HD[i] }; }
   function hourIndex(h) { return INT((h + 1) / 2) % 12; }
   function hourName(dayCan, i) { return CAN[((dayCan % 5) * 2 + i) % 10] + " " + CHI[i]; }
   function hourRange(i) { function two(n) { return (n < 10 ? "0" : "") + n; } return two((i * 2 + 23) % 24) + ":00–" + two((i * 2 + 1) % 24) + ":00"; }
@@ -122,7 +126,7 @@
     TZ: TZ, jdFromDate: jdFromDate, jdToDate: jdToDate, solar2lunar: solar2lunar, lunar2solar: lunar2solar,
     leapMonthOf: leapMonthOf, monthLength: monthLength, dayInfo: dayInfo, yearCanChi: yearCanChi,
     hourIndex: hourIndex, hourName: hourName, hourRange: hourRange, goodHours: goodHours,
-    festivals: festivals, tetOf: tetOf,
+    festivals: festivals, tetOf: tetOf, dayGod: dayGod, THAN: THAN,
     CAN: CAN, CHI: CHI, GIAP: GIAP, TERMS: TERMS, TRUC: TRUC, HD: HD, WD: WD, LM: LM
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Lunar = api;
