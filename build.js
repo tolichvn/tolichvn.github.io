@@ -316,7 +316,7 @@ MONTHS.forEach(({ m, y }, idx) => {
     [`Tháng ${m}/${y} có ngày lễ nào?`, fests.length ? fests.join(", ") + "." : "Tháng này không có ngày lễ, Tết lớn."],
   ];
   const body = `<div class="cols"><div class="stack">
-<section class="card"><div class="mhead">${prev ? `<a class="btn" href="${monthSlug(prev.m, prev.y)}">‹ Tháng ${prev.m}</a>` : "<span></span>"}<h2>Tháng ${m}/${y}</h2>${next ? `<a class="btn" href="${monthSlug(next.m, next.y)}">Tháng ${next.m} ›</a>` : "<span></span>"}</div>${monthGrid(m, y)}<p class="note" style="margin:8px 0 0">Số nhỏ là ngày âm lịch; số đỏ là mùng 1 âm, chấm đỏ là ngày lễ.</p></section>
+<section class="card"><div class="mhead">${prev ? `<a class="btn" href="${monthSlug(prev.m, prev.y)}">‹ Tháng ${prev.m}</a>` : "<span></span>"}<h2>Tháng ${m}/${y}</h2>${next ? `<a class="btn" href="${monthSlug(next.m, next.y)}">Tháng ${next.m} ›</a>` : "<span></span>"}</div>${monthGrid(m, y)}<p class="note" style="margin:8px 0 0">Số nhỏ là ngày âm lịch, số nhỏ màu đỏ là mùng 1. Ngày lễ và chủ nhật in số đỏ.</p></section>
 <section class="card prose"><h2>Tổng quan tháng ${m}/${y}</h2><p>${intro}</p>
 ${firsts.length ? `<p>Các ngày cúng lễ trong tháng: ${firsts.join("; ")}.</p>` : ""}
 ${terms.length ? `<p>Tiết khí đổi trong tháng: ${terms.join(", ")}.</p>` : ""}

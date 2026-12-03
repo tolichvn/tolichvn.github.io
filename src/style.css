@@ -64,15 +64,17 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,6vw,3rem);l
 .wd{font-family:var(--display);font-weight:700;font-size:2rem;color:var(--day)}
 .fest{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font-weight:600;font-size:.82rem;padding:3px 10px;border-radius:4px}
 .fest:empty{display:none}
-.lunar{display:grid;grid-template-columns:.8fr 1.2fr;border-top:2px solid var(--day);margin-top:14px;text-align:left}
-.lunar>div{padding:12px 4px 0 0}
-.lunar>div+div{border-left:1px solid var(--line);padding-left:14px}
+.lunar{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--day);margin-top:14px;text-align:left}
+.lunar>div{padding:12px 14px 0;min-width:0}
+.lunar>div:first-child{text-align:center;padding-left:0;display:flex;flex-direction:column;justify-content:center}
+.lunar>div+div{border-left:1px solid var(--line);padding-right:0}
 .lab{font-size:.84rem;font-weight:600;color:var(--muted)}
 .lday{font-family:var(--display);font-weight:700;font-size:3.8rem;line-height:1;font-variant-numeric:lining-nums proportional-nums}
 .lmonth{font-weight:600;font-size:.88rem}
 .cc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px;font-size:.92rem}
-.cc li{display:flex;gap:6px}
-.cc span{color:var(--muted);flex:0 0 3.2em}
+.cc li{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cc span{color:var(--muted);flex:none}
+.cc b{text-align:right}
 .saying{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:1.12rem;text-wrap:balance}
 .daynav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--text);background:var(--paper);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none;color:var(--text)}
@@ -115,7 +117,6 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .cell small.m1{color:var(--red);font-weight:700}
 .cell.today{border-color:var(--text);background:var(--gold)}
 .cell.today b,.cell.today small{color:var(--gold-text)}
-.cell.le::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--red)}
 .cell.empty{background:none}
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .mhead h2{margin:0}
