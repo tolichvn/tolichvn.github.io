@@ -178,8 +178,8 @@ ${faqHtml(faq)}
 </div>
 <aside class="stack">
 <section class="card"><h2>Đếm ngược Tết 2027</h2><p class="sub">Mùng 1 Tết Đinh Mùi: ${fmt(TET27)}.</p>${countHtml(true)}<p style="margin:10px 0 0"><a class="btn" href="dem-nguoc-tet-2027.html">Xem lịch Tết chi tiết</a></p></section>
-${shopHtml()}
 <section class="card"><div class="mhead"><h2>Tháng ${BUILD.m}/${BUILD.y}</h2><a href="${monthSlug(BUILD.m, BUILD.y)}">Xem cả tháng</a></div>${monthGrid(BUILD.m, BUILD.y)}</section>
+${shopHtml()}
 ${appCta}
 </aside></div>`;
   pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch âm hôm nay – Âm lịch, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: `Tờ lịch của <span id="sel-label">hôm nay</span>: ngày âm, can chi, tiết khí và giờ tốt. Bấm "Ngày sau" để lật sang tờ khác.`, body, schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "vi" }] }));
@@ -285,8 +285,8 @@ ${faqHtml(faq)}
 </div><aside class="stack">
 <section class="card"><h2>Giờ xuất hành Tết</h2><p class="sub">Giờ hoàng đạo mùng 1, 2, 3 Tết Đinh Mùi.</p><a class="btn" href="gio-xuat-hanh-tet-2027.html">Xem giờ xuất hành</a></section>
 ${tetChips("dem-nguoc-tet-2027.html")}
-${shopHtml("tet")}
 <section class="card"><h2>Tháng 2/2027</h2>${monthGrid(2, 2027)}<p style="margin:10px 0 0"><a href="${monthSlug(2, 2027)}">Xem lịch âm tháng 2/2027</a></p></section>
+${shopHtml("tet")}
 ${appCta}
 </aside></div>`;
   pages.push(page({ file: "dem-nguoc-tet-2027.html", nav: "dem-nguoc-tet-2027.html", title: "Còn bao nhiêu ngày nữa đến Tết 2027? Đếm ngược Tết Đinh Mùi | Tờ Lịch", desc: `Đếm ngược Tết Đinh Mùi 2027 từng giây. Mùng 1 Tết là ${fmt(TET27)}; giao thừa đêm ${GIAO.d}/${GIAO.m}/2027. Xem đủ các mốc ngày Tết.`, h1: "Đếm ngược Tết 2027", lead: `Tết Đinh Mùi rơi vào ${fmt(TET27)}. Đồng hồ dưới đây chạy theo giờ Việt Nam.`, crumbs: [["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]], body, schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "Event", name: "Tết Nguyên đán Đinh Mùi 2027", startDate: TET_ISO, eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", location: { "@type": "Country", name: "Việt Nam" } }] }));
