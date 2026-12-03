@@ -268,3 +268,4 @@ dialog.guide::backdrop{background:rgba(20,30,35,.55)}
 .hub li:first-child{border-top:0}
 .hub a{display:block;padding:10px 0;font-weight:600;text-decoration:none}
 .hub a:hover{text-decoration:underline}
+.tz-vkt{margin:12px 0 0;font-weight:700;color:var(--ink)}
