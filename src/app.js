@@ -42,7 +42,7 @@
     var I = L.dayInfo(s.d, s.m, s.y), Lu = I.lunar, f = L.festivals(s.d, s.m, s.y, Lu), sheet = $(".sheet", root);
     sheet.className = "sheet" + (I.dow === 6 ? " sat" : "") + (I.dow === 0 ? " sun" : "") + (f.length ? " holiday" : "");
     setArt($(".sheet-art", root), s.m, s.d, s.y);
-    txt($("[data-f=my]", root), "Tháng " + s.m + " · " + s.y);
+    txt($("[data-f=my]", root), "Tháng " + s.m + " năm " + s.y);
     txt($("[data-f=day]", root), s.d);
     txt($("[data-f=wd]", root), L.WD[I.dow]);
     txt($("[data-f=fest]", root), f.join(" · "));
@@ -52,7 +52,7 @@
     txt($("[data-f=cmonth]", root), I.month);
     txt($("[data-f=cyear]", root), I.year);
     txt($("[data-f=term]", root), I.term);
-    var G = L.dayGod(Lu.m, I.dayChi); txt($("[data-f=god]", root), G.name + (G.good ? " · hoàng đạo" : " · hắc đạo"));
+    var G = L.dayGod(Lu.m, I.dayChi); txt($("[data-f=god]", root), G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)"));
     txt($("[data-f=say]", root), "“" + SAYINGS[I.jd % SAYINGS.length] + "”");
     return I;
   }
@@ -71,7 +71,7 @@
       li.className = (g ? "hd" : "") + (isToday && j === cur ? " now" : "");
       var b = document.createElement("b"); b.textContent = (isToday && j === cur ? "▸ " : "") + L.hourName(I.dayCan, j); if (isToday && j === cur) li.title = "Giờ hiện tại";
       var t = document.createElement("time"); t.textContent = L.hourRange(j);
-      var e = document.createElement("em"); e.textContent = g ? "Hoàng đạo" : "Hắc đạo";
+      var e = document.createElement("em"); e.textContent = g ? "Hoàng đạo" : "";
       li.appendChild(b); li.appendChild(t); li.appendChild(e); ul.appendChild(li);
     }
   }
@@ -106,7 +106,7 @@
     function draw() {
       var p = (inp.value || "").split("-"), s = p.length === 3 ? { y: +p[0], m: +p[1], d: +p[2] } : today;
       var I = L.dayInfo(s.d, s.m, s.y), isToday = same(s, today);
-      txt($("#gio-title"), (isToday ? "Hôm nay " : "Ngày ") + s.d + "/" + s.m + "/" + s.y + " · ngày " + I.day + " (" + I.lunar.d + "/" + I.lunar.m + " âm lịch)");
+      txt($("#gio-title"), (isToday ? "Hôm nay " : "Ngày ") + s.d + "/" + s.m + "/" + s.y + ", ngày " + I.day + " (" + I.lunar.d + "/" + I.lunar.m + " âm lịch)");
       chips($("#gio-chips"), goodHoursText(I));
       renderHours($("#gio-hours"), I, isToday);
     }
@@ -146,7 +146,7 @@
       var b = document.createElement("b"); b.textContent = "Ngày " + Lu.d + " tháng " + L.LM[Lu.m] + (Lu.leap ? " (nhuận)" : "") + " năm " + I.year;
       out.appendChild(b);
       out.appendChild(document.createElement("br"));
-      out.appendChild(document.createTextNode(L.WD[I.dow] + ", " + d + "/" + m + "/" + y + " dương lịch · ngày " + I.day + ", tháng " + I.month + " · tiết " + I.term + (f.length ? " · " + f.join(", ") : "")));
+      out.appendChild(document.createTextNode(L.WD[I.dow] + ", " + d + "/" + m + "/" + y + " dương lịch, ngày " + I.day + ", tháng " + I.month + ", tiết " + I.term + (f.length ? ". " + f.join(", ") : "")));
     }
     function a2d(e) {
       if (e) e.preventDefault();
@@ -163,7 +163,7 @@
       out.className = "result"; out.innerHTML = "";
       var b = document.createElement("b"); b.textContent = L.WD[I.dow] + ", ngày " + r.d + "/" + r.m + "/" + r.y + " dương lịch";
       out.appendChild(b); out.appendChild(document.createElement("br"));
-      out.appendChild(document.createTextNode("Tức ngày " + d + " tháng " + L.LM[m] + (leap ? " (nhuận)" : "") + " năm " + I.year + " · ngày " + I.day));
+      out.appendChild(document.createTextNode("Tức ngày " + d + " tháng " + L.LM[m] + (leap ? " (nhuận)" : "") + " năm " + I.year + ", ngày " + I.day));
     }
     f1.addEventListener("submit", d2a); f2.addEventListener("submit", a2d);
     d2a(); a2d();
