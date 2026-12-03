@@ -337,7 +337,14 @@ ${tetChips("dem-nguoc-tet-2027.html")}
 ${shopHtml("tet")}
 ${appCta}
 </aside></div>`;
-  pages.push(page({ file: "dem-nguoc-tet-2027.html", nav: "dem-nguoc-tet-2027.html", title: "Còn bao nhiêu ngày nữa đến Tết 2027? Đếm ngược Tết Đinh Mùi | Tờ Lịch", desc: `Đếm ngược Tết Đinh Mùi 2027 từng giây. Mùng 1 Tết là ${fmt(TET27)}; giao thừa đêm ${GIAO.d}/${GIAO.m}/2027. Xem đủ các mốc ngày Tết.`, h1: "Đếm ngược Tết 2027", lead: `Tết Đinh Mùi rơi vào ${fmt(TET27)}. Đồng hồ dưới đây chạy theo giờ Việt Nam.`, crumbs: [["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]], body, schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "Event", name: "Tết Nguyên đán Đinh Mùi 2027", startDate: TET_ISO, eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", location: { "@type": "Country", name: "Việt Nam" } }] }));
+  pages.push(page({ file: "dem-nguoc-tet-2027.html", nav: "dem-nguoc-tet-2027.html", title: "Còn bao nhiêu ngày nữa đến Tết 2027? Đếm ngược Tết Đinh Mùi | Tờ Lịch", desc: `Đếm ngược Tết Đinh Mùi 2027 từng giây. Mùng 1 Tết là ${fmt(TET27)}; giao thừa đêm ${GIAO.d}/${GIAO.m}/2027. Xem đủ các mốc ngày Tết.`, h1: "Đếm ngược Tết 2027", lead: `Tết Đinh Mùi rơi vào ${fmt(TET27)}. Đồng hồ dưới đây chạy theo giờ Việt Nam.`, crumbs: [["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]], body, schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "Event", name: "Tết Nguyên đán Đinh Mùi 2027",
+    description: `Mùng 1 Tết Nguyên đán năm Đinh Mùi rơi vào ${fmt(TET27)}; giao thừa đêm ${GIAO.d}/${GIAO.m}/2027. Tết cổ truyền của người Việt, kéo dài từ mùng 1 đến mùng 3 tháng Giêng âm lịch.`,
+    startDate: TET_ISO, endDate: "2027-02-08T23:59:00+07:00",
+    eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: "Việt Nam", address: { "@type": "PostalAddress", addressCountry: "VN" } },
+    image: [`${BASE}/${ART}tet-2027.webp`, `${BASE}/${ART}og.jpg`],
+    organizer: { "@type": "Organization", name: "Tờ Lịch Vạn Niên", url: BASE + "/" },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "VND", availability: "https://schema.org/InStock", url: `${BASE}/dem-nguoc-tet-2027.html`, validFrom: "2026-12-01T00:00:00+07:00" } }] }));
 }
 
 /* ---------- Lịch âm theo tháng ---------- */
