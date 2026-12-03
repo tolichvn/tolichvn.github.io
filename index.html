@@ -24,12 +24,12 @@
 <body>
 <header class="site-head"><div class="head-in">
 <a class="logo" href="index.html"><span class="logo-mark">TL</span><span><b>Tờ Lịch</b><small>Lịch âm, giờ tốt, ngày lễ</small></span></a>
-<nav class="nav" aria-label="Mục chính"><a href="index.html" aria-current="page">Hôm nay</a><a href="doi-lich-am-duong.html">Đổi ngày</a><a href="gio-hoang-dao-hom-nay.html">Giờ hoàng đạo</a><a href="dem-nguoc-tet-2027.html">Tết 2027</a><a href="gio-xuat-hanh-tet-2027.html">Xuất hành</a><a href="ngay-tot-cuoi-hoi-2027.html">Ngày cưới</a><a href="lich-am-2027.html">Lịch âm 2027</a></nav>
+<nav class="nav" aria-label="Mục chính"><a href="index.html" aria-current="page">Hôm nay</a><a href="xem-theo-tuoi.html">Theo tuổi</a><a href="doi-lich-am-duong.html">Đổi ngày</a><a href="gio-hoang-dao-hom-nay.html">Giờ hoàng đạo</a><a href="dem-nguoc-tet-2027.html">Tết 2027</a><a href="gio-xuat-hanh-tet-2027.html">Xuất hành</a><a href="ngay-tot-cuoi-hoi-2027.html">Ngày cưới</a><a href="lich-am-2027.html">Lịch âm 2027</a></nav>
 </div></header>
 <main class="wrap">
 
 <h1>Lịch âm hôm nay</h1>
-<p class="lead">Tờ lịch của <span id="sel-label">hôm nay</span>: ngày âm, can chi, tiết khí và giờ tốt. Bấm "Ngày sau" để lật sang tờ khác.</p>
+
 <div class="cols">
 <div class="stack" id="today">
 <article class="sheet">
@@ -42,15 +42,14 @@
 <div><span class="fest" data-f="fest"></span></div>
 <div class="lunar">
 <div><div class="lab">Âm lịch</div><div class="lday" data-f="lday">24</div><div class="lmonth" data-f="lmonth">Tháng Mười năm Bính Ngọ</div></div>
-<div><div class="lab">Can chi</div><ul class="cc">
-<li><span>Ngày</span><b data-f="cday">Canh Tuất</b></li><li><span>Tháng</span><b data-f="cmonth">Kỷ Hợi</b></li><li><span>Năm</span><b data-f="cyear">Bính Ngọ</b></li><li><span>Tiết</span><b data-f="term">Tiểu tuyết</b></li><li><span>Thần</span><b data-f="god">Kim Quỹ (hoàng đạo)</b></li>
+<div><ul class="qk">
+<li class="q-hop"><span class="lab">Hợp tuổi</span><b data-f="hop">Dần, Mão, Ngọ</b></li>
+<li class="q-ky"><span class="lab">Kỵ tuổi</span><b data-f="ky">Thìn, Dậu</b></li>
+<li class="q-gio"><span class="lab">Giờ tốt</span><b data-f="gio">3h⁠–⁠5h, 7h⁠–⁠11h, 15h⁠–⁠19h, 21h⁠–⁠23h</b></li>
 </ul></div></div>
-<div class="quick">
-<div class="q-hop"><span class="lab">Hợp tuổi</span><b data-f="hop">Dần, Mão, Ngọ</b></div>
-<div class="q-ky"><span class="lab">Kỵ tuổi</span><b data-f="ky">Thìn, Dậu</b></div>
-<div class="q-gio"><span class="lab">Giờ tốt</span><b data-f="gio">3h–5h, 7h–11h, 15h–19h, 21h–23h</b></div>
-</div>
+<a class="btn solid tuoi-go" data-f="tuoi-link" href="xem-theo-tuoi.html">Xem theo tuổi của bạn</a>
 <p class="saying" data-f="say"></p>
+<ul class="ccl"><li>Ngày <b data-f="cday">Canh Tuất</b></li><li>Tháng <b data-f="cmonth">Kỷ Hợi</b></li><li>Năm <b data-f="cyear">Bính Ngọ</b></li><li>Tiết <b data-f="term">Tiểu tuyết</b></li><li>Thần <b data-f="god">Kim Quỹ (hoàng đạo)</b></li></ul>
 </div></article>
 <div class="daynav"><button class="btn" id="prev-day" type="button">‹ Ngày trước</button><button class="btn solid" id="btn-today" type="button" hidden>Về hôm nay</button><button class="btn" id="next-day" type="button">Ngày sau ›</button></div>
 <section class="card"><h2>Giờ hoàng đạo <span data-sel-label>hôm nay</span></h2><div class="chips" id="hd-chips"></div></section>
@@ -76,7 +75,7 @@
 </main>
 <footer class="site-foot"><div class="foot-in">
 <nav aria-label="Lịch theo tháng"><a href="lich-am-thang-12-2026.html">Tháng 12/2026</a><a href="lich-am-thang-1-2027.html">Tháng 1/2027</a><a href="lich-am-thang-2-2027.html">Tháng 2/2027</a><a href="lich-am-thang-3-2027.html">Tháng 3/2027</a><a href="lich-am-thang-4-2027.html">Tháng 4/2027</a><a href="lich-am-thang-5-2027.html">Tháng 5/2027</a><a href="lich-am-thang-6-2027.html">Tháng 6/2027</a><a href="lich-am-thang-7-2027.html">Tháng 7/2027</a><a href="lich-am-thang-8-2027.html">Tháng 8/2027</a><a href="lich-am-thang-9-2027.html">Tháng 9/2027</a><a href="lich-am-thang-10-2027.html">Tháng 10/2027</a><a href="lich-am-thang-11-2027.html">Tháng 11/2027</a><a href="lich-am-thang-12-2027.html">Tháng 12/2027</a></nav>
-<nav aria-label="Công cụ"><a href="index.html">Hôm nay</a><a href="doi-lich-am-duong.html">Đổi ngày</a><a href="gio-hoang-dao-hom-nay.html">Giờ hoàng đạo</a><a href="dem-nguoc-tet-2027.html">Tết 2027</a><a href="gio-xuat-hanh-tet-2027.html">Xuất hành</a><a href="ngay-tot-cuoi-hoi-2027.html">Ngày cưới</a><a href="lich-am-2027.html">Lịch âm 2027</a></nav>
+<nav aria-label="Công cụ"><a href="index.html">Hôm nay</a><a href="xem-theo-tuoi.html">Theo tuổi</a><a href="doi-lich-am-duong.html">Đổi ngày</a><a href="gio-hoang-dao-hom-nay.html">Giờ hoàng đạo</a><a href="dem-nguoc-tet-2027.html">Tết 2027</a><a href="gio-xuat-hanh-tet-2027.html">Xuất hành</a><a href="ngay-tot-cuoi-hoi-2027.html">Ngày cưới</a><a href="lich-am-2027.html">Lịch âm 2027</a></nav>
 <p class="note"><a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage Tờ Lịch Vạn Niên</a> để nhận tờ lịch mỗi ngày.</p>
 <p class="note"><a href="chinh-sach-rieng-tu.html">Chính sách riêng tư</a></p>
 <p class="note">Âm lịch tính theo múi giờ Việt Nam (GMT+7) bằng thuật toán thiên văn. Thông tin ngày giờ tốt xấu dựa trên lịch truyền thống, chỉ mang tính tham khảo.</p>

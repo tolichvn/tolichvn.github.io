@@ -110,15 +110,16 @@
   function goodHours(dayChi) { var out = []; for (var i = 0; i < 12; i++) if (HD[dayChi % 6][i] === "1") out.push(i); return out; }
 
   /* Giờ tốt viết gọn, gộp các giờ liền nhau: "1h–3h, 5h–7h, 11h–15h, 19h–23h" */
-  function goodHoursShort(dayChi) {
-    var g = goodHours(dayChi), runs = [], i, s = null;
+  function goodHoursShort(dayChi) { return hoursShort(goodHours(dayChi)); }
+  function hoursShort(g) {
+    var runs = [], i, s = null;
     for (i = 0; i <= 12; i++) {
       var on = g.indexOf(i % 12) >= 0 && i < 12;
       if (on && s === null) s = i;
       if (!on && s !== null) { runs.push([s, i - 1]); s = null; }
     }
     if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1][1] === 11) { var first = runs.shift(), last = runs.pop(); runs.push([last[0], first[1] + 12]); }
-    return runs.map(function (r) { return ((r[0] * 2 + 23) % 24) + "h–" + ((r[1] * 2 + 1) % 24) + "h"; }).join(", ");
+    return runs.map(function (r) { return ((r[0] * 2 + 23) % 24) + "h\u2060–\u2060" + ((r[1] * 2 + 1) % 24) + "h"; }).join(", "); /* \u2060: không cho xuống dòng giữa một khoảng giờ */
   }
 
   /* Tuổi hợp, tuổi kỵ theo địa chi của ngày (dân gian, để tham khảo).
@@ -155,7 +156,7 @@
     TZ: TZ, jdFromDate: jdFromDate, jdToDate: jdToDate, solar2lunar: solar2lunar, lunar2solar: lunar2solar,
     leapMonthOf: leapMonthOf, monthLength: monthLength, dayInfo: dayInfo, yearCanChi: yearCanChi,
     hourIndex: hourIndex, hourName: hourName, hourRange: hourRange, goodHours: goodHours,
-    festivals: festivals, tetOf: tetOf, dayGod: dayGod, THAN: THAN, tuoi: tuoi, GIAP_VN: GIAP_VN, goodHoursShort: goodHoursShort,
+    festivals: festivals, tetOf: tetOf, dayGod: dayGod, THAN: THAN, tuoi: tuoi, GIAP_VN: GIAP_VN, goodHoursShort: goodHoursShort, hoursShort: hoursShort,
     CAN: CAN, CHI: CHI, GIAP: GIAP, TERMS: TERMS, TRUC: TRUC, HD: HD, WD: WD, LM: LM
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Lunar = api;

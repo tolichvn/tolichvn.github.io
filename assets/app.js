@@ -57,6 +57,7 @@
     txt($("[data-f=hop]", root), T.hop.map(function (x) { return x.chi; }).join(", "));
     txt($("[data-f=ky]", root), T.ky.map(function (x) { return x.chi; }).join(", "));
     txt($("[data-f=gio]", root), L.goodHoursShort(I.dayChi));
+    var go = $("[data-f=tuoi-link]", root); if (go) go.setAttribute("href", "xem-theo-tuoi.html?d=" + s.y + "-" + s.m + "-" + s.d);
     txt($("[data-f=say]", root), "“" + SAYINGS[I.jd % SAYINGS.length] + "”");
     return I;
   }
