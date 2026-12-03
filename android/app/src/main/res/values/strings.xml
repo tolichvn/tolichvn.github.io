@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tờ Lịch Vạn Niên</string>
+    <string name="title_activity_main">Tờ Lịch Vạn Niên</string>
+    <string name="package_name">com.tolichvannien.app</string>
+    <string name="custom_url_scheme">com.tolichvannien.app</string>
+    <string name="widget_desc">Tờ lịch hôm nay: ngày dương, ngày âm và ngày lễ</string>
+</resources>

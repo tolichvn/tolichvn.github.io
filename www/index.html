@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Tờ Lịch Vạn Niên</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <span class="mark" aria-hidden="true">TL</span>
+  <h1 id="title">Hôm nay</h1>
+  <button class="icon-btn" id="btn-remind" type="button" aria-label="Nhắc mùng 1, rằm">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.4H9.6A2.4 2.4 0 0 0 12 22Zm7-5.6-1.6-1.6V10a5.4 5.4 0 0 0-4.2-5.3V4a1.2 1.2 0 1 0-2.4 0v.7A5.4 5.4 0 0 0 6.6 10v4.8L5 16.4v1h14Z"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- Hôm nay -->
+  <section class="view on" id="v-today" aria-label="Tờ lịch">
+    <article class="sheet" id="sheet">
+      <div class="binding"><i></i><i></i></div>
+      <img class="sheet-art" id="art" alt="" width="820" height="352">
+      <div class="sheet-in">
+        <div class="my" id="s-my"></div>
+        <div class="big" id="s-day"></div>
+        <div class="wd" id="s-wd"></div>
+        <div class="fest" id="s-fest" hidden></div>
+        <div class="lunar">
+          <div><div class="lab">Âm lịch</div><div class="lday" id="s-lday"></div><div class="lmonth" id="s-lmonth"></div></div>
+          <ul class="cc">
+            <li><span>Ngày</span><b id="s-cday"></b></li>
+            <li><span>Tháng</span><b id="s-cmonth"></b></li>
+            <li><span>Năm</span><b id="s-cyear"></b></li>
+            <li><span>Tiết</span><b id="s-term"></b></li>
+            <li><span>Thần</span><b id="s-god"></b></li>
+          </ul>
+        </div>
+        <p class="saying" id="s-say"></p>
+      </div>
+    </article>
+    <div class="daynav">
+      <button class="btn" id="prev-day" type="button">‹ Hôm trước</button>
+      <button class="btn solid" id="go-today" type="button" hidden>Về hôm nay</button>
+      <button class="btn" id="next-day" type="button">Hôm sau ›</button>
+    </div>
+    <p class="hint" id="swipe-hint">Vuốt tờ lịch sang trái, phải để lật ngày.</p>
+
+    <section class="card">
+      <h2>Giờ hoàng đạo</h2>
+      <div class="chips" id="hd-chips"></div>
+      <details class="more">
+        <summary>Xem cả 12 giờ</summary>
+        <ul class="hours" id="hours"></ul>
+      </details>
+    </section>
+    <section class="card">
+      <h2 id="truc-title">Trực</h2>
+      <p class="sub">Theo 12 Trực, chỉ để tham khảo.</p>
+      <div class="do">
+        <div class="good"><h3>Hợp làm</h3><div class="chips" id="truc-good"></div></div>
+        <div class="bad"><h3>Nên tránh</h3><div class="chips" id="truc-bad"></div></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Sắp tới</h2>
+      <ul class="next" id="next-list"></ul>
+    </section>
+  </section>
+
+  <!-- Lịch tháng -->
+  <section class="view" id="v-month" aria-label="Lịch tháng">
+    <section class="card">
+      <div class="mhead">
+        <button class="btn" id="m-prev" type="button" aria-label="Tháng trước">‹</button>
+        <div class="mtitle"><h2 id="m-title"></h2><small id="m-lunar"></small></div>
+        <button class="btn" id="m-next" type="button" aria-label="Tháng sau">›</button>
+      </div>
+      <div class="mgrid" id="m-grid"></div>
+      <p class="note">Số nhỏ là ngày âm lịch. Số đỏ nhỏ là mùng 1, chấm đỏ là ngày lễ. Chạm vào một ngày để xem tờ lịch.</p>
+    </section>
+    <section class="card">
+      <h2>Ngày lễ trong tháng</h2>
+      <ul class="next" id="m-fest"></ul>
+    </section>
+  </section>
+
+  <!-- Đổi ngày -->
+  <section class="view" id="v-conv" aria-label="Đổi ngày">
+    <section class="card">
+      <h2>Dương lịch sang âm lịch</h2>
+      <form class="conv" id="f-duong">
+        <div class="row">
+          <label>Ngày dương lịch<input type="date" id="d-date" min="1900-01-01" max="2199-12-31" required></label>
+          <button class="btn solid" type="submit">Đổi</button>
+        </div>
+        <div class="result" id="r-duong" aria-live="polite"></div>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Âm lịch sang dương lịch</h2>
+      <p class="sub">Tính ngày giỗ, sinh nhật âm, rằm, mùng một.</p>
+      <form class="conv" id="f-am">
+        <div class="row">
+          <label>Ngày<input type="number" id="a-d" min="1" max="30" inputmode="numeric" required></label>
+          <label>Tháng<input type="number" id="a-m" min="1" max="12" inputmode="numeric" required></label>
+          <label>Năm<input type="number" id="a-y" min="1900" max="2199" inputmode="numeric" required></label>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="a-leap"> Tháng nhuận</label>
+          <button class="btn solid" type="submit">Đổi</button>
+        </div>
+        <div class="result" id="r-am" aria-live="polite"></div>
+      </form>
+    </section>
+  </section>
+
+  <!-- Tết -->
+  <section class="view" id="v-tet" aria-label="Tết">
+    <img class="tet-art" src="art/tet-2027.webp" alt="" width="820" height="352">
+    <section class="card">
+      <h2 id="tet-title">Còn bao lâu nữa đến Tết?</h2>
+      <p class="sub" id="tet-sub"></p>
+      <div class="count" id="count">
+        <div><b>–</b><small>ngày</small></div><div><b>–</b><small>giờ</small></div><div><b>–</b><small>phút</small></div><div><b>–</b><small>giây</small></div>
+      </div>
+      <p class="sheets-left" id="sheets-left"></p>
+    </section>
+    <section class="card">
+      <h2>Các mốc ngày Tết</h2>
+      <table class="tbl" id="tet-table"></table>
+    </section>
+    <section class="card" id="tet-off" hidden>
+      <h2>Lịch nghỉ Tết 2027</h2>
+      <p>Công chức, viên chức nghỉ <b>7 ngày liền</b>, từ thứ năm 4/2 đến hết thứ tư 10/2/2027 (28 tháng Chạp đến hết mùng 5 Tết), theo Thông báo 11483/TB-BNV.</p>
+      <p class="sub">Doanh nghiệp chọn một trong ba phương án nghỉ và báo cho người lao động trước ít nhất 30 ngày.</p>
+    </section>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Chuyển mục">
+  <button type="button" data-v="v-today" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Zm12 7H5v10h14Zm-7.6 2h2.4v6.5h-2V13h-.4Z"/></svg>
+    <span>Hôm nay</span></button>
+  <button type="button" data-v="v-month">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 10h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 16h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4Z"/></svg>
+    <span>Lịch tháng</span></button>
+  <button type="button" data-v="v-conv">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4V8H5V6h11Zm-8 10v3h11v2H8v3l-4-4Z"/></svg>
+    <span>Đổi ngày</span></button>
+  <button type="button" data-v="v-tet">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 2.5 2.6 3.4 2.6 6a2.6 2.6 0 0 1-5.2 0C9.4 5.4 11.5 4.5 12 2Zm-5 10h10l-1.2 10H8.2Zm2.3 2 .6 6h4.2l.6-6Z"/></svg>
+    <span>Tết</span></button>
+</nav>
+
+<!-- Cài đặt nhắc ngày -->
+<div class="modal" id="m-remind" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="remind-h">
+    <h2 id="remind-h">Nhắc mùng 1, rằm</h2>
+    <p class="sub">Tờ Lịch báo cho bạn vào những ngày cúng: mùng 1, rằm và các ngày lễ âm lịch như ông Công ông Táo, Vu Lan, Trung Thu.</p>
+    <label class="switch"><input type="checkbox" id="r-morning"><span>Sáng hôm đó, lúc 6 giờ 30</span></label>
+    <label class="switch"><input type="checkbox" id="r-evening"><span>Tối hôm trước, lúc 19 giờ, để kịp mua hoa quả</span></label>
+    <p class="result" id="r-status" hidden></p>
+    <div class="panel-foot">
+      <button class="btn solid" id="r-close" type="button">Xong</button>
+    </div>
+    <p class="about">Tờ Lịch tính âm lịch theo giờ Việt Nam, chạy được khi không có mạng. Thông tin ngày giờ tốt xấu theo lịch truyền thống, chỉ để tham khảo. Xem thêm tại tolichvannien.com.</p>
+  </div>
+</div>
+
+<script src="vendor/capacitor.js"></script>
+<script src="vendor/app.js"></script>
+<script src="vendor/local-notifications.js"></script>
+<script src="lunar.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

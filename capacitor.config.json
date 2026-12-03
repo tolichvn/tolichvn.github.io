@@ -1,0 +1,19 @@
+{
+  "appId": "com.tolichvannien.app",
+  "appName": "Tờ Lịch Vạn Niên",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#d8e6df"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tolich",
+      "iconColor": "#c8202c"
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "LIGHT",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
