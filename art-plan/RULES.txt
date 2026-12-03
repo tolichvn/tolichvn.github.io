@@ -1,0 +1,3 @@
+QUY TẮC TRANH (bắt buộc): NGHIÊM CẤM chữ Hán / chữ giả Hán trong mọi tranh.
+Mọi prompt phải kèm: "Absolutely no writing anywhere: no Chinese characters, no calligraphy, no couplets with script, no signs, no plaques, no text, no letters, no watermark. Any banners or couplets must be plain blank red."
+Sau khi tạo: phóng to kiểm tra câu đối, đèn lồng, biển, cờ, giấy đỏ trước khi đưa lên web.
