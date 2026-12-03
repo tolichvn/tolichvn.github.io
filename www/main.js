@@ -237,7 +237,7 @@
   }
 
   /* ---------- Chuyển mục ---------- */
-  var TITLES = { "v-today": "Hôm nay", "v-month": "Lịch tháng", "v-conv": "Đổi ngày âm dương", "v-tet": "Đếm ngược Tết" };
+  var TITLES = { "v-today": "Hôm nay", "v-month": "Lịch tháng", "v-conv": "Đổi ngày âm dương", "v-tet": "Đếm ngược Tết", "v-tuoi": "Xem theo tuổi" };
   var current = "v-today";
   function show(id) {
     current = id;
@@ -248,6 +248,15 @@
     window.scrollTo(0, 0);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.addEventListener("click", function () { show(b.dataset.v); }); });
+
+  /* ---------- Xem theo tuổi (màn riêng) ---------- */
+  var tv = null;
+  $("go-tuoi").addEventListener("click", function () {
+    var d = { y: sel.y, m: sel.m, d: sel.d };
+    if (!tv) tv = window.TuoiView.mount($("tuoi-box"), { today: today, date: d, closeText: "Tờ lịch", onClose: function () { show("v-today"); }, onDraw: function () { window.scrollTo(0, 0); } });
+    else tv.setDate(d);
+    show("v-tuoi");
+  });
 
   /* ---------- Nhắc mùng 1, rằm ---------- */
   var CHANNEL = "nhac-ngay";
@@ -344,6 +353,7 @@
   if (AppP) {
     AppP.addListener("backButton", function () {
       if (!$("m-remind").hidden) { closeRemind(); return; }
+      if (current === "v-tuoi" && tv && tv.back()) return;
       if (current !== "v-today") { show("v-today"); return; }
       if (!same(sel, today)) { sel = { y: today.y, m: today.m, d: today.d }; renderToday(); return; }
       AppP.minimizeApp ? AppP.minimizeApp() : AppP.exitApp();

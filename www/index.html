@@ -30,20 +30,15 @@
         <div class="fest" id="s-fest" hidden></div>
         <div class="lunar">
           <div><div class="lab">Âm lịch</div><div class="lday" id="s-lday"></div><div class="lmonth" id="s-lmonth"></div></div>
-          <ul class="cc">
-            <li><span>Ngày</span><b id="s-cday"></b></li>
-            <li><span>Tháng</span><b id="s-cmonth"></b></li>
-            <li><span>Năm</span><b id="s-cyear"></b></li>
-            <li><span>Tiết</span><b id="s-term"></b></li>
-            <li><span>Thần</span><b id="s-god"></b></li>
+          <ul class="qk">
+            <li class="q-hop"><span class="lab">Hợp tuổi</span><b id="s-hop"></b></li>
+            <li class="q-ky"><span class="lab">Kỵ tuổi</span><b id="s-ky"></b></li>
+            <li class="q-gio"><span class="lab">Giờ tốt</span><b id="s-gio"></b></li>
           </ul>
         </div>
-        <div class="quick">
-          <div class="q-hop"><span class="lab">Hợp tuổi</span><b id="s-hop"></b></div>
-          <div class="q-ky"><span class="lab">Kỵ tuổi</span><b id="s-ky"></b></div>
-          <div class="q-gio"><span class="lab">Giờ tốt</span><b id="s-gio"></b></div>
-        </div>
+        <button class="btn solid tuoi-go" id="go-tuoi" type="button">Xem theo tuổi của bạn</button>
         <p class="saying" id="s-say"></p>
+        <ul class="ccl"><li>Ngày <b id="s-cday"></b></li><li>Tháng <b id="s-cmonth"></b></li><li>Năm <b id="s-cyear"></b></li><li>Tiết <b id="s-term"></b></li><li>Thần <b id="s-god"></b></li></ul>
       </div>
     </article>
     <div class="daynav">
@@ -143,6 +138,9 @@
       <p class="sub">Doanh nghiệp chọn một trong ba phương án nghỉ và báo cho người lao động trước ít nhất 30 ngày.</p>
     </section>
   </section>
+  <section class="view" id="v-tuoi" aria-label="Xem theo tuổi">
+    <section class="card" id="tuoi-box"></section>
+  </section>
 </main>
 
 <nav class="tabs" aria-label="Chuyển mục">
@@ -179,6 +177,7 @@
 <script src="vendor/app.js"></script>
 <script src="vendor/local-notifications.js"></script>
 <script src="lunar.js"></script>
+<script src="tuoi.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
