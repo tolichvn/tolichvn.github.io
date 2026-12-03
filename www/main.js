@@ -239,7 +239,7 @@
   }
 
   /* ---------- Chuyển mục ---------- */
-  var TITLES = { "v-today": "Hôm nay", "v-month": "Lịch tháng", "v-conv": "Đổi ngày âm dương", "v-tet": "Đếm ngược Tết", "v-tuoi": "Xem theo tuổi" };
+  var TITLES = { "v-today": "Hôm nay", "v-month": "Lịch tháng", "v-conv": "Đổi ngày", "v-tet": "Đếm ngược Tết", "v-tuoi": "Xem theo tuổi" };
   var current = "v-today";
   function show(id) {
     current = id;
