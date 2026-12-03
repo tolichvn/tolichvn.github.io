@@ -53,6 +53,10 @@
     txt($("[data-f=cyear]", root), I.year);
     txt($("[data-f=term]", root), I.term);
     var G = L.dayGod(Lu.m, I.dayChi); txt($("[data-f=god]", root), G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)"));
+    var T = L.tuoi(I.dayCan, I.dayChi, s.y);
+    txt($("[data-f=hop]", root), T.hop.map(function (x) { return x.chi; }).join(", "));
+    txt($("[data-f=ky]", root), T.ky.map(function (x) { return x.chi; }).join(", "));
+    txt($("[data-f=gio]", root), L.goodHoursShort(I.dayChi));
     txt($("[data-f=say]", root), "“" + SAYINGS[I.jd % SAYINGS.length] + "”");
     return I;
   }

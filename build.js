@@ -104,6 +104,15 @@ ${body}
 }
 
 /* ---------- Khối dùng chung ---------- */
+/* Hợp tuổi, kỵ tuổi, giờ tốt: một dòng đọc nhanh trên tờ lịch */
+function quickHtml(I) {
+  const t = L.tuoi(I.dayCan, I.dayChi, BUILD.y);
+  return `<div class="quick">
+<div class="q-hop"><span class="lab">Hợp tuổi</span><b data-f="hop">${t.hop.map(x => x.chi).join(", ")}</b></div>
+<div class="q-ky"><span class="lab">Kỵ tuổi</span><b data-f="ky">${t.ky.map(x => x.chi).join(", ")}</b></div>
+<div class="q-gio"><span class="lab">Giờ tốt</span><b data-f="gio">${L.goodHoursShort(I.dayChi)}</b></div>
+</div>`;
+}
 function sheetHtml(s) {
   const I = L.dayInfo(s.d, s.m, s.y), Lu = I.lunar, f = L.festivals(s.d, s.m, s.y, Lu);
   const cls = "sheet" + (I.dow === 6 ? " sat" : "") + (I.dow === 0 ? " sun" : "") + (f.length ? " holiday" : "");
@@ -120,6 +129,7 @@ function sheetHtml(s) {
 <div><div class="lab">Can chi</div><ul class="cc">
 <li><span>Ngày</span><b data-f="cday">${I.day}</b></li><li><span>Tháng</span><b data-f="cmonth">${I.month}</b></li><li><span>Năm</span><b data-f="cyear">${I.year}</b></li><li><span>Tiết</span><b data-f="term">${I.term}</b></li><li><span>Thần</span><b data-f="god">${(g => g.name + (g.good ? " (hoàng đạo)" : " (hắc đạo)"))(L.dayGod(Lu.m, I.dayChi))}</b></li>
 </ul></div></div>
+${quickHtml(I)}
 <p class="saying" data-f="say"></p>
 </div></article>`;
 }
@@ -156,6 +166,7 @@ function shopHtml(focus) {
   const faq = [
     ["Hôm nay là ngày bao nhiêu âm lịch?", `<span id="ans-today">Xem tờ lịch ở đầu trang: số lớn là ngày dương lịch, ô "Âm lịch" bên dưới là ngày âm.</span>`],
     ["Năm 2027 là năm con gì?", `Năm 2027 âm lịch là năm Đinh Mùi, tức năm con Dê. Năm Đinh Mùi bắt đầu từ ngày ${TET27.d}/${TET27.m}/2027 dương lịch (mùng 1 Tết).`],
+    ["Hôm nay hợp tuổi gì, kỵ tuổi gì?", "Xem dòng Hợp tuổi và Kỵ tuổi ngay trên tờ lịch. Tuổi hợp là ba con giáp tam hợp, lục hợp với địa chi của ngày. Tuổi kỵ là con giáp xung và hại với ngày, nên tránh chọn ngày đó cho việc lớn như cưới hỏi, khai trương, dọn nhà. Đây là kinh nghiệm dân gian, chỉ để tham khảo."],
     ["Giờ hoàng đạo là gì?", `Mỗi ngày có 12 giờ can chi, mỗi giờ dài hai tiếng. Sáu giờ được lịch truyền thống coi là tốt gọi là giờ hoàng đạo, sáu giờ còn lại là hắc đạo. Xem chi tiết ở trang <a href="gio-hoang-dao-hom-nay.html">giờ hoàng đạo hôm nay</a>.`],
     ["Lịch âm trên Tờ Lịch tính theo giờ nào?", "Tính theo múi giờ Việt Nam (GMT+7). Lịch âm Việt Nam và lịch âm Trung Quốc (GMT+8) thỉnh thoảng lệch nhau một ngày đầu tháng, nên dùng lịch tính theo giờ Việt Nam cho chính xác."],
   ];

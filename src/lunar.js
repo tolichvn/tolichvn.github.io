@@ -109,6 +109,35 @@
   function hourRange(i) { function two(n) { return (n < 10 ? "0" : "") + n; } return two((i * 2 + 23) % 24) + ":00–" + two((i * 2 + 1) % 24) + ":00"; }
   function goodHours(dayChi) { var out = []; for (var i = 0; i < 12; i++) if (HD[dayChi % 6][i] === "1") out.push(i); return out; }
 
+  /* Giờ tốt viết gọn, gộp các giờ liền nhau: "1h–3h, 5h–7h, 11h–15h, 19h–23h" */
+  function goodHoursShort(dayChi) {
+    var g = goodHours(dayChi), runs = [], i, s = null;
+    for (i = 0; i <= 12; i++) {
+      var on = g.indexOf(i % 12) >= 0 && i < 12;
+      if (on && s === null) s = i;
+      if (!on && s !== null) { runs.push([s, i - 1]); s = null; }
+    }
+    if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1][1] === 11) { var first = runs.shift(), last = runs.pop(); runs.push([last[0], first[1] + 12]); }
+    return runs.map(function (r) { return ((r[0] * 2 + 23) % 24) + "h–" + ((r[1] * 2 + 1) % 24) + "h"; }).join(", ");
+  }
+
+  /* Tuổi hợp, tuổi kỵ theo địa chi của ngày (dân gian, để tham khảo).
+     Hợp: lục hợp + tam hợp. Kỵ: lục xung + lục hại.
+     Xung khắc mạnh nhất (thiên khắc địa xung): chi xung và can khắc với can ngày, tức cách ngày 6 bước trong vòng 60. */
+  var GIAP_VN = ["chuột", "trâu", "hổ", "mèo", "rồng", "rắn", "ngựa", "dê", "khỉ", "gà", "chó", "lợn"];
+  function yearsOf(can, chi, from, to) { var out = []; for (var y = from; y <= to; y++) if ((y + 6) % 10 === can && (y + 8) % 12 === chi) out.push(y); return out; }
+  function tuoi(dayCan, dayChi, nowYear) {
+    var c = dayChi, ny = nowYear || 2026, xc = (c + 6) % 12;
+    var hop = [(13 - c) % 12, (c + 4) % 12, (c + 8) % 12].sort(function (a, b) { return a - b; });
+    var ky = [xc, (19 - c) % 12];
+    var xk = [(dayCan + 4) % 10, (dayCan + 6) % 10].map(function (cn) { return { name: CAN[cn] + " " + CHI[xc], years: yearsOf(cn, xc, ny - 100, ny) }; });
+    return {
+      hop: hop.map(function (i) { return { chi: CHI[i], con: GIAP_VN[i], why: i === (13 - c) % 12 ? "lục hợp" : "tam hợp" }; }),
+      ky: ky.map(function (i, k) { return { chi: CHI[i], con: GIAP_VN[i], why: k === 0 ? "xung" : "hại" }; }),
+      xk: xk
+    };
+  }
+
   var FEST_S = { "1/1": "Tết Dương lịch", "14/2": "Lễ Tình nhân", "8/3": "Quốc tế Phụ nữ", "30/4": "Ngày Thống nhất", "1/5": "Quốc tế Lao động", "1/6": "Quốc tế Thiếu nhi", "2/9": "Quốc khánh", "20/10": "Ngày Phụ nữ Việt Nam", "20/11": "Ngày Nhà giáo Việt Nam", "24/12": "Đêm Giáng sinh", "25/12": "Giáng sinh" };
   var FEST_L = { "1/1": "Mùng 1 Tết", "2/1": "Mùng 2 Tết", "3/1": "Mùng 3 Tết", "15/1": "Rằm tháng Giêng", "3/3": "Tết Hàn thực", "10/3": "Giỗ Tổ Hùng Vương", "15/4": "Lễ Phật Đản", "5/5": "Tết Đoan Ngọ", "15/7": "Lễ Vu Lan", "15/8": "Tết Trung Thu", "15/10": "Tết Hạ nguyên", "23/12": "Ông Công Ông Táo" };
   function festivals(dd, mm, yy, L) {
@@ -126,7 +155,7 @@
     TZ: TZ, jdFromDate: jdFromDate, jdToDate: jdToDate, solar2lunar: solar2lunar, lunar2solar: lunar2solar,
     leapMonthOf: leapMonthOf, monthLength: monthLength, dayInfo: dayInfo, yearCanChi: yearCanChi,
     hourIndex: hourIndex, hourName: hourName, hourRange: hourRange, goodHours: goodHours,
-    festivals: festivals, tetOf: tetOf, dayGod: dayGod, THAN: THAN,
+    festivals: festivals, tetOf: tetOf, dayGod: dayGod, THAN: THAN, tuoi: tuoi, GIAP_VN: GIAP_VN, goodHoursShort: goodHoursShort,
     CAN: CAN, CHI: CHI, GIAP: GIAP, TERMS: TERMS, TRUC: TRUC, HD: HD, WD: WD, LM: LM
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Lunar = api;
