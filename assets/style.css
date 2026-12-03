@@ -168,3 +168,4 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .shop-list a:hover{background:#fff3cf}
 .shop-list b{display:block;font-size:.92rem;line-height:1.35}
 .shop-list span{font-size:.8rem;color:var(--muted)}
+.ad-tag{display:inline-block;vertical-align:middle;font-size:11px;font-weight:600;letter-spacing:.02em;color:#7a6a55;border:1px solid #d9cdb8;border-radius:4px;padding:1px 6px;margin-left:6px;text-transform:none}
