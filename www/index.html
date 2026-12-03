@@ -12,6 +12,7 @@
 <header class="top">
   <span class="mark" aria-hidden="true">TL</span>
   <h1 id="title">Hôm nay</h1>
+  <button class="icon-btn txt" id="btn-font" type="button" aria-label="Chữ to hơn" aria-pressed="false">Aa</button>
   <button class="icon-btn" id="btn-remind" type="button" aria-label="Nhắc mùng 1, rằm">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.4H9.6A2.4 2.4 0 0 0 12 22Zm7-5.6-1.6-1.6V10a5.4 5.4 0 0 0-4.2-5.3V4a1.2 1.2 0 1 0-2.4 0v.7A5.4 5.4 0 0 0 6.6 10v4.8L5 16.4v1h14Z"/></svg>
   </button>
@@ -28,6 +29,7 @@
         <div class="big" id="s-day"></div>
         <div class="wd" id="s-wd"></div>
         <div class="fest" id="s-fest" hidden></div>
+        <span class="kyday" id="s-kyday"></span>
         <div class="lunar">
           <div><div class="lab">Âm lịch</div><div class="lday" id="s-lday"></div><div class="lmonth" id="s-lmonth"></div></div>
           <ul class="qk">
@@ -39,6 +41,7 @@
         <button class="btn solid tuoi-go" id="go-tuoi" type="button">Xem theo tuổi của bạn</button>
         <p class="saying" id="s-say"></p>
         <ul class="ccl"><li>Ngày <b id="s-cday"></b></li><li>Tháng <b id="s-cmonth"></b></li><li>Năm <b id="s-cyear"></b></li><li>Tiết <b id="s-term"></b></li><li>Thần <b id="s-god"></b></li></ul>
+        <button class="guide-link" type="button" id="open-guide">Hướng dẫn cách xem lịch</button>
       </div>
     </article>
     <div class="daynav">
@@ -51,6 +54,7 @@
     <section class="card">
       <h2>Giờ hoàng đạo</h2>
       <div class="chips" id="hd-chips"></div>
+      <p class="hx" id="s-hx"></p>
       <details class="more">
         <summary>Xem cả 12 giờ</summary>
         <ul class="hours" id="hours"></ul>
@@ -157,6 +161,13 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 2.5 2.6 3.4 2.6 6a2.6 2.6 0 0 1-5.2 0C9.4 5.4 11.5 4.5 12 2Zm-5 10h10l-1.2 10H8.2Zm2.3 2 .6 6h4.2l.6-6Z"/></svg>
     <span>Tết</span></button>
 </nav>
+
+<!-- Hướng dẫn cách xem lịch -->
+<dialog class="guide" id="guide" aria-labelledby="guide-h"><div class="guide-in">
+<div class="guide-top"><h2 id="guide-h">Cách xem tờ lịch</h2><button class="guide-x" type="button" id="close-guide" aria-label="Đóng">×</button></div>
+<dl class="guide-dl"><dt>Số to</dt><dd>Ngày dương lịch.</dd><dt>Âm lịch</dt><dd>Ngày theo tuần trăng, dùng để tính rằm, mùng một, ngày giỗ và Tết. Tính theo giờ Việt Nam.</dd><dt>Hợp tuổi, Kỵ tuổi</dt><dd>Theo địa chi của ngày. Hợp là ba con giáp tam hợp, lục hợp với ngày. Kỵ là con giáp xung và hại với ngày, nên tránh làm việc lớn.</dd><dt>Giờ tốt</dt><dd>Sáu giờ hoàng đạo trong ngày, các giờ liền nhau được gộp lại cho dễ nhìn.</dd><dt>Ngày kỵ</dt><dd>Tam nương (mùng 3, 7, 13, 18, 22, 27), Nguyệt kỵ (mùng 5, 14, 23), Dương công kỵ, Thụ tử, Sát chủ. Dân gian kiêng làm việc lớn vào những ngày này.</dd><dt>Can chi</dt><dd>Tên gọi ghép 10 Thiên can với 12 Địa chi, quay vòng 60. Năm 2026 là Bính Ngọ, năm 2027 là Đinh Mùi.</dd><dt>Tiết khí</dt><dd>24 mốc theo vị trí Mặt Trời như Lập xuân, Hạ chí, Đông chí. Nhà nông dựa vào tiết khí để biết mùa vụ.</dd><dt>Trực, Thần</dt><dd>12 Trực và 12 vị thần luân phiên coi từng ngày. Ngày có thần hoàng đạo là ngày tốt.</dd><dt>Hướng xuất hành</dt><dd>Hỷ thần mang niềm vui, Tài thần mang tài lộc. Ra khỏi nhà hoặc mở hàng thì đi về hướng đó trước.</dd><dt>Chữ to</dt><dd>Bấm nút Aa trên cùng để phóng to chữ, bấm lần nữa để trở lại.</dd></dl>
+<p class="note">Thông tin ngày giờ tốt xấu theo lịch dân gian, chỉ để tham khảo.</p>
+</div></dialog>
 
 <!-- Cài đặt nhắc ngày -->
 <div class="modal" id="m-remind" hidden>
