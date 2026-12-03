@@ -26,25 +26,19 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
-      - name: Cài thư viện và chép giao diện vào dự án Android
-        run: |
-          npm ci
-          npx cap sync android
-
       - name: Build bản phát hành (AAB) và bản thử (APK)
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace bundleRelease assembleDebug 2>&1 | tee ../gradle.log
-          test ${PIPESTATUS[0]} -eq 0
+        id: build
+        run: bash ci/build.sh
 
       - name: Bật KVM cho máy ảo
+        if: steps.build.outcome == 'success'
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
       - name: Chạy thử trên máy ảo Android 16
+        if: steps.build.outcome == 'success'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -62,7 +56,6 @@ jobs:
           mkdir -p out
           cp android/app/build/outputs/bundle/release/app-release.aab out/ 2>/dev/null || true
           cp android/app/build/outputs/apk/debug/app-debug.apk out/ 2>/dev/null || true
-          cp gradle.log out/ 2>/dev/null || true
           echo "${GITHUB_SHA}" > out/SOURCE_SHA
           cd out
           git init -q
