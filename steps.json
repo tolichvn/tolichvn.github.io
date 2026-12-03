@@ -1,0 +1,23 @@
+{
+  "node": {
+    "outputs": {
+      "node-version": "v24.22.3"
+    },
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "java": {
+    "outputs": {
+      "distribution": "Temurin-Hotspot",
+      "path": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64",
+      "version": "21.0.13+2"
+    },
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "build": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  }
+}

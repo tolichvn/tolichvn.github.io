@@ -1,0 +1,165 @@
+12-03 08:32:04.687  2165  2165 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~YK8e4353pLBjKLBELvOoZw==/com.google.android.webview-wIj6vHTb6Y5LusVVHhsipA==/WebViewGoogle.apk): ok
+12-03 08:32:04.720  2165  2284 I chromium: [1203/083204.713778:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-03 08:32:04.726  2165  2284 I chromium: [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-03 08:32:04.835   646   677 I ActivityManager: Start proc 2289:com.google.android.webview:webview_service/u0a166 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-03 08:32:04.895  2165  2300 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-03 08:32:05.442   646  2005 I ActivityManager: Start proc 2334:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.tolichvannien.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-03 08:32:05.518  2334  2334 I cr_WebViewApkApp: version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-03 08:32:05.748  2165  2165 D Capacitor: Starting BridgeActivity
+12-03 08:32:05.799  2165  2165 D Capacitor: Registering plugin instance: CapacitorCookies
+12-03 08:32:05.802  2165  2165 D Capacitor: Registering plugin instance: WebView
+12-03 08:32:05.803  2165  2165 D Capacitor: Registering plugin instance: CapacitorHttp
+12-03 08:32:05.807  2165  2165 D Capacitor: Registering plugin instance: SystemBars
+12-03 08:32:05.810  2165  2165 D Capacitor: Registering plugin instance: App
+12-03 08:32:05.811  2165  2165 D Capacitor: Registering plugin instance: LocalNotifications
+12-03 08:32:05.851  2165  2165 W Capacitor: Unable to read file at path public/plugins
+12-03 08:32:05.859  2165  2165 D Capacitor: Loading app at https://localhost
+12-03 08:32:05.930  2165  2165 D Capacitor: App started
+12-03 08:32:05.942  2165  2165 D Capacitor/AppPlugin: Firing change: true
+12-03 08:32:05.942  2165  2165 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-03 08:32:05.942  2165  2165 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-03 08:32:05.942  2165  2165 D Capacitor: App resumed
+12-03 08:32:06.000  2334  2403 W chromium: [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-03 08:32:06.000  2334  2403 W chromium: [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-03 08:32:06.000  2334  2403 W chromium: [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-03 08:32:06.010  2165  2413 W chromium: [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-03 08:32:06.103  2165  2306 D Capacitor: Handling local request: https://localhost/
+12-03 08:32:06.179   646   677 I ActivityManager: Start proc 2448:com.google.android.webview:webview_apk/u0a166 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-03 08:32:06.195  2165  2165 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-03 08:32:06.196  2165  2165 D Capacitor/AppPlugin: No listeners found for event pause
+12-03 08:32:06.196  2165  2165 D Capacitor: App paused
+12-03 08:32:06.199  2165  2165 D Capacitor/AppPlugin: Firing change: false
+12-03 08:32:06.199  2165  2165 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-03 08:32:06.199  2165  2165 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-03 08:32:06.199  2165  2165 D Capacitor: App stopped
+12-03 08:32:06.200  2165  2165 D Capacitor: Saving instance state!
+12-03 08:32:06.206  2165  2165 D Capacitor: App destroyed
+12-03 08:32:06.365  2165  2165 D Capacitor: Starting BridgeActivity
+12-03 08:32:06.381  2165  2165 D Capacitor: Registering plugin instance: CapacitorCookies
+12-03 08:32:06.386  2165  2165 D Capacitor: Registering plugin instance: WebView
+12-03 08:32:06.387  2165  2165 D Capacitor: Registering plugin instance: CapacitorHttp
+12-03 08:32:06.392  2165  2297 D Capacitor: Handling local request: https://localhost/fonts/fonts.css
+12-03 08:32:06.393  2165  2309 D Capacitor: Handling local request: https://localhost/app.css
+12-03 08:32:06.394  2165  2306 D Capacitor: Handling local request: https://localhost/art/tet-2027.webp
+12-03 08:32:06.414  2165  2165 D Capacitor: Registering plugin instance: SystemBars
+12-03 08:32:06.416  2165  2165 D Capacitor: Registering plugin instance: App
+12-03 08:32:06.417  2165  2165 D Capacitor: Registering plugin instance: LocalNotifications
+12-03 08:32:06.421  2165  2313 D Capacitor: Handling local request: https://localhost/vendor/capacitor.js
+12-03 08:32:06.478  2165  2165 W Capacitor: Unable to read file at path public/plugins
+12-03 08:32:06.482  2165  2165 D Capacitor: Loading app at https://localhost
+12-03 08:32:06.517  2165  2165 D Capacitor: App started
+12-03 08:32:06.519  2165  2165 D Capacitor/AppPlugin: Firing change: true
+12-03 08:32:06.519  2165  2165 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-03 08:32:06.519  2165  2165 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-03 08:32:06.519  2165  2165 D Capacitor: App resumed
+12-03 08:32:06.520  2165  2300 D Capacitor: Handling local request: https://localhost/
+12-03 08:32:06.534  2165  2300 D Capacitor: Handling local request: https://localhost/vendor/app.js
+12-03 08:32:06.822  2165  2306 D Capacitor: Handling local request: https://localhost/vendor/local-notifications.js
+12-03 08:32:06.823  2165  2306 D Capacitor: Handling local request: https://localhost/lunar.js
+12-03 08:32:06.831  2165  2313 D Capacitor: Handling local request: https://localhost/tuoi.js
+12-03 08:32:06.832  2165  2309 D Capacitor: Handling local request: https://localhost/main.js
+12-03 08:32:06.832  2165  2309 D Capacitor: Handling local request: https://localhost/fonts/fonts.css
+12-03 08:32:06.833  2165  2309 D Capacitor: Handling local request: https://localhost/app.css
+12-03 08:32:06.833  2165  2309 D Capacitor: Handling local request: https://localhost/art/tet-2027.webp
+12-03 08:32:06.833  2165  2309 D Capacitor: Handling local request: https://localhost/vendor/capacitor.js
+12-03 08:32:06.834  2165  2309 D Capacitor: Handling local request: https://localhost/vendor/app.js
+12-03 08:32:06.834  2165  2309 D Capacitor: Handling local request: https://localhost/vendor/local-notifications.js
+12-03 08:32:06.834  2165  2309 D Capacitor: Handling local request: https://localhost/lunar.js
+12-03 08:32:06.848  2165  2300 D Capacitor: Handling local request: https://localhost/tuoi.js
+12-03 08:32:06.858  2165  2313 D Capacitor: Handling local request: https://localhost/main.js
+12-03 08:32:07.094  2448  2538 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:58)
+12-03 08:32:07.410  2448  2448 E chromium: [1203/083207.409978:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+12-03 08:32:08.098  2165  2297 D Capacitor: Handling local request: https://localhost/fonts/lora-latin-700-normal.woff2
+12-03 08:32:08.099  2165  2306 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-latin-700-normal.woff2
+12-03 08:32:08.099  2165  2306 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-latin-600-normal.woff2
+12-03 08:32:08.103  2165  2313 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-latin-400-normal.woff2
+12-03 08:32:08.110  2165  2297 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-vietnamese-600-normal.woff2
+12-03 08:32:08.124  2165  2300 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-vietnamese-400-normal.woff2
+12-03 08:32:08.132  2165  2297 D Capacitor: Handling local request: https://localhost/fonts/lora-vietnamese-700-normal.woff2
+12-03 08:32:08.137  2165  2300 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-vietnamese-700-normal.woff2
+12-03 08:32:08.180  2165  2313 D Capacitor: Handling local request: https://localhost/fonts/lora-latin-700-normal.woff2
+12-03 08:32:08.181  2165  2313 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-latin-700-normal.woff2
+12-03 08:32:08.195  2165  2309 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-latin-600-normal.woff2
+12-03 08:32:08.195  2165  2300 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-latin-400-normal.woff2
+12-03 08:32:08.200  2165  2306 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-vietnamese-600-normal.woff2
+12-03 08:32:08.200  2165  2306 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-vietnamese-400-normal.woff2
+12-03 08:32:08.201  2165  2306 D Capacitor: Handling local request: https://localhost/fonts/lora-vietnamese-700-normal.woff2
+12-03 08:32:08.201  2165  2306 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-vietnamese-700-normal.woff2
+12-03 08:32:08.346  2165  2297 D Capacitor: Handling local request: https://localhost/art/w48.webp
+12-03 08:32:08.347  2165  2300 D Capacitor: Handling local request: https://localhost/fonts/lora-latin-400-italic.woff2
+12-03 08:32:08.389  2165  2297 D Capacitor: Handling local request: https://localhost/fonts/lora-vietnamese-400-italic.woff2
+12-03 08:32:08.418  2165  2297 D Capacitor: Handling local request: https://localhost/art/w48.webp
+12-03 08:32:08.460  2165  2297 D Capacitor: Handling local request: https://localhost/fonts/lora-latin-400-italic.woff2
+12-03 08:32:08.468  2165  2297 D Capacitor: Handling local request: https://localhost/fonts/lora-vietnamese-400-italic.woff2
+12-03 08:32:11.376  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:11.377  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:11.379  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:11.387  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:11.388  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:11.389  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:11.389  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:11.390  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:11.528  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 61821324, pluginId: App, methodName: addListener
+12-03 08:32:11.529  2165  2165 V Capacitor: callback: 61821324, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-03 08:32:11.531  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 61821325, pluginId: App, methodName: addListener
+12-03 08:32:11.531  2165  2165 V Capacitor: callback: 61821325, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-03 08:32:11.531  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 61821326, pluginId: LocalNotifications, methodName: createChannel
+12-03 08:32:11.532  2165  2165 V Capacitor: callback: 61821326, pluginId: LocalNotifications, methodName: createChannel, methodData: {"id":"nhac-ngay","name":"Nhắc mùng 1, rằm","description":"Nhắc các ngày cúng: mùng 1, rằm và ngày lễ âm lịch","importance":4,"visibility":1}
+12-03 08:32:11.533  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 61821327, pluginId: LocalNotifications, methodName: addListener
+12-03 08:32:11.533  2165  2165 V Capacitor: callback: 61821327, pluginId: LocalNotifications, methodName: addListener, methodData: {"eventName":"localNotificationActionPerformed"}
+12-03 08:32:11.534  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 120809614, pluginId: App, methodName: addListener
+12-03 08:32:11.534  2165  2165 V Capacitor: callback: 120809614, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-03 08:32:11.535  2165  2165 W LegacyMessageQueue: 	at org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil$InvocationHandlerWithDelegateGetter.invoke(BoundaryInterfaceReflectionUtil.java:168)
+12-03 08:32:11.535  2165  2165 W LegacyMessageQueue: 	at WV.ZY.run(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:98)
+12-03 08:32:11.537  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 120809615, pluginId: App, methodName: addListener
+12-03 08:32:11.537  2165  2165 V Capacitor: callback: 120809615, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-03 08:32:11.539  2165  2165 W LegacyMessageQueue: 	at org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil$InvocationHandlerWithDelegateGetter.invoke(BoundaryInterfaceReflectionUtil.java:168)
+12-03 08:32:11.539  2165  2165 W LegacyMessageQueue: 	at WV.ZY.run(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:98)
+12-03 08:32:11.539  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 120809616, pluginId: LocalNotifications, methodName: createChannel
+12-03 08:32:11.541  2165  2165 V Capacitor: callback: 120809616, pluginId: LocalNotifications, methodName: createChannel, methodData: {"id":"nhac-ngay","name":"Nhắc mùng 1, rằm","description":"Nhắc các ngày cúng: mùng 1, rằm và ngày lễ âm lịch","importance":4,"visibility":1}
+12-03 08:32:11.542  2165  2165 W LegacyMessageQueue: 	at org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil$InvocationHandlerWithDelegateGetter.invoke(BoundaryInterfaceReflectionUtil.java:168)
+12-03 08:32:11.542  2165  2165 W LegacyMessageQueue: 	at WV.ZY.run(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:98)
+12-03 08:32:11.544  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 120809617, pluginId: LocalNotifications, methodName: addListener
+12-03 08:32:11.545  2165  2165 V Capacitor: callback: 120809617, pluginId: LocalNotifications, methodName: addListener, methodData: {"eventName":"localNotificationActionPerformed"}
+12-03 08:32:11.546  2165  2165 W LegacyMessageQueue: 	at org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil$InvocationHandlerWithDelegateGetter.invoke(BoundaryInterfaceReflectionUtil.java:168)
+12-03 08:32:11.546  2165  2165 W LegacyMessageQueue: 	at WV.ZY.run(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:98)
+12-03 08:32:11.564  2165  2306 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-03 08:32:11.565  2165  2306 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-03 08:32:12.308  2165  2165 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-03 08:32:19.131  1772  3086 W chromium: [1203/083219.130511:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-03 08:32:19.131  1772  3086 W chromium: 
+12-03 08:32:19.834  1772  2574 W earchbox:search: Verification of void org.chromium.net.impl.CronetUrlRequest.onStatus(org.chromium.net.impl.VersionSafeCallbacks$UrlRequestStatusListener, int) took 245.217ms (44.86 bytecodes/s) (0B arena alloc)
+12-03 08:32:27.731  2165  2297 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-latin-500-normal.woff2
+12-03 08:32:27.736  2165  2297 D Capacitor: Handling local request: https://localhost/fonts/be-vietnam-pro-vietnamese-500-normal.woff2
+12-03 08:32:31.888  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:31.896  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 61821328, pluginId: LocalNotifications, methodName: checkPermissions
+12-03 08:32:31.896  2165  2165 V Capacitor: callback: 61821328, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-03 08:32:31.909  2165  2165 I Capacitor/Console: File:  - Line 334 - Msg: {"display":"granted"}
+12-03 08:32:31.928  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:31.958  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 61821329, pluginId: LocalNotifications, methodName: getPending
+12-03 08:32:31.958  2165  2165 V Capacitor: callback: 61821329, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-03 08:32:31.973  2165  2165 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[]}
+12-03 08:32:32.076  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:32.099  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 61821330, pluginId: LocalNotifications, methodName: schedule
+12-03 08:32:32.123  2165  2165 V Capacitor: callback: 61821330, pluginId: LocalNotifications, methodName: schedule, methodData: {"notifications":[{"id":202612091,"title":"Hôm nay mùng 1 tháng Mười một","body":"Ngày Đinh Tỵ. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.","schedule":{"at":"2026-12-08T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2026,"m":12,"d":9}},{"id":202612231,"title":"Hôm nay rằm tháng Mười một","body":"Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.","schedule":{"at":"2026-12-22T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2026,"m":12,"d":23}},{"id":202701081,"title":"Hôm nay mùng 1 tháng Chạp","body":"Ngày Đinh Hợi. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.","schedule":{"at":"2027-01-07T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2027,"m":1,"d":8}},{"id":202701221,"title":"Hôm nay rằm tháng Chạp","body":"Ngày Tân Sửu. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.","schedule":{"at":"2027-01-21T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2027,"m":1,"d":22}},{"id":202701301,"title":"Hôm nay ngày cúng ông Công ông Táo","body":"Ngày Kỷ Dậu. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.","schedule":{"at":"2027-01-29T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2027,"m":1,"d":30}},{"id":202702051,"title":"Hôm nay giao thừa","body":"Ngày Ất Mão. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.","schedule":{"at":"2027-02-04T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2027,"m":2,"d":5}},{"id":202702061,"title":"Hôm nay mùng 1 Tết","body":"Ngày Bính Thìn. Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi.","schedule":{"at":"2027-02-05T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2027,"m":2,"d":6}},{"id":202702071,"title":"Hôm nay mùng 2 Tết","body":"Ngày Đinh Tỵ. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.","schedule":{"at":"2027-02-06T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2027,"m":2,"d":7}},{"id":202702081,"title":"Hôm nay mùng 3 Tết","body":"Ngày Mậu Ngọ. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.","schedule":{"at":"2027-02-07T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2027,"m":2,"d":8}},{"id":202702201,"title":"Hôm nay rằm tháng Giêng","body":"Ngày Canh Ngọ. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.","schedule":{"at":"2027-02-19T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2027,"m":2,"d":20}},{"id":202703081,"title":"Hôm nay mùng 1 tháng Hai","body":"Ngày Bính Tuất. Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi.","schedule":{"at":"2027-03-07T23:30:00.000Z","allowWhileIdle":true},"channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false,"extra":{"y":2027,"m":3,"d":8}},{"id":202703221,"title":"Hôm nay rằm tháng Hai","body":"Ngày Canh Tý. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.","sche
+12-03 08:32:32.880  2165  2165 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[{"id":202612091},{"id":202612231},{"id":202701081},{"id":202701221},{"id":202701301},{"id":202702051},{"id":202702061},{"id":202702071},{"id":202702081},{"id":202702201},{"id":202703081},{"id":202703221},{"id":202704071},{"id":202704091},{"id":202704161},{"id":202704211},{"id":202705061},{"id":202705201},{"id":202706051},{"id":202706091},{"id":202706191},{"id":202707041},{"id":202707181},{"id":202708021},{"id":202708161},{"id":202709011},{"id":202709151},{"id":202709301},{"id":202710141},{"id":202710291},{"id":202711121},{"id":202711281},{"id":202712121},{"id":202712281}]}
+12-03 08:32:36.796  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:36.797  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 61821331, pluginId: LocalNotifications, methodName: getPending
+12-03 08:32:36.797  2165  2165 V Capacitor: callback: 61821331, pluginId: LocalNotifications, methodName: getPending, methodData: {}
+12-03 08:32:36.885  2165  2165 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[{"id":202702071,"title":"Hôm nay mùng 2 Tết","body":"Ngày Đinh Tỵ. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.","schedule":{"at":"Sat Feb 06 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":2,"d":7},"isExactNotification":false,"isExactMandatory":false},{"id":202702051,"title":"Hôm nay giao thừa","body":"Ngày Ất Mão. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.","schedule":{"at":"Thu Feb 04 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":2,"d":5},"isExactNotification":false,"isExactMandatory":false},{"id":202704091,"title":"Hôm nay Tết Hàn thực","body":"Ngày Mậu Ngọ. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.","schedule":{"at":"Thu Apr 08 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":4,"d":9},"isExactNotification":false,"isExactMandatory":false},{"id":202706191,"title":"Hôm nay rằm tháng Năm","body":"Ngày Kỷ Tỵ. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.","schedule":{"at":"Fri Jun 18 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":6,"d":19},"isExactNotification":false,"isExactMandatory":false},{"id":202707041,"title":"Hôm nay mùng 1 tháng Sáu","body":"Ngày Giáp Thân. Giờ hoàng đạo: Tý, Sửu, Thìn, Tỵ, Mùi, Tuất.","schedule":{"at":"Sat Jul 03 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":7,"d":4},"isExactNotification":false,"isExactMandatory":false},{"id":202701081,"title":"Hôm nay mùng 1 tháng Chạp","body":"Ngày Đinh Hợi. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.","schedule":{"at":"Thu Jan 07 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":1,"d":8},"isExactNotification":false,"isExactMandatory":false},{"id":202705061,"title":"Hôm nay mùng 1 tháng Tư","body":"Ngày Ất Dậu. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.","schedule":{"at":"Wed May 05 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":5,"d":6},"isExactNotification":false,"isExactMandatory":false},{"id":202706051,"title":"Hôm nay mùng 1 tháng Năm","body":"Ngày Ất Mão. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.","schedule":{"at":"Fri Jun 04 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":6,"d":5},"isExactNotification":false,"isExactMandatory":false},{"id":202707181,"title":"Hôm nay rằm tháng Sáu","body":"Ngày Mậu Tuất. Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi.","schedule":{"at":"Sat Jul 17 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":7,"d":18},"isExactNotification":false,"isExactMandatory":false},{"id":202703081,"title":"Hôm nay mùng 1 tháng Hai","body":"Ngày Bính Tuất. Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi.","schedule":{"at":"Sun Mar 07 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":3,"d":8},"isExactNotification":false,"isExactMandatory":false},{"id":202704071,"title":"Hôm nay mùng 1 tháng Ba","body":"Ngày Bính Thìn. Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi.","schedule":{"at":"Tue Apr 06 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":4,"d":7},"isExactNotification":false,"isExactMandatory":false},{"id":202701221,"title":"Hôm nay rằm tháng Chạp","body":"Ngày Tân Sửu. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.","schedule":{"at":"Thu Jan 21 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":1,"d":22},"isExactNotification":false,"isExactMandatory":false},{"id":202704211,"title":"Hôm nay rằm tháng Ba","body":"Ngày Canh Ngọ. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.","schedule":{"at":"Tue Apr 20 23:30:00 UTC 2027","count":1,"repeats":false},"extra":{"y":2027,"m":4,"d":21},"isExactNotification":false,"isExactMandatory":false},{"id":202705201,"title":"Hôm nay lễ Phật Đản","body":"Ngày Kỷ Hợi. Gi
+12-03 08:32:36.952  2165  2165 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-03 08:32:36.953  2165  2165 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 61821332, pluginId: LocalNotifications, methodName: schedule
+12-03 08:32:36.953  2165  2165 V Capacitor: callback: 61821332, pluginId: LocalNotifications, methodName: schedule, methodData: {"notifications":[{"id":7,"title":"Hôm nay rằm tháng Mười một","body":"Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.","channelId":"nhac-ngay","smallIcon":"ic_stat_tolich","iconColor":"#c8202c","isExactNotification":false}]}
+12-03 08:32:37.049  2165  2469 V Capacitor/LocalNotificationsPlugin: Notifying listeners for event localNotificationReceived
+12-03 08:32:37.059  2165  2469 D Capacitor/LocalNotificationsPlugin: No listeners found for event localNotificationReceived
+12-03 08:32:37.323  2165  2165 I Capacitor/Console: File:  - Line 334 - Msg: {"notifications":[{"id":7}]}
+12-03 08:32:44.604  2165  2165 V Capacitor/AppPlugin: Notifying listeners for event backButton
+12-03 08:32:44.613  2165  2165 I Capacitor/Console: File:  - Line 334 - Msg: {"canGoBack":false}
+12-03 08:32:45.654  2165  2165 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-03 08:32:45.654  2165  2165 D Capacitor/AppPlugin: No listeners found for event pause
+12-03 08:32:45.654  2165  2165 D Capacitor: App paused
+12-03 08:32:46.682  2165  2165 D Capacitor/AppPlugin: Firing change: false
+12-03 08:32:46.683  2165  2165 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-03 08:32:46.683  2165  2165 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-03 08:32:46.683  2165  2165 D Capacitor: App stopped
+12-03 08:32:46.684  2165  2165 D Capacitor: Saving instance state!

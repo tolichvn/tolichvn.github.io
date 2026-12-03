@@ -1,0 +1,108 @@
+{
+  "steps": [
+    [
+      "pid",
+      "2165"
+    ],
+    [
+      "targets",
+      [
+        "https://localhost/",
+        "https://localhost/"
+      ]
+    ],
+    [
+      "native",
+      true
+    ],
+    [
+      "plugins",
+      [
+        "object",
+        "object",
+        true
+      ]
+    ],
+    [
+      "title",
+      "Hôm nay"
+    ],
+    [
+      "today",
+      [
+        "3",
+        "25",
+        "Tân Hợi"
+      ]
+    ],
+    [
+      "fonts",
+      "Lora 700, Lora 700, Lora 400, Lora 400, Be Vietnam Pro 400, Be Vietnam Pro 400, Be Vietnam Pro 600, Be Vietnam Pro 600, Be Vietnam Pro 700, Be Vietnam Pro 700"
+    ],
+    [
+      "insets",
+      "0px / 0px"
+    ],
+    [
+      "remind-status",
+      "Đã bật. Lần nhắc tới: mùng 1 tháng Mười một, 9/12."
+    ],
+    [
+      "pending",
+      "34 | first: {\"t\":\"Hôm nay mùng 2 Tết\",\"at\":\"Sat Feb 06 23:30:00 UTC 2027\"}"
+    ],
+    [
+      "test-notif",
+      "{\"notifications\":[{\"id\":7}]}"
+    ],
+    [
+      "after-back",
+      "Hôm nay"
+    ],
+    [
+      "console",
+      [
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cnative %cLocalNotifications.addListener (#61821327) font-weight: lighter; color: gray font-weight: bold; color: #000",
+        "dir: Object",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cresult %cLocalNotifications.createChannel (#61821326) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444",
+        "dir: ",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cnative %cLocalNotifications.checkPermissions (#61821328) font-weight: lighter; color: gray font-weight: bold; color: #000",
+        "dir: Object",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cresult %cLocalNotifications.checkPermissions (#61821328) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444",
+        "dir: {\"display\":\"granted\"}",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cnative %cLocalNotifications.getPending (#61821329) font-weight: lighter; color: gray font-weight: bold; color: #000",
+        "dir: Object",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cresult %cLocalNotifications.getPending (#61821329) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444",
+        "dir: {\"notifications\":[]}",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cnative %cLocalNotifications.schedule (#61821330) font-weight: lighter; color: gray font-weight: bold; color: #000",
+        "dir: Object",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cresult %cLocalNotifications.schedule (#61821330) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444",
+        "dir: {\"notifications\":[{\"id\":202612091},{\"id\":202612231},{\"id\":202701081},{\"id\":202701221},{\"id\":202701301},{\"id\":202702051},{\"id\":202702061},{\"id\":202702071},{\"id\":202702081},{\"id\":202702201},{\"id\":202703081},{\"id\":202703221},{\"id\":202704071},{\"id\":202704091},{\"id\":202704161},{\"id\":202704211},{\"id\":202705061},{\"id\":202705201},{\"id\":202706051},{\"id\":202706091},{\"id\":202706191},{\"id\":202707041},{\"id\":202707181},{\"id\":202708021},{\"id\":202708161},{\"id\":202709011},{\"id\":202709151},{\"id\":202709301},{\"id\":202710141},{\"id\":202710291},{\"id\":202711121},{\"id\":202711281},{\"id\":202712121},{\"id\":202712281}]}",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cnative %cLocalNotifications.getPending (#61821331) font-weight: lighter; color: gray font-weight: bold; color: #000",
+        "dir: Object",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cresult %cLocalNotifications.getPending (#61821331) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444",
+        "dir: {\"notifications\":[{\"id\":202702071,\"title\":\"Hôm nay mùng 2 Tết\",\"body\":\"Ngày Đinh Tỵ. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.\",\"schedule\":{\"at\":\"Sat Feb 06 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":2,\"d\":7},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202702051,\"title\":\"Hôm nay giao thừa\",\"body\":\"Ngày Ất Mão. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.\",\"schedule\":{\"at\":\"Thu Feb 04 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":2,\"d\":5},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202704091,\"title\":\"Hôm nay Tết Hàn thực\",\"body\":\"Ngày Mậu Ngọ. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.\",\"schedule\":{\"at\":\"Thu Apr 08 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":4,\"d\":9},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202706191,\"title\":\"Hôm nay rằm tháng Năm\",\"body\":\"Ngày Kỷ Tỵ. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.\",\"schedule\":{\"at\":\"Fri Jun 18 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":6,\"d\":19},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202707041,\"title\":\"Hôm nay mùng 1 tháng Sáu\",\"body\":\"Ngày Giáp Thân. Giờ hoàng đạo: Tý, Sửu, Thìn, Tỵ, Mùi, Tuất.\",\"schedule\":{\"at\":\"Sat Jul 03 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":7,\"d\":4},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202701081,\"title\":\"Hôm nay mùng 1 tháng Chạp\",\"body\":\"Ngày Đinh Hợi. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.\",\"schedule\":{\"at\":\"Thu Jan 07 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":1,\"d\":8},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202705061,\"title\":\"Hôm nay mùng 1 tháng Tư\",\"body\":\"Ngày Ất Dậu. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.\",\"schedule\":{\"at\":\"Wed May 05 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":5,\"d\":6},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202706051,\"title\":\"Hôm nay mùng 1 tháng Năm\",\"body\":\"Ngày Ất Mão. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.\",\"schedule\":{\"at\":\"Fri Jun 04 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":6,\"d\":5},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202707181,\"title\":\"Hôm nay rằm tháng Sáu\",\"body\":\"Ngày Mậu Tuất. Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi.\",\"schedule\":{\"at\":\"Sat Jul 17 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":7,\"d\":18},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202703081,\"title\":\"Hôm nay mùng 1 tháng Hai\",\"body\":\"Ngày Bính Tuất. Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi.\",\"schedule\":{\"at\":\"Sun Mar 07 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":3,\"d\":8},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202704071,\"title\":\"Hôm nay mùng 1 tháng Ba\",\"body\":\"Ngày Bính Thìn. Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi.\",\"schedule\":{\"at\":\"Tue Apr 06 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":4,\"d\":7},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202701221,\"title\":\"Hôm nay rằm tháng Chạp\",\"body\":\"Ngày Tân Sửu. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.\",\"schedule\":{\"at\":\"Thu Jan 21 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":1,\"d\":22},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202704211,\"title\":\"Hôm nay rằm tháng Ba\",\"body\":\"Ngày Canh Ngọ. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.\",\"schedule\":{\"at\":\"Tue Apr 20 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":4,\"d\":21},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202705201,\"title\":\"Hôm nay lễ Phật Đản\",\"body\":\"Ngày Kỷ Hợi. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.\",\"schedule\":{\"at\":\"Wed May 19 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":5,\"d\":20},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202703221,\"title\":\"Hôm nay rằm tháng Hai\",\"body\":\"Ngày Canh Tý. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.\",\"schedule\":{\"at\":\"Sun Mar 21 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":3,\"d\":22},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202709301,\"title\":\"Hôm nay mùng 1 tháng Chín\",\"body\":\"Ngày Nhâm Tý. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.\",\"schedule\":{\"at\":\"Wed Sep 29 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":9,\"d\":30},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202701301,\"title\":\"Hôm nay ngày cúng ông Công ông Táo\",\"body\":\"Ngày Kỷ Dậu. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.\",\"schedule\":{\"at\":\"Fri Jan 29 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":1,\"d\":30},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202710291,\"title\":\"Hôm nay mùng 1 tháng Mười\",\"body\":\"Ngày Tân Tỵ. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.\",\"schedule\":{\"at\":\"Thu Oct 28 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":10,\"d\":29},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202711281,\"title\":\"Hôm nay mùng 1 tháng Mười một\",\"body\":\"Ngày Tân Hợi. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.\",\"schedule\":{\"at\":\"Sat Nov 27 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":11,\"d\":28},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202711121,\"title\":\"Hôm nay Tết Hạ nguyên\",\"body\":\"Ngày Ất Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.\",\"schedule\":{\"at\":\"Thu Nov 11 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":11,\"d\":12},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202702081,\"title\":\"Hôm nay mùng 3 Tết\",\"body\":\"Ngày Mậu Ngọ. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.\",\"schedule\":{\"at\":\"Sun Feb 07 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":2,\"d\":8},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202704161,\"title\":\"Hôm nay giỗ Tổ Hùng Vương\",\"body\":\"Ngày Ất Sửu. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.\",\"schedule\":{\"at\":\"Thu Apr 15 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":4,\"d\":16},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202702061,\"title\":\"Hôm nay mùng 1 Tết\",\"body\":\"Ngày Bính Thìn. Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi.\",\"schedule\":{\"at\":\"Fri Feb 05 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":2,\"d\":6},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202708021,\"title\":\"Hôm nay mùng 1 tháng Bảy\",\"body\":\"Ngày Quý Sửu. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.\",\"schedule\":{\"at\":\"Sun Aug 01 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":8,\"d\":2},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202709011,\"title\":\"Hôm nay mùng 1 tháng Tám\",\"body\":\"Ngày Quý Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.\",\"schedule\":{\"at\":\"Tue Aug 31 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":9,\"d\":1},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202709151,\"title\":\"Hôm nay Tết Trung Thu\",\"body\":\"Ngày Đinh Dậu. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.\",\"schedule\":{\"at\":\"Tue Sep 14 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":9,\"d\":15},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202708161,\"title\":\"Hôm nay lễ Vu Lan\",\"body\":\"Ngày Đinh Mão. Giờ hoàng đạo: Tý, Dần, Mão, Ngọ, Mùi, Dậu.\",\"schedule\":{\"at\":\"Sun Aug 15 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":8,\"d\":16},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202702201,\"title\":\"Hôm nay rằm tháng Giêng\",\"body\":\"Ngày Canh Ngọ. Giờ hoàng đạo: Tý, Sửu, Mão, Ngọ, Thân, Dậu.\",\"schedule\":{\"at\":\"Fri Feb 19 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":2,\"d\":20},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202612231,\"title\":\"Hôm nay rằm tháng Mười một\",\"body\":\"Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.\",\"schedule\":{\"at\":\"Tue Dec 22 23:30:00 UTC 2026\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2026,\"m\":12,\"d\":23},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202712281,\"title\":\"Hôm nay mùng 1 tháng Chạp\",\"body\":\"Ngày Tân Tỵ. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.\",\"schedule\":{\"at\":\"Mon Dec 27 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":12,\"d\":28},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202612091,\"title\":\"Hôm nay mùng 1 tháng Mười một\",\"body\":\"Ngày Đinh Tỵ. Giờ hoàng đạo: Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi.\",\"schedule\":{\"at\":\"Tue Dec 08 23:30:00 UTC 2026\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2026,\"m\":12,\"d\":9},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202706091,\"title\":\"Hôm nay Tết Đoan Ngọ\",\"body\":\"Ngày Kỷ Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.\",\"schedule\":{\"at\":\"Tue Jun 08 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":6,\"d\":9},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202710141,\"title\":\"Hôm nay rằm tháng Chín\",\"body\":\"Ngày Bính Dần. Giờ hoàng đạo: Tý, Sửu, Thìn, Tỵ, Mùi, Tuất.\",\"schedule\":{\"at\":\"Wed Oct 13 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":10,\"d\":14},\"isExactNotification\":false,\"isExactMandatory\":false},{\"id\":202712121,\"title\":\"Hôm nay rằm tháng Mười một\",\"body\":\"Ngày Ất Sửu. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.\",\"schedule\":{\"at\":\"Sat Dec 11 23:30:00 UTC 2027\",\"count\":1,\"repeats\":false},\"extra\":{\"y\":2027,\"m\":12,\"d\":12},\"isExactNotification\":false,\"isExactMandatory\":false}]}",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cnative %cLocalNotifications.schedule (#61821332) font-weight: lighter; color: gray font-weight: bold; color: #000",
+        "dir: Object",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cresult %cLocalNotifications.schedule (#61821332) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444",
+        "dir: {\"notifications\":[{\"id\":7}]}",
+        "endGroup: console.groupEnd",
+        "startGroupCollapsed: %cresult %cApp.addListener (#61821324) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444",
+        "dir: {\"canGoBack\":false}",
+        "endGroup: console.groupEnd"
+      ]
+    ]
+  ]
+}
