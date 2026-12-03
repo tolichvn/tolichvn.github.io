@@ -13,77 +13,72 @@
         android:layout_height="wrap_content"
         android:background="#1c3f94"
         android:gravity="center"
-        android:paddingTop="5dp"
-        android:paddingBottom="5dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
         android:text="Tháng 12, 2026"
         android:textColor="#ffffff"
-        android:textSize="13sp"
+        android:textSize="12sp"
         android:fontFamily="serif"
         android:textStyle="bold"
-        android:maxLines="1" />
+        android:maxLines="1"
+        android:ellipsize="end" />
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/w_day"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="vertical"
         android:gravity="center"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp">
+        android:text="3"
+        android:textColor="#1c3f94"
+        android:textSize="56sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="22sp"
+        android:autoSizeMaxTextSize="72sp"
+        android:autoSizeStepGranularity="2sp"
+        android:fontFamily="serif"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        android:maxLines="1" />
 
-        <TextView
-            android:id="@+id/w_day"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="3"
-            android:textColor="#1c3f94"
-            android:textSize="54sp"
-            android:fontFamily="serif"
-            android:textStyle="bold"
-            android:includeFontPadding="false" />
+    <TextView
+        android:id="@+id/w_wd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Thứ năm"
+        android:textColor="#1c3f94"
+        android:textSize="14sp"
+        android:fontFamily="serif"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end" />
 
-        <TextView
-            android:id="@+id/w_wd"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Thứ năm"
-            android:textColor="#1c3f94"
-            android:textSize="15sp"
-            android:fontFamily="serif"
-            android:textStyle="bold"
-            android:maxLines="1" />
+    <TextView
+        android:id="@+id/w_lunar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp"
+        android:text="Âm lịch 25/10"
+        android:textColor="#1b2328"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end" />
 
-        <TextView
-            android:id="@+id/w_lunar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="25 tháng Mười"
-            android:textColor="#1b2328"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/w_canchi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Ngày Tân Hợi"
-            android:textColor="#5a676b"
-            android:textSize="12sp"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/w_fest"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text=""
-            android:textColor="#c8202c"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:visibility="gone" />
-    </LinearLayout>
+    <TextView
+        android:id="@+id/w_sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp"
+        android:paddingBottom="6dp"
+        android:text="Ngày Tân Hợi"
+        android:textColor="#5a676b"
+        android:textSize="11sp"
+        android:maxLines="1"
+        android:ellipsize="end" />
 </LinearLayout>

@@ -55,7 +55,7 @@ shot("06-nhac-ngay");
 log("pending", await ev("capacitorLocalNotifications.LocalNotifications.getPending().then(r=>r.notifications.length+' | first: '+JSON.stringify(r.notifications[0]&&{t:r.notifications[0].title,at:r.notifications[0].schedule&&r.notifications[0].schedule.at}))"));
 await ev("document.getElementById('r-close').click()");
 // Hiện ngay một thông báo mẫu để xem biểu tượng, chữ
-log("test-notif", await ev("capacitorLocalNotifications.LocalNotifications.schedule({notifications:[{id:7,title:'Hôm nay rằm tháng Mười một',body:'Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.',channelId:'nhac-ngay',smallIcon:'ic_stat_tolich',iconColor:'#c8202c'}]}).then(r=>JSON.stringify(r))"));
+log("test-notif", await ev("capacitorLocalNotifications.LocalNotifications.schedule({notifications:[{id:7,title:'Hôm nay rằm tháng Mười một',body:'Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.',channelId:'nhac-ngay',smallIcon:'ic_stat_tolich',iconColor:'#c8202c',isExactNotification:false}]}).then(r=>JSON.stringify(r))"));
 await sleep(2500);
 sh("adb shell cmd statusbar expand-notifications"); await sleep(2000); shot("07-thong-bao");
 sh("adb shell cmd statusbar collapse"); await sleep(800);

@@ -52,14 +52,16 @@ main{padding:14px 14px calc(var(--tabs) + var(--sb) + 18px);max-width:640px;marg
 .big{font-family:var(--display);font-weight:700;font-size:7.4rem;line-height:.98;color:var(--day);font-variant-numeric:lining-nums}
 .wd{font-family:var(--display);font-weight:700;font-size:1.7rem;color:var(--day);line-height:1.2}
 .fest{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font-weight:600;font-size:.82rem;padding:3px 10px;border-radius:4px}
-.lunar{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:12px;padding-top:12px;border-top:2px solid var(--day);text-align:left}
-.lunar>ul{border-left:1px solid var(--line);padding-left:12px}
+.lunar{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding-top:12px;border-top:2px solid var(--day);text-align:left}
+.lunar>div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-right:12px;min-width:0}
+.lunar>ul{border-left:1px solid var(--line);padding-left:12px;min-width:0}
 .lab{font-size:.8rem;font-weight:600;color:var(--muted)}
 .lday{font-family:var(--display);font-weight:700;font-size:3.2rem;line-height:1}
-.lmonth{font-weight:600;font-size:.84rem;max-width:9em}
+.lmonth{font-weight:600;font-size:.84rem}
 .cc{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:.88rem}
-.cc li{display:grid;grid-template-columns:3.6em 1fr;gap:4px}
-.cc span{color:var(--muted)}
+.cc li{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cc span{color:var(--muted);flex:none}
+.cc b{text-align:right}
 .saying{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-family:var(--display);font-style:italic;font-size:1.02rem;text-wrap:balance}
 .daynav{display:flex;justify-content:space-between;gap:8px}
 .hint{margin:-6px 0 0;text-align:center;color:var(--muted);font-size:.78rem}
@@ -106,7 +108,6 @@ main{padding:14px 14px calc(var(--tabs) + var(--sb) + 18px);max-width:640px;marg
 .cell.t7 b{color:var(--green)}.cell.cn b,.cell.le b{color:var(--red)}
 .cell small{font-size:.66rem;color:var(--muted)}
 .cell small.m1{color:var(--red);font-weight:700}
-.cell.le::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--red)}
 .cell.today{background:var(--gold);border-color:var(--text)}
 .cell.today b,.cell.today small{color:var(--gold-text)}
 .cell.sel{border-color:var(--ink)}

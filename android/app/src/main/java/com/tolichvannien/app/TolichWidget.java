@@ -7,7 +7,6 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.view.View;
 import android.widget.RemoteViews;
 
 import java.util.Calendar;
@@ -69,13 +68,14 @@ public class TolichWidget extends AppWidgetProvider {
         v.setTextColor(R.id.w_day, color);
         v.setTextViewText(R.id.w_wd, LunarCalc.WD[dow]);
         v.setTextColor(R.id.w_wd, color);
-        v.setTextViewText(R.id.w_lunar, L.d + " tháng " + LunarCalc.LM[L.m] + (L.leap ? " nhuận" : ""));
-        v.setTextViewText(R.id.w_canchi, "Ngày " + LunarCalc.dayCanChi(L.jd) + ", năm " + LunarCalc.yearCanChi(L.y));
+        v.setTextViewText(R.id.w_lunar, "Âm lịch " + L.d + "/" + L.m + (L.leap ? " nhuận" : ""));
+        // Ngày lễ thì hiện tên lễ (chữ đỏ), không thì hiện can chi của ngày
         if (fest.length() > 0) {
-            v.setTextViewText(R.id.w_fest, fest);
-            v.setViewVisibility(R.id.w_fest, View.VISIBLE);
+            v.setTextViewText(R.id.w_sub, fest);
+            v.setTextColor(R.id.w_sub, RED);
         } else {
-            v.setViewVisibility(R.id.w_fest, View.GONE);
+            v.setTextViewText(R.id.w_sub, "Ngày " + LunarCalc.dayCanChi(L.jd));
+            v.setTextColor(R.id.w_sub, 0xFF5A676B);
         }
 
         Intent open = new Intent(context, MainActivity.class);
