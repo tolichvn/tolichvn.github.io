@@ -11,7 +11,7 @@ const BUILD = { y: 2026, m: 12, d: 2 }; // ngày dựng bản đầu (chỉ dùn
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, A, "art").replace(/art$/, FLAT ? "" : "art"), { recursive: true });
-for (const f of ["lunar.js", "app.js", "style.css", "anh.js", "tuoi.js"]) fs.copyFileSync(path.join(__dirname, "src", f), path.join(OUT, A, f));
+for (const f of ["lunar.js", "app.js", "style.css", "anh.js", "tuoi.js", "xongdat.js"]) fs.copyFileSync(path.join(__dirname, "src", f), path.join(OUT, A, f));
 for (const f of fs.readdirSync(path.join(__dirname, "src", "art"))) fs.copyFileSync(path.join(__dirname, "src", "art", f), path.join(OUT, ART, f));
 for (const f of fs.readdirSync(path.join(__dirname, "src")).filter(n => /^google.*\.html$/.test(n))) fs.copyFileSync(path.join(__dirname, "src", f), path.join(OUT, f));
 
@@ -38,7 +38,7 @@ const NAV = [
 const NAV_OF = { "gio-hoang-dao-hom-nay.html": "xem-theo-tuoi.html", "ngay-tot-cuoi-hoi-2027.html": "xem-theo-tuoi.html", "doi-lich-am-duong.html": "lich-am-2027.html", "gio-xuat-hanh-tet-2027.html": "dem-nguoc-tet-2027.html" };
 const FOOT = [
   ["index.html", "Lịch âm hôm nay"], ["xem-theo-tuoi.html", "Xem ngày theo tuổi"], ["gio-hoang-dao-hom-nay.html", "Giờ hoàng đạo"], ["ngay-tot-cuoi-hoi-2027.html", "Ngày cưới 2027"],
-  ["doi-lich-am-duong.html", "Đổi ngày âm dương"], ["lich-am-2027.html", "Lịch âm 2027"], ["dem-nguoc-tet-2027.html", "Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Xuất hành Tết"],
+  ["doi-lich-am-duong.html", "Đổi ngày âm dương"], ["lich-am-2027.html", "Lịch âm 2027"], ["dem-nguoc-tet-2027.html", "Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Xuất hành Tết"], ["xong-dat-2027.html", "Xông đất 2027"],
 ];
 
 function faqHtml(items) {
@@ -49,7 +49,7 @@ function faqSchema(items) {
 }
 const SHOW_APP = false; // bật lại khi app lên Google Play
 const appCta = SHOW_APP ? `<section class="app-cta"><div class="ico">TL</div><div><h2>App Tờ Lịch</h2><p>Bản app cho điện thoại Android đang được hoàn thiện, sắp có trên Google Play: xem lịch âm, giờ hoàng đạo và nhắc ngày rằm, mùng một.</p></div></section>` : "";
-const TET_LINKS = [["cung-ong-cong-ong-tao-2027.html", "Cúng ông Công ông Táo 2027"], ["giao-thua-2027.html", "Giao thừa 2027: không có 30 Tết"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành Tết"], ["ngay-tot-khai-truong-2027.html", "Ngày tốt khai trương 2027"], ["ngay-tot-dong-tho-2027.html", "Ngày tốt động thổ 2027"], ["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]];
+const TET_LINKS = [["xong-dat-2027.html", "Tuổi xông đất 2027"], ["cung-ong-cong-ong-tao-2027.html", "Cúng ông Công ông Táo 2027"], ["giao-thua-2027.html", "Giao thừa 2027: không có 30 Tết"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành Tết"], ["ngay-tot-khai-truong-2027.html", "Ngày tốt khai trương 2027"], ["ngay-tot-dong-tho-2027.html", "Ngày tốt động thổ 2027"], ["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]];
 function tetChips(self) { return `<section class="card"><h2>Chuẩn bị Tết 2027</h2><div class="chips">${TET_LINKS.filter(x => x[0] !== self).map(x => `<a href="${x[0]}">${x[1]}</a>`).join("")}</div></section>`; }
 
 function page({ file, title, desc, h1, lead, crumbs = [], body, schema = [], nav, robots, extraJs }) {
@@ -195,6 +195,7 @@ function shopHtml(focus) {
 <div class="stack" id="today">
 ${sheetHtml(BUILD)}
 <div class="daynav"><button class="btn" id="prev-day" type="button">‹ Ngày trước</button><button class="btn solid" id="btn-today" type="button" hidden>Về hôm nay</button><button class="btn" id="next-day" type="button">Ngày sau ›</button></div>
+<section class="card tet-quick"><h2>Chuẩn bị Tết 2027</h2><div class="chips"><a class="hot" href="xong-dat-2027.html">Tuổi xông đất 2027</a><a href="lich-nghi-tet-2027.html">Lịch nghỉ Tết</a><a href="gio-xuat-hanh-tet-2027.html">Giờ xuất hành</a><a href="cung-ong-cong-ong-tao-2027.html">Cúng ông Táo</a></div></section>
 <section class="card"><h2>Giờ hoàng đạo <span data-sel-label>hôm nay</span></h2><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx"></p></section>
 <section class="card" id="truc"><h2 data-f="truc">Trực</h2><p class="sub">Theo 12 Trực, chỉ để tham khảo.</p><div class="do"><div class="good"><h3>Hợp làm</h3><div class="chips" data-f="good"></div></div><div class="bad"><h3>Nên tránh</h3><div class="chips" data-f="bad"></div></div></div></section>
 ${guideHtml(faq)}
@@ -575,6 +576,52 @@ ${faqHtml(faq)}
 ${faqHtml(faq)}
 </div>${tetAside(file)}</div>`;
   pages.push(page({ file, nav: "dem-nguoc-tet-2027.html", title: `Tết 2027 không có ngày 30: giao thừa vào đêm 29 Tết, phải đến ${next30.tet} mới có lại | Tờ Lịch`, desc: `Tháng Chạp Bính Ngọ chỉ có 29 ngày: giao thừa 2027 là nửa đêm ${GIAO.d}/${GIAO.m} sang ${TET27.d}/${TET27.m}/2027. Cúng giao thừa lúc mấy giờ, mâm cúng và vì sao không có 30 Tết.`, h1: "Giao thừa 2027: năm nay không có 30 Tết", lead: `Tháng Chạp năm Bính Ngọ chỉ có 29 ngày, nên giao thừa rơi vào đêm ${fmt(GIAO)}.`, crumbs: [["dem-nguoc-tet-2027.html", "Tết 2027"], [file, "Giao thừa 2027"]], body, schema: [faqSchema(faq)] }));
+}
+
+/* Tuổi xông đất 2027 */
+{
+  const X = require("./src/xongdat.js");
+  const file = "xong-dat-2027.html";
+  const I1 = L.dayInfo(TET27.d, TET27.m, TET27.y), hrs1 = L.goodHours(I1.dayChi), H1 = L.huong(I1.dayCan);
+  const morning = hrs1.filter(h => startHour(h) >= 3 && startHour(h) <= 11);
+  const gen = X.general(8).filter(x => x.score >= 2);
+  const nm = x => `${x.p.name} ${x.p.y}`;
+  const genWhy = x => x.short + (x.p.tamTai ? `<br><span class="xd-tt">Năm nay đang Tam tai, có nhà kiêng</span>` : "");
+  const faq = [
+    ["Năm 2027 tuổi nào xông đất đẹp?", `Xét riêng với năm Đinh Mùi, đẹp nhất là ${gen.slice(0, 2).map(nm).join(" và ")} vì tuổi Ngọ lục hợp với Mùi. Tiếp theo là ${gen.slice(2, 5).map(nm).join(", ")}. Muốn chuẩn hơn thì xét thêm tuổi gia chủ: nhập năm sinh chủ nhà ở đầu trang.`],
+    ["Tuổi nào không nên xông đất năm 2027?", "Tuổi Mùi (năm tuổi), Sửu (xung), Tuất (hình, phá) và Tý (hại) phạm Thái Tuế năm Đinh Mùi. Người can Tân, Quý, tức năm sinh có số cuối là 1 hoặc 3, xung can Đinh của năm. Ngoài ra nên tránh tuổi xung với tuổi gia chủ."],
+    ["Mùng 1 Tết 2027 xông đất giờ nào đẹp?", `Mùng 1 Tết là ${fmt(TET27)}, ngày ${I1.day}. Buổi sáng có các giờ hoàng đạo ${morning.map(h => hrName(I1, h)).join(", ")}.`],
+    ["Không tìm được người hợp tuổi thì làm sao?", `Gia chủ tự xông nhà: ra khỏi nhà trước giao thừa, sau 0 giờ thì quay về và là người đầu tiên bước vào nhà. Năm nay nên đi về hướng ${H1.hy} (Hỷ thần) hoặc ${H1.tai} (Tài thần) rồi mới quay về.`],
+    ["Người xông đất nên ở lại bao lâu?", "Chỉ nên ngồi chừng mười, mười lăm phút để chúc Tết, uống chén trà rồi về. Dân gian cho rằng khách xông đất vào nhanh, ra nhanh thì việc nhà cả năm trôi chảy."],
+    ["Trang chọn tuổi dựa vào đâu?", "Xét hai lớp: hợp với năm Đinh Mùi và hợp với gia chủ. Mỗi lớp xem địa chi (lục hợp, tam hợp, tránh xung, hại, hình), thiên can (hợp, tránh xung khắc) và mệnh ngũ hành (tương sinh hoặc bình hòa, tránh tương khắc). Tuổi phạm Thái Tuế bị loại hẳn."],
+  ];
+  const body = `<div class="cols"><div class="stack">
+<section class="card" id="xongdat-app"><h2>Gia chủ sinh năm nào?</h2><noscript><p>Trang cần bật JavaScript để xem theo tuổi gia chủ. Bảng tuổi đẹp chung cho năm 2027 ở ngay bên dưới.</p></noscript></section>
+<section class="card"><h2>Chưa biết tuổi gia chủ?</h2><p class="sub">Những tuổi hợp với năm Đinh Mùi nói chung, trong khoảng 18 đến 70 tuổi.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Năm sinh</th><th>Vì sao hợp</th></tr></thead><tbody>${gen.map(x => `<tr><td><b>${x.p.y}</b><br>${x.p.name}</td><td>${genWhy(x)}</td></tr>`).join("")}</tbody></table></div>
+<h3 class="xd-h3">Nên tránh năm 2027</h3>
+<ul class="xd-avoid"><li><b>Tuổi Tý, Sửu, Mùi, Tuất</b>: phạm Thái Tuế năm Đinh Mùi.</li><li><b>Năm sinh có số cuối là 1 hoặc 3</b>: can Tân, Quý xung can Đinh của năm.</li></ul></section>
+<section class="card"><h2>Sáng mùng 1 Tết</h2><div class="tbl-wrap"><table class="tbl"><tbody>
+<tr><td>Ngày</td><td><b>${fmt(TET27)}</b>, mùng 1 tháng Giêng</td></tr>
+<tr><td>Can chi</td><td>Ngày ${I1.day}, năm ${I1.year}</td></tr>
+<tr><td>Giờ đẹp buổi sáng</td><td><b>${morning.map(h => `${String(startHour(h)).padStart(2, "0")}–${String((startHour(h) + 2) % 24).padStart(2, "0")} giờ`).join(", ")}</b></td></tr>
+<tr><td>Hướng tốt</td><td>${H1.hy} (Hỷ thần), ${H1.tai} (Tài thần)</td></tr>
+</tbody></table></div></section>
+<section class="card prose">
+<h2>Người xông đất cần làm gì?</h2>
+<ul>
+<li>Đến trong giờ đẹp sáng mùng 1, là người đầu tiên bước vào nhà sau giao thừa.</li>
+<li>Mặc đồ tươi tắn, mang chút quà nhỏ như bánh kẹo hay cành hoa.</li>
+<li>Chúc gia chủ một câu tốt lành, lì xì trẻ nhỏ trong nhà.</li>
+<li>Ngồi chơi chừng mười lăm phút rồi về.</li>
+</ul>
+<p>Người đang có tang, đang ốm hoặc vừa gặp chuyện buồn thường được khuyên không nhận lời xông đất.</p>
+<h2>Không có ai hợp tuổi?</h2>
+<p>Gia chủ tự xông nhà: ra khỏi nhà trước giao thừa, đi về hướng ${H1.hy} hoặc ${H1.tai}, sau 0 giờ thì quay về và bước vào nhà đầu tiên.</p>
+<p class="note">Cách chọn tuổi theo quan niệm dân gian, chỉ để tham khảo. Quan trọng nhất vẫn là người đến vui vẻ, khỏe mạnh và cả nhà đầm ấm.</p>
+</section>
+${faqHtml(faq)}
+</div>${tetAside(file)}</div>`;
+  pages.push(page({ file, nav: "dem-nguoc-tet-2027.html", title: "Tuổi xông đất 2027: nhập năm sinh gia chủ, biết ngay nên mời tuổi nào | Tờ Lịch", desc: `Chọn người xông đất Tết Đinh Mùi 2027 theo tuổi gia chủ: tuổi nên mời, tuổi nên tránh, giờ đẹp sáng mùng 1 (${TET27.d}/${TET27.m}/2027) và việc người xông đất cần làm.`, h1: "Tuổi xông đất 2027", lead: "Nhập năm sinh chủ nhà, trang gợi ý ngay những tuổi nên mời xông nhà sáng mùng 1 Tết Đinh Mùi.", crumbs: [["dem-nguoc-tet-2027.html", "Tết 2027"], [file, "Tuổi xông đất 2027"]], body, schema: [faqSchema(faq)], extraJs: "xongdat.js" }));
 }
 
 /* Lịch nghỉ Tết 2027 */

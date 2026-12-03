@@ -269,3 +269,21 @@ dialog.guide::backdrop{background:rgba(20,30,35,.55)}
 .hub a{display:block;padding:10px 0;font-weight:600;text-decoration:none}
 .hub a:hover{text-decoration:underline}
 .tz-vkt{margin:12px 0 0;font-weight:700;color:var(--ink)}
+
+/* Tuổi xông đất */
+.xd-host{margin:6px 0 2px;font-weight:600;color:var(--ink)}
+.xd-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.xd-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+.xd-y{font-family:var(--display);font-weight:700;font-size:1.55rem;line-height:1;font-variant-numeric:lining-nums tabular-nums;flex:none;min-width:3.3ch}
+.xd-m{flex:1;min-width:0;line-height:1.35}
+.xd-m b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:600}
+.xd-why{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}
+.xd-tt{display:block;font-size:.8rem;color:var(--red);font-weight:600}
+.tz-pill.xd-so{background:var(--paper-2);color:var(--muted)}
+.xd-avoid{margin:0;padding-left:20px}
+.xd-avoid li{margin:3px 0;line-height:1.45}
+.xd-avoid b{color:var(--red);font-weight:600}
+.xd-h3{font-size:1rem;margin:16px 0 6px}
+.xd-copy{margin-top:14px}
+.tet-quick h2{font-size:1.2rem;margin-bottom:10px}
+.chips a.hot{background:var(--red);color:#fff;font-weight:600}
