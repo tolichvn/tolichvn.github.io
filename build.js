@@ -89,6 +89,7 @@ ${body}
 <footer class="site-foot"><div class="foot-in">
 <nav aria-label="Lịch theo tháng">${monthLinks}</nav>
 <nav aria-label="Công cụ">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
+<p class="note"><a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage Tờ Lịch Vạn Niên</a> để nhận tờ lịch mỗi ngày.</p>
 <p class="note">Âm lịch tính theo múi giờ Việt Nam (GMT+7) bằng thuật toán thiên văn. Thông tin ngày giờ tốt xấu dựa trên lịch truyền thống, chỉ mang tính tham khảo.</p>
 </div></footer>
 <script>window.TL_ART="${ART}";window.TL_WEEKS=${JSON.stringify(WEEKS)}</script>
