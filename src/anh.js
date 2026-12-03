@@ -110,7 +110,7 @@
     lines.push("Ngày " + I.day + ", " + (G.good ? "ngày hoàng đạo" : "ngày hắc đạo") + " (" + G.name + "), Trực " + L.TRUC[I.truc] + ".");
     var T = L.tuoi(I.dayCan, I.dayChi, s.y);
     lines.push("✅ Hợp tuổi: " + T.hop.map(function (x) { return x.chi; }).join(", ") + ". ⛔ Kỵ tuổi: " + T.ky.map(function (x) { return x.chi; }).join(", ") + ".");
-    lines.push("⏰ Giờ tốt: " + L.goodHoursShort(I.dayChi) + ".");
+    lines.push("⏰ Giờ tốt: " + L.goodHoursShort(I.dayChi).replace(/\u2060/g, "") + ".");
     if (t && t.n > 0) lines.push("🧧 Còn " + t.n + " ngày nữa là Tết " + L.yearCanChi(t.year) + ".");
     lines.push("Xem lịch, đổi ngày âm dương: https://tolichvannien.com");
     lines.push("#lichamhomnay #lichvannien #amlich #tolich");

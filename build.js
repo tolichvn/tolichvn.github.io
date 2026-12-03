@@ -11,7 +11,7 @@ const BUILD = { y: 2026, m: 12, d: 2 }; // ngày dựng bản đầu (chỉ dùn
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, A, "art").replace(/art$/, FLAT ? "" : "art"), { recursive: true });
-for (const f of ["lunar.js", "app.js", "style.css", "anh.js"]) fs.copyFileSync(path.join(__dirname, "src", f), path.join(OUT, A, f));
+for (const f of ["lunar.js", "app.js", "style.css", "anh.js", "tuoi.js"]) fs.copyFileSync(path.join(__dirname, "src", f), path.join(OUT, A, f));
 for (const f of fs.readdirSync(path.join(__dirname, "src", "art"))) fs.copyFileSync(path.join(__dirname, "src", "art", f), path.join(OUT, ART, f));
 for (const f of fs.readdirSync(path.join(__dirname, "src")).filter(n => /^google.*\.html$/.test(n))) fs.copyFileSync(path.join(__dirname, "src", f), path.join(OUT, f));
 
@@ -30,6 +30,7 @@ const TET_ISO = `${TET27.y}-${String(TET27.m).padStart(2, "0")}-${String(TET27.d
 
 const NAV = [
   ["index.html", "Hôm nay"],
+  ["xem-theo-tuoi.html", "Theo tuổi"],
   ["doi-lich-am-duong.html", "Đổi ngày"],
   ["gio-hoang-dao-hom-nay.html", "Giờ hoàng đạo"],
   ["dem-nguoc-tet-2027.html", "Tết 2027"],
@@ -104,17 +105,10 @@ ${body}
 }
 
 /* ---------- Khối dùng chung ---------- */
-/* Hợp tuổi, kỵ tuổi, giờ tốt: một dòng đọc nhanh trên tờ lịch */
-function quickHtml(I) {
-  const t = L.tuoi(I.dayCan, I.dayChi, BUILD.y);
-  return `<div class="quick">
-<div class="q-hop"><span class="lab">Hợp tuổi</span><b data-f="hop">${t.hop.map(x => x.chi).join(", ")}</b></div>
-<div class="q-ky"><span class="lab">Kỵ tuổi</span><b data-f="ky">${t.ky.map(x => x.chi).join(", ")}</b></div>
-<div class="q-gio"><span class="lab">Giờ tốt</span><b data-f="gio">${L.goodHoursShort(I.dayChi)}</b></div>
-</div>`;
-}
+/* Tờ lịch: ngày dương, âm lịch + ô đọc nhanh (hợp tuổi, kỵ tuổi, giờ tốt), can chi dồn xuống cuối */
 function sheetHtml(s) {
-  const I = L.dayInfo(s.d, s.m, s.y), Lu = I.lunar, f = L.festivals(s.d, s.m, s.y, Lu);
+  const I = L.dayInfo(s.d, s.m, s.y), Lu = I.lunar, f = L.festivals(s.d, s.m, s.y, Lu), t = L.tuoi(I.dayCan, I.dayChi, s.y);
+  const G = L.dayGod(Lu.m, I.dayChi);
   const cls = "sheet" + (I.dow === 6 ? " sat" : "") + (I.dow === 0 ? " sun" : "") + (f.length ? " holiday" : "");
   return `<article class="${cls}">
 <div class="binding"><i></i><i></i></div>
@@ -126,11 +120,14 @@ function sheetHtml(s) {
 <div><span class="fest" data-f="fest">${f.join(" · ")}</span></div>
 <div class="lunar">
 <div><div class="lab">Âm lịch</div><div class="lday" data-f="lday">${Lu.d}</div><div class="lmonth" data-f="lmonth">Tháng ${LM[Lu.m]} năm ${I.year}</div></div>
-<div><div class="lab">Can chi</div><ul class="cc">
-<li><span>Ngày</span><b data-f="cday">${I.day}</b></li><li><span>Tháng</span><b data-f="cmonth">${I.month}</b></li><li><span>Năm</span><b data-f="cyear">${I.year}</b></li><li><span>Tiết</span><b data-f="term">${I.term}</b></li><li><span>Thần</span><b data-f="god">${(g => g.name + (g.good ? " (hoàng đạo)" : " (hắc đạo)"))(L.dayGod(Lu.m, I.dayChi))}</b></li>
+<div><ul class="qk">
+<li class="q-hop"><span class="lab">Hợp tuổi</span><b data-f="hop">${t.hop.map(x => x.chi).join(", ")}</b></li>
+<li class="q-ky"><span class="lab">Kỵ tuổi</span><b data-f="ky">${t.ky.map(x => x.chi).join(", ")}</b></li>
+<li class="q-gio"><span class="lab">Giờ tốt</span><b data-f="gio">${L.goodHoursShort(I.dayChi)}</b></li>
 </ul></div></div>
-${quickHtml(I)}
+<a class="btn solid tuoi-go" data-f="tuoi-link" href="xem-theo-tuoi.html">Xem theo tuổi của bạn</a>
 <p class="saying" data-f="say"></p>
+<ul class="ccl"><li>Ngày <b data-f="cday">${I.day}</b></li><li>Tháng <b data-f="cmonth">${I.month}</b></li><li>Năm <b data-f="cyear">${I.year}</b></li><li>Tiết <b data-f="term">${I.term}</b></li><li>Thần <b data-f="god">${G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)")}</b></li></ul>
 </div></article>`;
 }
 function countHtml(mini) {
@@ -194,7 +191,25 @@ ${faqHtml(faq)}
 ${shopHtml()}
 ${appCta}
 </aside></div>`;
-  pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch âm hôm nay – Âm lịch, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: `Tờ lịch của <span id="sel-label">hôm nay</span>: ngày âm, can chi, tiết khí và giờ tốt. Bấm "Ngày sau" để lật sang tờ khác.`, body, schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "vi" }] }));
+  pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch âm hôm nay – Âm lịch, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: "", body, schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "vi" }] }));
+}
+
+/* ---------- Xem theo tuổi ---------- */
+{
+  const faq = [
+    ["Hôm nay hợp tuổi gì?", "Mở trang này, chọn con giáp của bạn. Trang sẽ báo ngay hôm nay hợp tuổi, bình thường hay kỵ tuổi, kèm giờ tốt riêng cho tuổi bạn. Trên tờ lịch ở trang chủ cũng có dòng Hợp tuổi và Kỵ tuổi."],
+    ["Tính hợp tuổi, kỵ tuổi thế nào?", "Mỗi ngày mang một địa chi. Ba con giáp tam hợp, lục hợp với địa chi đó là tuổi hợp. Con giáp xung và hại với ngày là tuổi kỵ. Giờ tốt cho bạn là giờ hoàng đạo của ngày, bỏ đi giờ xung với tuổi bạn."],
+    ["Việc nào trang này xem được?", "Khai trương, xuất hành đi xa, cưới hỏi, động thổ làm nhà, về nhà mới và mua xe mới. Mỗi việc có đánh giá trong ngày, ngày đẹp gần nhất, đồ lễ cần chuẩn bị và bài văn khấn đã điền sẵn ngày âm lịch."],
+    ["Kết quả có chính xác không?", "Đây là cách xem theo kinh nghiệm dân gian (12 Trực, giờ hoàng đạo, tuổi xung hợp), chỉ để tham khảo. Việc hệ trọng bạn nên hỏi thêm người lớn trong nhà."],
+  ];
+  const body = `<div class="cols"><div class="stack">
+<section class="card" id="tuoi-app"><noscript>Trang này cần bật JavaScript để chọn tuổi.</noscript></section>
+${faqHtml(faq)}
+</div><aside class="stack">
+<section class="card"><h2>Đếm ngược Tết 2027</h2><p class="sub">Mùng 1 Tết Đinh Mùi: ${fmt(TET27)}.</p>${countHtml(true)}</section>
+${shopHtml("xem")}
+</aside></div>`;
+  pages.push(page({ file: "xem-theo-tuoi.html", nav: "xem-theo-tuoi.html", title: "Hôm nay hợp tuổi gì? Xem ngày tốt theo tuổi, giờ đẹp, văn khấn | Tờ Lịch", desc: "Chọn tuổi của bạn để biết hôm nay hợp hay kỵ, giờ tốt riêng cho tuổi, ngày đẹp để khai trương, cưới hỏi, động thổ, về nhà mới, mua xe và văn khấn điền sẵn ngày âm.", h1: "Xem ngày theo tuổi", lead: "Chọn tuổi, chọn việc, xem ngay nên hay không.", crumbs: [["xem-theo-tuoi.html", "Xem theo tuổi"]], body, schema: [faqSchema(faq)], extraJs: "tuoi.js" }));
 }
 
 /* ---------- Đổi ngày âm dương ---------- */
