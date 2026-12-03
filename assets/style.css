@@ -169,4 +169,4 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .shop-list b{display:block;font-size:.92rem;line-height:1.35}
 .shop-list span{font-size:.8rem;color:var(--muted)}
 .ad-tag{display:inline-block;vertical-align:middle;font-size:11px;font-weight:600;letter-spacing:.02em;color:#7a6a55;border:1px solid #d9cdb8;border-radius:4px;padding:1px 6px;margin-left:6px;text-transform:none}
-.shop .fine{margin:10px 0 0;font-size:11px;color:#9a8c78}
+.shop .fine{margin:8px 2px 0;font-size:11px;color:#9a8c78;text-align:right}
