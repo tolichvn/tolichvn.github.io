@@ -5,7 +5,7 @@
   var SAYINGS = ["Có công mài sắt, có ngày nên kim.", "Ăn quả nhớ kẻ trồng cây.", "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.", "Đi một ngày đàng, học một sàng khôn.", "Uống nước nhớ nguồn.", "Thua keo này, bày keo khác.", "Có chí thì nên.", "Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau.", "Gần mực thì đen, gần đèn thì rạng.", "Tốt gỗ hơn tốt nước sơn.", "Kiến tha lâu cũng đầy tổ.", "Chớ thấy sóng cả mà ngã tay chèo.", "Một nghề cho chín còn hơn chín nghề.", "Thương người như thể thương thân.", "Học thầy không tày học bạn.", "Năng nhặt chặt bị.", "Muốn biết phải hỏi, muốn giỏi phải học.", "Lá lành đùm lá rách."];
   var SEASON = ["xuan", "ha", "thu", "dong"];
   var C = { paper: "#fffdf7", line: "#ddd9cc", text: "#1b2328", muted: "#5a676b", ink: "#1c3f94", red: "#c8202c", green: "#0b7a4c", gold: "#e3a712" };
-  var DISPLAY = '"Big Shoulders Display", "Arial Narrow", Impact, sans-serif', BODY = '"Be Vietnam Pro", system-ui, sans-serif', SERIF = '"Noto Serif", "Times New Roman", serif';
+  var DISPLAY = '"Lora", Georgia, serif', BODY = '"Be Vietnam Pro", system-ui, sans-serif', SERIF = '"Lora", Georgia, serif';
   var cv = document.getElementById("cv"), ctx = cv.getContext("2d"), inp = document.getElementById("ad"), dl = document.getElementById("dl"), cap = document.getElementById("cap");
   var state = null, size = "post", imgCache = {};
 
@@ -55,25 +55,25 @@
       var ay = top + 34, ah = K.art;
       if (im) { var r = Math.max(pw / im.width, ah / im.height), sw = pw / r, sh = ah / r; ctx.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, pad, ay, pw, ah); }
       var y = ay + ah + K.gMonth;
-      text(("Tháng " + s.m + " · " + s.y).toUpperCase(), W / 2, y, "800 " + K.fMonth + "px " + DISPLAY, col, "center", 8);
+      text("Tháng " + s.m + " năm " + s.y, W / 2, y, "700 " + K.fMonth + "px " + DISPLAY, col, "center", 0);
       y += K.gBig;
-      text(String(s.d), W / 2, y, "900 " + K.big + "px " + DISPLAY, col);
+      text(String(s.d), W / 2, y, "700 " + K.big + "px " + DISPLAY, col);
       y += K.gWd;
-      text(L.WD[I.dow].toUpperCase() + (fest.length ? " · " + fest[0].toUpperCase() : ""), W / 2, y, "800 " + K.fWd + "px " + DISPLAY, col, "center", 8);
+      text(L.WD[I.dow] + (fest.length ? ", " + fest[0] : ""), W / 2, y, "700 " + K.fWd + "px " + DISPLAY, col, "center", 0);
       y += K.gDiv;
       ctx.fillStyle = C.line; ctx.fillRect(pad + 50, y, pw - 100, 3);
       // âm lịch: trái số lớn, phải can chi
       var y0 = y + K.gInfo + 6, lx = pad + 70, rx = W / 2 + 10;
-      text("ÂM LỊCH", lx, y0, "700 26px " + BODY, C.muted, "left", 4);
-      text(String(Lu.d), lx, y0 + K.fLd * 0.92, "900 " + K.fLd + "px " + DISPLAY, C.text, "left");
+      text("Âm lịch", lx, y0, "600 28px " + BODY, C.muted, "left", 0);
+      text(String(Lu.d), lx, y0 + K.fLd * 0.92, "700 " + K.fLd + "px " + DISPLAY, C.text, "left");
       text("Tháng " + L.LM[Lu.m] + (Lu.leap ? " nhuận" : ""), lx, y0 + K.fLd * 0.92 + 42, "600 32px " + BODY, C.text, "left");
       var iy = y0 - 4;
       [["Ngày", I.day], ["Tháng", I.month], ["Năm", I.year], ["Tiết", I.term]].forEach(function (p, i) { if (i) iy += K.gInfo; text(p[0], rx, iy, "500 30px " + BODY, C.muted, "left"); text(p[1], rx + 112, iy, "700 32px " + BODY, C.text, "left"); });
       iy += K.gInfo + 4;
-      text(G.name + (G.good ? " · Hoàng đạo" : " · Hắc đạo"), rx, iy, "700 30px " + BODY, G.good ? C.green : C.red, "left");
+      text(G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)"), rx, iy, "700 30px " + BODY, G.good ? C.green : C.red, "left");
       y = Math.max(y0 + K.fLd * 0.92 + 42, iy) + K.gHours;
       // giờ hoàng đạo
-      text("GIỜ HOÀNG ĐẠO", W / 2, y, "700 26px " + BODY, C.muted, "center", 4);
+      text("Giờ hoàng đạo", W / 2, y, "600 28px " + BODY, C.muted, "center", 0);
       var hrs = L.goodHours(I.dayChi), perRow = 6 / K.chipRows, gap = 14, cw = (pw - 80 - gap * (perRow - 1)) / perRow;
       y += 22;
       hrs.forEach(function (h, i) {
@@ -89,7 +89,7 @@
       }
       var t = daysToTet(s), fy = top + ph - (tall ? 56 : 34);
       if (t) text(t.n === 0 ? "Hôm nay là mùng 1 Tết " + L.yearCanChi(t.year) + "!" : "Còn " + t.n + " ngày nữa đến Tết " + L.yearCanChi(t.year), W / 2, fy - (tall ? 60 : 46), "700 " + (tall ? 34 : 30) + "px " + BODY, C.red);
-      text("tolichvannien.com", W / 2, fy, "800 " + (tall ? 40 : 34) + "px " + DISPLAY, C.muted, "center", 4);
+      text("tolichvannien.com", W / 2, fy, "700 " + (tall ? 40 : 34) + "px " + DISPLAY, C.muted, "center", 0);
       makeCaption(s, I, G, hrs, fest, t);
       cv.toBlob(function (b) { if (dl.href && dl.href.indexOf("blob:") === 0) URL.revokeObjectURL(dl.href); dl.href = URL.createObjectURL(b); dl.download = "to-lich-" + s.y + "-" + s.m + "-" + s.d + (tall ? "-story" : "") + ".png"; });
     });
@@ -116,6 +116,6 @@
     var b = this; cap.select();
     (navigator.clipboard ? navigator.clipboard.writeText(cap.value) : Promise.reject()).catch(function () { document.execCommand("copy"); }).then(function () { b.textContent = "Đã chép"; setTimeout(function () { b.textContent = "Chép chú thích"; }, 1500); });
   };
-  var fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 100px "Big Shoulders Display"'), document.fonts.load('800 50px "Big Shoulders Display"'), document.fonts.load('700 30px "Be Vietnam Pro"'), document.fonts.load('italic 30px "Noto Serif"')]).catch(function () {}) : Promise.resolve();
+  var fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 100px "Lora"'), document.fonts.load('700 30px "Be Vietnam Pro"'), document.fonts.load('italic 400 30px "Lora"')]).catch(function () {}) : Promise.resolve();
   fontsReady.then(function () { setDate(nowVN()); });
 })();
