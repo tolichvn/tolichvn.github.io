@@ -91,6 +91,7 @@ ${body}
 <nav aria-label="Lịch theo tháng">${monthLinks}</nav>
 <nav aria-label="Công cụ">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
 <p class="note"><a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage Tờ Lịch Vạn Niên</a> để nhận tờ lịch mỗi ngày.</p>
+<p class="note"><a href="chinh-sach-rieng-tu.html">Chính sách riêng tư</a></p>
 <p class="note">Âm lịch tính theo múi giờ Việt Nam (GMT+7) bằng thuật toán thiên văn. Thông tin ngày giờ tốt xấu dựa trên lịch truyền thống, chỉ mang tính tham khảo.</p>
 </div></footer>
 <script>window.TL_ART="${ART}";window.TL_WEEKS=${JSON.stringify(WEEKS)}</script>
@@ -631,6 +632,30 @@ ${faqHtml(faq)}
 <section class="card prose"><h2>Cách dùng</h2><ol><li>Mỗi sáng mở trang này, ảnh tự hiện tờ lịch hôm nay.</li><li>Bấm <b>Tải ảnh về</b>, rồi <b>Chép chú thích</b>.</li><li>Đăng lên fanpage, nhóm Zalo hoặc TikTok, dán chú thích.</li></ol><p class="note">Muốn đăng trước nhiều ngày thì bấm Ngày sau để tải lần lượt rồi hẹn giờ đăng.</p></section>
 </aside></div>`;
   page({ file: "anh-to-lich.html", nav: "index.html", title: "Tạo ảnh tờ lịch hôm nay | Tờ Lịch", desc: "Công cụ tạo ảnh tờ lịch âm hôm nay để đăng mạng xã hội.", h1: "Ảnh tờ lịch hôm nay", lead: "", body, robots: "noindex, nofollow", extraJs: "anh.js" });
+}
+
+/* ---------- Chính sách riêng tư (dùng cho web và app trên Google Play) ---------- */
+{
+  const body = `<div class="cols"><div class="stack">
+<section class="card prose">
+<p>Cập nhật ngày 3/12/2026. Trang này áp dụng cho trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên trên Android.</p>
+<h2>Ứng dụng Tờ Lịch Vạn Niên</h2>
+<p>Ứng dụng <b>không thu thập, không lưu trữ và không gửi đi bất kỳ dữ liệu cá nhân nào</b> của bạn. Không cần tạo tài khoản, không có quảng cáo, không gắn công cụ theo dõi hay đo lường.</p>
+<ul>
+<li>Âm lịch, giờ hoàng đạo, ngày lễ được tính ngay trên điện thoại, chạy được khi không có mạng.</li>
+<li>Nếu bạn bật <b>nhắc mùng 1, rằm</b>, các lời nhắc được hẹn sẵn trên chính điện thoại của bạn. Ứng dụng chỉ xin quyền gửi thông báo để hiện lời nhắc, và bạn tắt được bất cứ lúc nào trong ứng dụng hoặc trong Cài đặt của điện thoại.</li>
+<li>Lựa chọn của bạn (bật hay tắt nhắc ngày) chỉ lưu trong bộ nhớ của ứng dụng trên máy, mất đi khi bạn gỡ ứng dụng.</li>
+<li>Widget ngoài màn hình chính chỉ hiện ngày tháng, không đọc thông tin gì khác trên máy.</li>
+</ul>
+<h2>Trang web tolichvannien.com</h2>
+<p>Trang web không yêu cầu đăng ký hay nhập thông tin cá nhân. Trang dùng phông chữ của Google Fonts nên trình duyệt của bạn tải phông chữ từ máy chủ của Google. Một số liên kết dẫn sang Shopee là liên kết quảng cáo; khi bạn bấm vào, việc mua bán diễn ra trên Shopee theo chính sách của Shopee.</p>
+<h2>Trẻ em</h2>
+<p>Ứng dụng và trang web dùng được cho mọi lứa tuổi và không thu thập dữ liệu của bất kỳ ai, kể cả trẻ em.</p>
+<h2>Thay đổi và liên hệ</h2>
+<p>Nếu chính sách này thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo. Có câu hỏi, bạn nhắn cho <a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">fanpage Tờ Lịch Vạn Niên</a>.</p>
+</section>
+</div></div>`;
+  pages.push(page({ file: "chinh-sach-rieng-tu.html", nav: "index.html", title: "Chính sách riêng tư | Tờ Lịch", desc: "Chính sách riêng tư của trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên: không thu thập dữ liệu cá nhân.", h1: "Chính sách riêng tư", lead: "Tờ Lịch không thu thập dữ liệu cá nhân của bạn.", crumbs: [["chinh-sach-rieng-tu.html", "Chính sách riêng tư"]], body }));
 }
 
 /* ---------- sitemap + robots ---------- */
