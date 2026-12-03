@@ -44,7 +44,7 @@
     var s = state, W = 1080, tall = size === "story", H = tall ? 1920 : 1350;
     cv.width = W; cv.height = H;
     var I = L.dayInfo(s.d, s.m, s.y), Lu = I.lunar, fest = L.festivals(s.d, s.m, s.y, Lu), G = L.dayGod(Lu.m, I.dayChi), col = ink(I.dow, fest.length);
-    var K = tall ? { top: 60, art: 430, gMonth: 88, fMonth: 58, big: 320, gBig: 285, fWd: 64, gWd: 84, gDiv: 40, fLd: 150, gInfo: 52, chipH: 92, chipRows: 2, gHours: 62, foot: 110 }
+    var K = tall ? { top: 60, art: 360, gMonth: 88, fMonth: 58, big: 320, gBig: 285, fWd: 64, gWd: 84, gDiv: 40, fLd: 150, gInfo: 52, chipH: 92, chipRows: 2, gHours: 62, foot: 110 }
                  : { top: 36, art: 360, gMonth: 66, fMonth: 46, big: 220, gBig: 200, fWd: 50, gWd: 62, gDiv: 26, fLd: 108, gInfo: 40, chipH: 74, chipRows: 1, gHours: 52, foot: 90 };
     return loadImg(artSrc(s)).then(function (im) {
       ctx.fillStyle = "#d8e6df"; ctx.fillRect(0, 0, W, H);
@@ -72,6 +72,15 @@
       iy += K.gInfo + 4;
       text(G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)"), rx, iy, "700 30px " + BODY, G.good ? C.green : C.red, "left");
       y = Math.max(y0 + K.fLd * 0.92 + 42, iy) + K.gHours;
+      // hợp tuổi, kỵ tuổi: một dòng, hai nửa
+      var T = L.tuoi(I.dayCan, I.dayChi, s.y), fL = "600 28px " + BODY, fV = "700 " + (tall ? 36 : 32) + "px " + BODY;
+      [["Hợp tuổi", T.hop, C.green, W / 2 - pw / 4], ["Kỵ tuổi", T.ky, C.red, W / 2 + pw / 4]].forEach(function (p) {
+        var v = p[1].map(function (x) { return x.chi; }).join(", ");
+        ctx.font = fL; var wl = ctx.measureText(p[0] + "  ").width; ctx.font = fV; var wv = ctx.measureText(v).width;
+        var x0 = p[3] - (wl + wv) / 2;
+        text(p[0], x0, y, fL, C.muted, "left", 0); text(v, x0 + wl, y, fV, p[2], "left", 0);
+      });
+      y += tall ? 70 : 56;
       // giờ hoàng đạo
       text("Giờ hoàng đạo", W / 2, y, "600 28px " + BODY, C.muted, "center", 0);
       var hrs = L.goodHours(I.dayChi), perRow = 6 / K.chipRows, gap = 14, cw = (pw - 80 - gap * (perRow - 1)) / perRow;
@@ -99,7 +108,9 @@
     lines.push("🗓 Lịch âm " + L.WD[I.dow].toLowerCase() + ", " + s.d + "/" + s.m + "/" + s.y + (fest.length ? " · " + fest.join(", ") : ""));
     lines.push("Âm lịch: ngày " + Lu.d + " tháng " + L.LM[Lu.m] + (Lu.leap ? " nhuận" : "") + " năm " + I.year + ".");
     lines.push("Ngày " + I.day + ", " + (G.good ? "ngày hoàng đạo" : "ngày hắc đạo") + " (" + G.name + "), Trực " + L.TRUC[I.truc] + ".");
-    lines.push("⏰ Giờ hoàng đạo: " + hrs.map(function (h) { return L.CHI[h] + " (" + L.hourRange(h).replace(/:00/g, "h") + ")"; }).join(", ") + ".");
+    var T = L.tuoi(I.dayCan, I.dayChi, s.y);
+    lines.push("✅ Hợp tuổi: " + T.hop.map(function (x) { return x.chi; }).join(", ") + ". ⛔ Kỵ tuổi: " + T.ky.map(function (x) { return x.chi; }).join(", ") + ".");
+    lines.push("⏰ Giờ tốt: " + L.goodHoursShort(I.dayChi) + ".");
     if (t && t.n > 0) lines.push("🧧 Còn " + t.n + " ngày nữa là Tết " + L.yearCanChi(t.year) + ".");
     lines.push("Xem lịch, đổi ngày âm dương: https://tolichvannien.com");
     lines.push("#lichamhomnay #lichvannien #amlich #tolich");
