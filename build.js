@@ -30,13 +30,15 @@ const TET_ISO = `${TET27.y}-${String(TET27.m).padStart(2, "0")}-${String(TET27.d
 
 const NAV = [
   ["index.html", "Hôm nay"],
-  ["xem-theo-tuoi.html", "Theo tuổi"],
-  ["doi-lich-am-duong.html", "Đổi ngày"],
-  ["gio-hoang-dao-hom-nay.html", "Giờ hoàng đạo"],
+  ["xem-theo-tuoi.html", "Xem ngày"],
+  ["lich-am-2027.html", "Lịch âm"],
   ["dem-nguoc-tet-2027.html", "Tết 2027"],
-  ["gio-xuat-hanh-tet-2027.html", "Xuất hành"],
-  ["ngay-tot-cuoi-hoi-2027.html", "Ngày cưới"],
-  ["lich-am-2027.html", "Lịch âm 2027"],
+];
+/* Trang con thuộc mục nào trên menu */
+const NAV_OF = { "gio-hoang-dao-hom-nay.html": "xem-theo-tuoi.html", "ngay-tot-cuoi-hoi-2027.html": "xem-theo-tuoi.html", "doi-lich-am-duong.html": "lich-am-2027.html", "gio-xuat-hanh-tet-2027.html": "dem-nguoc-tet-2027.html" };
+const FOOT = [
+  ["index.html", "Lịch âm hôm nay"], ["xem-theo-tuoi.html", "Xem ngày theo tuổi"], ["gio-hoang-dao-hom-nay.html", "Giờ hoàng đạo"], ["ngay-tot-cuoi-hoi-2027.html", "Ngày cưới 2027"],
+  ["doi-lich-am-duong.html", "Đổi ngày âm dương"], ["lich-am-2027.html", "Lịch âm 2027"], ["dem-nguoc-tet-2027.html", "Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Xuất hành Tết"],
 ];
 
 function faqHtml(items) {
@@ -80,7 +82,7 @@ ${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</scr
 <body>
 <header class="site-head"><div class="head-in">
 <a class="logo" href="index.html"><span class="logo-mark">TL</span><span><b>Tờ Lịch</b><small>Lịch âm, giờ tốt, ngày lễ</small></span></a>
-<nav class="nav" aria-label="Mục chính">${NAV.map(([h, t]) => `<a href="${h}"${nav === h ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+<nav class="nav" aria-label="Mục chính">${NAV.map(([h, t]) => `<a href="${h}"${(NAV_OF[nav] || nav) === h ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
 </div></header>
 <main class="wrap">
 ${crumbs.length ? `<p class="crumbs"><a href="index.html">Tờ Lịch</a>${crumbs.map(c => ` › <a href="${c[0]}">${esc(c[1])}</a>`).join("")}</p>` : ""}
@@ -90,7 +92,7 @@ ${body}
 </main>
 <footer class="site-foot"><div class="foot-in">
 <nav aria-label="Lịch theo tháng">${monthLinks}</nav>
-<nav aria-label="Công cụ">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
+<nav aria-label="Các trang">${FOOT.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
 <p class="note"><a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage Tờ Lịch Vạn Niên</a> để nhận tờ lịch mỗi ngày.</p>
 <p class="note"><a href="chinh-sach-rieng-tu.html">Chính sách riêng tư</a></p>
 <p class="note">Âm lịch tính theo múi giờ Việt Nam (GMT+7) bằng thuật toán thiên văn. Thông tin ngày giờ tốt xấu dựa trên lịch truyền thống, chỉ mang tính tham khảo.</p>
@@ -117,7 +119,7 @@ function sheetHtml(s) {
 <div class="my" data-f="my">Tháng ${s.m} năm ${s.y}</div>
 <div class="big" data-f="day">${s.d}</div>
 <div class="wd" data-f="wd">${WD[I.dow]}</div>
-<div><span class="fest" data-f="fest">${f.join(" · ")}</span></div>
+<div><span class="fest" data-f="fest">${f.join(" · ")}</span><span class="kyday" data-f="kyday">${(k => k.length ? "Ngày " + k.map(x => x.name).join(", ") : "")(L.ngayKy(Lu.d, Lu.m, I.dayChi))}</span></div>
 <div class="lunar">
 <div><div class="lab">Âm lịch</div><div class="lday" data-f="lday">${Lu.d}</div><div class="lmonth" data-f="lmonth">Tháng ${LM[Lu.m]} năm ${I.year}</div></div>
 <div><ul class="qk">
@@ -128,7 +130,29 @@ function sheetHtml(s) {
 <a class="btn solid tuoi-go" data-f="tuoi-link" href="xem-theo-tuoi.html">Xem theo tuổi của bạn</a>
 <p class="saying" data-f="say"></p>
 <ul class="ccl"><li>Ngày <b data-f="cday">${I.day}</b></li><li>Tháng <b data-f="cmonth">${I.month}</b></li><li>Năm <b data-f="cyear">${I.year}</b></li><li>Tiết <b data-f="term">${I.term}</b></li><li>Thần <b data-f="god">${G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)")}</b></li></ul>
+<button class="guide-link" type="button" data-guide-open>Hướng dẫn cách xem lịch</button>
 </div></article>`;
+}
+/* Hộp "Hướng dẫn cách xem lịch": giải thích từng ô trên tờ lịch, kèm hỏi nhanh */
+function guideHtml(faq) {
+  const rows = [
+    ["Số to", "Ngày dương lịch."],
+    ["Âm lịch", "Ngày theo tuần trăng, dùng để tính rằm, mùng một, ngày giỗ và Tết. Tính theo giờ Việt Nam."],
+    ["Hợp tuổi, Kỵ tuổi", "Theo địa chi của ngày. Hợp là ba con giáp tam hợp, lục hợp với ngày. Kỵ là con giáp xung và hại với ngày, nên tránh làm việc lớn."],
+    ["Giờ tốt", "Sáu giờ hoàng đạo trong ngày, các giờ liền nhau được gộp lại cho dễ nhìn."],
+    ["Ngày kỵ", "Tam nương (mùng 3, 7, 13, 18, 22, 27), Nguyệt kỵ (mùng 5, 14, 23), Dương công kỵ, Thụ tử, Sát chủ. Dân gian kiêng làm việc lớn vào những ngày này."],
+    ["Can chi", "Tên gọi ghép 10 Thiên can với 12 Địa chi, quay vòng 60. Năm 2026 là Bính Ngọ, năm 2027 là Đinh Mùi."],
+    ["Tiết khí", "24 mốc theo vị trí Mặt Trời như Lập xuân, Hạ chí, Đông chí. Nhà nông dựa vào tiết khí để biết mùa vụ."],
+    ["Trực, Thần", "12 Trực và 12 vị thần luân phiên coi từng ngày. Ngày có thần hoàng đạo là ngày tốt."],
+    ["Hướng xuất hành", "Hỷ thần mang niềm vui, Tài thần mang tài lộc. Ra khỏi nhà hoặc mở hàng thì đi về hướng đó trước."],
+  ];
+  return `<dialog class="guide" id="guide" aria-labelledby="guide-h"><div class="guide-in">
+<div class="guide-top"><h2 id="guide-h">Cách xem tờ lịch</h2><button class="guide-x" type="button" data-guide-close aria-label="Đóng">×</button></div>
+<dl class="guide-dl">${rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>
+<h3>Hỏi nhanh</h3>
+${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}
+<p class="note">Thông tin ngày giờ tốt xấu theo lịch dân gian, chỉ để tham khảo.</p>
+</div></dialog>`;
 }
 function countHtml(mini) {
   return `<div class="count${mini ? " mini" : ""}" data-countdown="${TET_ISO}" role="timer" aria-label="Đếm ngược đến Tết Đinh Mùi 2027"><div><b>–</b><small>ngày</small></div><div><b>–</b><small>giờ</small></div><div><b>–</b><small>phút</small></div><div><b>–</b><small>giây</small></div></div>`;
@@ -171,19 +195,9 @@ function shopHtml(focus) {
 <div class="stack" id="today">
 ${sheetHtml(BUILD)}
 <div class="daynav"><button class="btn" id="prev-day" type="button">‹ Ngày trước</button><button class="btn solid" id="btn-today" type="button" hidden>Về hôm nay</button><button class="btn" id="next-day" type="button">Ngày sau ›</button></div>
-<section class="card"><h2>Giờ hoàng đạo <span data-sel-label>hôm nay</span></h2><div class="chips" id="hd-chips"></div></section>
+<section class="card"><h2>Giờ hoàng đạo <span data-sel-label>hôm nay</span></h2><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx"></p></section>
 <section class="card" id="truc"><h2 data-f="truc">Trực</h2><p class="sub">Theo 12 Trực, chỉ để tham khảo.</p><div class="do"><div class="good"><h3>Hợp làm</h3><div class="chips" data-f="good"></div></div><div class="bad"><h3>Nên tránh</h3><div class="chips" data-f="bad"></div></div></div></section>
-<section class="card prose">
-<h2>Cách đọc tờ lịch âm</h2>
-<p>Mỗi tờ lịch có hai lớp ngày. Số to ở giữa là ngày dương lịch, dùng cho công việc hằng ngày. Ô "Âm lịch" là ngày theo tuần trăng, dùng để tính rằm, mùng một, ngày giỗ và các ngày Tết cổ truyền.</p>
-<h3>Can chi của ngày, tháng, năm</h3>
-<p>Người xưa ghép 10 Thiên can (Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Canh, Tân, Nhâm, Quý) với 12 Địa chi (Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi) thành vòng 60 tên gọi, quay vòng mãi. Năm 2026 là Bính Ngọ, năm 2027 là Đinh Mùi.</p>
-<h3>Tiết khí</h3>
-<p>Một năm chia thành 24 tiết khí theo vị trí Mặt Trời, như Lập xuân, Thanh minh, Hạ chí, Đông chí. Nhà nông dựa vào tiết khí để biết mùa vụ, vì tiết khí bám theo khí hậu sát hơn ngày âm.</p>
-<h3>12 Trực</h3>
-<p>Trực là 12 "vị thần" luân phiên coi từng ngày: Kiến, Trừ, Mãn, Bình, Định, Chấp, Phá, Nguy, Thành, Thu, Khai, Bế. Mỗi trực hợp với vài loại việc. Đây là kinh nghiệm dân gian, bạn nên coi là tham khảo.</p>
-</section>
-${faqHtml(faq)}
+${guideHtml(faq)}
 </div>
 <aside class="stack">
 <section class="card"><h2>Đếm ngược Tết 2027</h2><p class="sub">Mùng 1 Tết Đinh Mùi: ${fmt(TET27)}.</p>${countHtml(true)}<p style="margin:10px 0 0"><a class="btn" href="dem-nguoc-tet-2027.html">Xem lịch Tết chi tiết</a></p></section>
@@ -197,19 +211,26 @@ ${appCta}
 /* ---------- Xem theo tuổi ---------- */
 {
   const faq = [
-    ["Hôm nay hợp tuổi gì?", "Mở trang này, chọn con giáp của bạn. Trang sẽ báo ngay hôm nay hợp tuổi, bình thường hay kỵ tuổi, kèm giờ tốt riêng cho tuổi bạn. Trên tờ lịch ở trang chủ cũng có dòng Hợp tuổi và Kỵ tuổi."],
+    ["Hôm nay hợp tuổi gì?", "Nhập năm sinh của bạn. Trang báo ngay hôm nay hợp tuổi, bình thường hay kỵ tuổi, có phải ngày kỵ không, kèm giờ tốt riêng cho tuổi bạn. Trên tờ lịch ở trang chủ cũng có dòng Hợp tuổi và Kỵ tuổi."],
     ["Tính hợp tuổi, kỵ tuổi thế nào?", "Mỗi ngày mang một địa chi. Ba con giáp tam hợp, lục hợp với địa chi đó là tuổi hợp. Con giáp xung và hại với ngày là tuổi kỵ. Giờ tốt cho bạn là giờ hoàng đạo của ngày, bỏ đi giờ xung với tuổi bạn."],
     ["Việc nào trang này xem được?", "Khai trương, xuất hành đi xa, cưới hỏi, động thổ làm nhà, về nhà mới và mua xe mới. Mỗi việc có đánh giá trong ngày, ngày đẹp gần nhất, đồ lễ cần chuẩn bị và bài văn khấn đã điền sẵn ngày âm lịch."],
-    ["Kết quả có chính xác không?", "Đây là cách xem theo kinh nghiệm dân gian (12 Trực, giờ hoàng đạo, tuổi xung hợp), chỉ để tham khảo. Việc hệ trọng bạn nên hỏi thêm người lớn trong nhà."],
+    ["Kim lâu, Hoang ốc, Tam tai là gì?", "Đây là các hạn tính theo tuổi mụ trong từng năm. Kim lâu thường xem cho cô dâu khi cưới và chủ nhà khi làm nhà. Hoang ốc và Tam tai xem khi làm nhà, về nhà mới. Nhập năm sinh, trang sẽ báo năm nay bạn có phạm hay không."],
+    ["Kết quả có chính xác không?", "Tờ Lịch tính theo lịch dân gian: 12 Trực, ngày hoàng đạo, các ngày kỵ (Tam nương, Nguyệt kỵ, Dương công kỵ, Thụ tử, Sát chủ) và tuổi xung hợp, đã đối chiếu với các trang lịch phổ biến. Đây là thông tin tham khảo, việc hệ trọng bạn nên hỏi thêm người lớn trong nhà."],
   ];
   const body = `<div class="cols"><div class="stack">
 <section class="card" id="tuoi-app"><noscript>Trang này cần bật JavaScript để chọn tuổi.</noscript></section>
 ${faqHtml(faq)}
 </div><aside class="stack">
-<section class="card"><h2>Đếm ngược Tết 2027</h2><p class="sub">Mùng 1 Tết Đinh Mùi: ${fmt(TET27)}.</p>${countHtml(true)}</section>
+<section class="card"><h2>Xem thêm</h2><ul class="hub">
+<li><a href="gio-hoang-dao-hom-nay.html">Giờ hoàng đạo hôm nay</a></li>
+<li><a href="ngay-tot-cuoi-hoi-2027.html">Ngày tốt cưới hỏi 2027</a></li>
+<li><a href="ngay-tot-khai-truong-2027.html">Ngày tốt khai trương 2027</a></li>
+<li><a href="ngay-tot-dong-tho-2027.html">Ngày tốt động thổ 2027</a></li>
+<li><a href="gio-xuat-hanh-tet-2027.html">Giờ xuất hành Tết 2027</a></li>
+</ul></section>
 ${shopHtml("xem")}
 </aside></div>`;
-  pages.push(page({ file: "xem-theo-tuoi.html", nav: "xem-theo-tuoi.html", title: "Hôm nay hợp tuổi gì? Xem ngày tốt theo tuổi, giờ đẹp, văn khấn | Tờ Lịch", desc: "Chọn tuổi của bạn để biết hôm nay hợp hay kỵ, giờ tốt riêng cho tuổi, ngày đẹp để khai trương, cưới hỏi, động thổ, về nhà mới, mua xe và văn khấn điền sẵn ngày âm.", h1: "Xem ngày theo tuổi", lead: "Chọn tuổi, chọn việc, xem ngay nên hay không.", crumbs: [["xem-theo-tuoi.html", "Xem theo tuổi"]], body, schema: [faqSchema(faq)], extraJs: "tuoi.js" }));
+  pages.push(page({ file: "xem-theo-tuoi.html", nav: "xem-theo-tuoi.html", title: "Hôm nay hợp tuổi gì? Xem ngày tốt theo tuổi, giờ đẹp, văn khấn | Tờ Lịch", desc: "Chọn tuổi của bạn để biết hôm nay hợp hay kỵ, giờ tốt riêng cho tuổi, ngày đẹp để khai trương, cưới hỏi, động thổ, về nhà mới, mua xe và văn khấn điền sẵn ngày âm.", h1: "Xem ngày theo tuổi", lead: "Nhập năm sinh, chọn việc, xem ngay nên hay không.", crumbs: [["xem-theo-tuoi.html", "Xem ngày"]], body, schema: [faqSchema(faq)], extraJs: "tuoi.js" }));
 }
 
 /* ---------- Đổi ngày âm dương ---------- */
@@ -370,7 +391,7 @@ ${appCta}
   const body = `<div class="cols"><div class="stack">
 <section class="card"><h2>Ngày lễ âm lịch năm 2027</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ngày lễ</th><th>Âm lịch</th><th>Dương lịch</th></tr></thead><tbody>${rows}</tbody></table></div></section>
 <section class="card"><h2>Chọn ngày năm 2027</h2><div class="chips"><a href="ngay-tot-cuoi-hoi-2027.html">Ngày tốt cưới hỏi 2027</a><a href="ngay-tot-khai-truong-2027.html">Ngày tốt khai trương 2027</a><a href="ngay-tot-dong-tho-2027.html">Ngày tốt động thổ 2027</a><a href="gio-xuat-hanh-tet-2027.html">Giờ xuất hành Tết 2027</a><a href="lich-nghi-tet-2027.html">Lịch nghỉ Tết 2027</a></div></section>
-<section class="card"><h2>Lịch âm từng tháng</h2><div class="chips">${MONTHS.map(x => `<a href="${monthSlug(x.m, x.y)}">Tháng ${x.m}/${x.y}</a>`).join("")}</div></section>
+<section class="card"><h2>Lịch âm từng tháng</h2><div class="chips">${MONTHS.map(x => `<a href="${monthSlug(x.m, x.y)}">Tháng ${x.m}/${x.y}</a>`).join("")}</div><p style="margin:12px 0 0"><a class="btn" href="doi-lich-am-duong.html">Đổi ngày âm dương</a></p></section>
 <section class="card prose"><h2>Năm Đinh Mùi 2027</h2><p>Năm 2027 âm lịch là năm Đinh Mùi (con Dê), bắt đầu từ ${fmt(TET27)}. ${lm ? "Năm này nhuận tháng " + lm + "." : "Năm này không có tháng nhuận, nên chỉ có 12 tháng âm."} Tết năm sau, Mậu Thân 2028, rơi vào ${fmt(L.tetOf(2028))}.</p></section>
 ${faqHtml(faq)}
 </div><aside class="stack">
@@ -382,15 +403,14 @@ ${appCta}
 
 /* ---------- Ngày tốt cưới hỏi 2027 ---------- */
 {
-  const TAM_NUONG = [3, 7, 13, 18, 22, 27], NGUYET_KY = [5, 14, 23];
-  const GOOD_TRUC = [4, 8]; // Định, Thành
+  const GOOD_TRUC = [0, 4, 8, 10]; // Kiến, Định, Thành, Khai (giống phần Xem theo tuổi)
   const months = [];
   let total = 0, best = { m: 0, n: -1 };
   for (let m = 1; m <= 12; m++) {
     const rows = [];
     for (let d = 1; d <= daysIn(m, 2027); d++) {
       const I = L.dayInfo(d, m, 2027), Lu = I.lunar, G = L.dayGod(Lu.m, I.dayChi);
-      if (!G.good || GOOD_TRUC.indexOf(I.truc) < 0 || TAM_NUONG.indexOf(Lu.d) >= 0 || NGUYET_KY.indexOf(Lu.d) >= 0) continue;
+      if (!G.good || GOOD_TRUC.indexOf(I.truc) < 0 || L.ngayKy(Lu.d, Lu.m, I.dayChi).length) continue;
       const wk = I.dow === 0 || I.dow === 6, ghost = Lu.m === 7 && !Lu.leap;
       rows.push(`<tr class="${wk ? "wk" : ""}"><td>${wdShort[I.dow]} ${d}/${m}</td><td>${Lu.d}/${Lu.m}${Lu.leap ? " (nhuận)" : ""}</td><td>${I.day}</td><td>${G.name}, trực ${L.TRUC[I.truc]}${ghost ? ' <span class="warn">tháng 7 âm, nhiều nhà kiêng</span>' : ""}</td></tr>`);
     }
@@ -398,7 +418,7 @@ ${appCta}
     months.push({ m, rows });
   }
   const faq = [
-    ["Năm 2027 có bao nhiêu ngày đẹp để cưới?", `Theo cách chọn của Tờ Lịch (ngày hoàng đạo, trực Định hoặc Thành, tránh Tam nương và Nguyệt kỵ), năm 2027 dương lịch có ${total} ngày. Tháng nhiều ngày đẹp nhất là tháng ${best.m}/2027 với ${best.n} ngày.`],
+    ["Năm 2027 có bao nhiêu ngày đẹp để cưới?", `Theo cách chọn của Tờ Lịch (ngày hoàng đạo, trực Kiến, Định, Thành hoặc Khai, tránh các ngày kỵ), năm 2027 dương lịch có ${total} ngày. Tháng nhiều ngày đẹp nhất là tháng ${best.m}/2027 với ${best.n} ngày.`],
     ["Ngày Tam nương và Nguyệt kỵ là gì?", "Dân gian coi các ngày mùng 3, 7, 13, 18, 22, 27 âm lịch là ngày Tam nương, còn mùng 5, 14, 23 là ngày Nguyệt kỵ, nên tránh làm việc lớn như cưới hỏi. Danh sách trên đã loại các ngày này."],
     ["Danh sách này đã xem theo tuổi cô dâu chú rể chưa?", "Chưa. Đây là các ngày tốt chung theo lịch. Nhiều gia đình còn xem tuổi (Kim lâu, tuổi xung khắc với ngày), nên bạn có thể dùng danh sách này để khoanh vùng rồi đối chiếu tuổi."],
     ["Có nên cưới vào tháng 7 âm lịch không?", "Nhiều gia đình kiêng cưới hỏi trong tháng 7 âm lịch (tháng cô hồn), dù ngày đó vẫn là ngày hoàng đạo. Tờ Lịch đánh dấu riêng các ngày này để bạn tự cân nhắc."],
@@ -407,9 +427,8 @@ ${appCta}
 <section class="card prose"><h2>Cách Tờ Lịch chọn ngày</h2>
 <p>Một ngày được đưa vào danh sách khi thỏa cả bốn điều kiện của lịch truyền thống:</p>
 <ol><li><b>Ngày hoàng đạo:</b> do một trong sáu thần tốt (Thanh Long, Minh Đường, Kim Quỹ, Kim Đường, Ngọc Đường, Tư Mệnh) trực.</li>
-<li><b>Trực Định hoặc Trực Thành:</b> hai trực được coi là hợp với giao ước, cưới hỏi.</li>
-<li><b>Không phạm Tam nương:</b> tránh mùng 3, 7, 13, 18, 22, 27 âm lịch.</li>
-<li><b>Không phạm Nguyệt kỵ:</b> tránh mùng 5, 14, 23 âm lịch.</li></ol>
+<li><b>Trực Kiến, Định, Thành hoặc Khai:</b> các trực được coi là hợp với cưới hỏi.</li>
+<li><b>Không phạm ngày kỵ:</b> Tam nương (mùng 3, 7, 13, 18, 22, 27), Nguyệt kỵ (mùng 5, 14, 23), Dương công kỵ, Thụ tử, Sát chủ.</li></ol>
 <p>Dòng tô vàng là ngày rơi vào thứ Bảy, Chủ nhật, tiện cho khách đi dự. Danh sách chưa xét tuổi cô dâu chú rể, nên chỉ để tham khảo.</p></section>
 ${months.map(({ m, rows }) => `<section class="card"><h2>Tháng ${m}/2027</h2><p class="sub">${rows.length ? rows.length + " ngày đẹp" : "Không có ngày nào thỏa đủ bốn điều kiện"}</p>${rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Dương</th><th>Âm</th><th>Ngày</th><th>Ghi chú</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>` : ""}<p style="margin:8px 0 0"><a href="${monthSlug(m, 2027)}">Xem lịch âm tháng ${m}/2027</a></p></section>`).join("\n")}
 ${faqHtml(faq)}
@@ -418,7 +437,7 @@ ${faqHtml(faq)}
 ${shopHtml("xem")}
 ${appCta}
 </aside></div>`;
-  pages.push(page({ file: "ngay-tot-cuoi-hoi-2027.html", nav: "ngay-tot-cuoi-hoi-2027.html", title: "Ngày tốt cưới hỏi 2027 – Ngày cưới đẹp từng tháng năm 2027 | Tờ Lịch", desc: `Danh sách ${total} ngày tốt cưới hỏi năm 2027 theo từng tháng: ngày hoàng đạo, trực Định, Thành, tránh Tam nương, Nguyệt kỵ. Có đánh dấu ngày cuối tuần.`, h1: "Ngày tốt cưới hỏi 2027", lead: `${total} ngày đẹp trong năm 2027, chia theo từng tháng, kèm ngày âm và can chi.`, crumbs: [["lich-am-2027.html", "Lịch âm 2027"], ["ngay-tot-cuoi-hoi-2027.html", "Ngày cưới 2027"]], body, schema: [faqSchema(faq)] }));
+  pages.push(page({ file: "ngay-tot-cuoi-hoi-2027.html", nav: "ngay-tot-cuoi-hoi-2027.html", title: "Ngày tốt cưới hỏi 2027 – Ngày cưới đẹp từng tháng năm 2027 | Tờ Lịch", desc: `Danh sách ${total} ngày tốt cưới hỏi năm 2027 theo từng tháng: ngày hoàng đạo, trực Kiến, Định, Thành, Khai, tránh Tam nương, Nguyệt kỵ, Dương công, Thụ tử, Sát chủ. Có đánh dấu ngày cuối tuần.`, h1: "Ngày tốt cưới hỏi 2027", lead: `${total} ngày đẹp trong năm 2027, chia theo từng tháng, kèm ngày âm và can chi.`, crumbs: [["lich-am-2027.html", "Lịch âm 2027"], ["ngay-tot-cuoi-hoi-2027.html", "Ngày cưới 2027"]], body, schema: [faqSchema(faq)] }));
 }
 
 /* ---------- Giờ xuất hành Tết 2027 ---------- */
@@ -585,12 +604,12 @@ ${faqHtml(faq)}
 
 /* Ngày tốt theo việc: khai trương, động thổ */
 function goodDaysPage({ file, h1, title, desc, lead, trucs, trucNote, from, to, intro, extraFaq, crumbName }) {
-  const TAM_NUONG = [3, 7, 13, 18, 22, 27], NGUYET_KY = [5, 14, 23];
+  /* ngày kỵ: Tam nương, Nguyệt kỵ, Dương công, Thụ tử, Sát chủ (L.ngayKy) */
   const groups = []; let total = 0;
   let jd = L.jdFromDate(from.d, from.m, from.y); const end = L.jdFromDate(to.d, to.m, to.y);
   for (; jd <= end; jd++) {
     const r = L.jdToDate(jd), I = L.dayInfo(r.d, r.m, r.y), Lu = I.lunar, G = L.dayGod(Lu.m, I.dayChi);
-    if (!G.good || trucs.indexOf(I.truc) < 0 || TAM_NUONG.indexOf(Lu.d) >= 0 || NGUYET_KY.indexOf(Lu.d) >= 0) continue;
+    if (!G.good || trucs.indexOf(I.truc) < 0 || L.ngayKy(Lu.d, Lu.m, I.dayChi).length) continue;
     const key = `${Lu.m}${Lu.leap ? "n" : ""}/${Lu.y}`; let g = groups.find(x => x.key === key);
     if (!g) { g = { key, Lu, rows: [] }; groups.push(g); }
     const wk = I.dow === 0 || I.dow === 6, hrs = L.goodHours(I.dayChi).filter(h => startHour(h) >= 5 && startHour(h) <= 15).map(h => L.hourRange(h)).join(", ");
@@ -600,7 +619,7 @@ function goodDaysPage({ file, h1, title, desc, lead, trucs, trucNote, from, to, 
   const lmName = Lu => `${Lu.m === 1 ? "Giêng" : Lu.m === 12 ? "Chạp" : Lu.m}${Lu.leap ? " nhuận" : ""}`;
   const faq = [
     [`${h1}: có bao nhiêu ngày?`, `Theo cách chọn của Tờ Lịch, từ ${from.d}/${from.m}/${from.y} đến ${to.d}/${to.m}/${to.y} có ${total} ngày đạt đủ điều kiện.`],
-    ["Tờ Lịch chọn ngày theo tiêu chí nào?", `Ngày hoàng đạo, ${trucNote}, và không rơi vào Tam nương (mùng 3, 7, 13, 18, 22, 27) hay Nguyệt kỵ (mùng 5, 14, 23 âm lịch).`],
+    ["Tờ Lịch chọn ngày theo tiêu chí nào?", `Ngày hoàng đạo, ${trucNote}, và không rơi vào ngày kỵ: Tam nương (mùng 3, 7, 13, 18, 22, 27), Nguyệt kỵ (mùng 5, 14, 23), Dương công kỵ, Thụ tử, Sát chủ.`],
     ["Danh sách đã xem theo tuổi chưa?", "Chưa. Đây là ngày tốt chung theo lịch. Nhiều người còn xem tuổi gia chủ, hướng nhà; bạn dùng danh sách để khoanh vùng rồi đối chiếu thêm."],
     ...(extraFaq || []),
   ];
@@ -608,12 +627,12 @@ function goodDaysPage({ file, h1, title, desc, lead, trucs, trucNote, from, to, 
 <section class="card prose"><h2>Cách chọn ngày</h2><p>${intro}</p>
 <ol><li><b>Ngày hoàng đạo:</b> do Thanh Long, Minh Đường, Kim Quỹ, Kim Đường, Ngọc Đường hoặc Tư Mệnh trực.</li>
 <li><b>${trucNote[0].toUpperCase() + trucNote.slice(1)}.</b></li>
-<li><b>Tránh Tam nương và Nguyệt kỵ.</b></li></ol>
+<li><b>Tránh ngày kỵ:</b> Tam nương, Nguyệt kỵ, Dương công kỵ, Thụ tử, Sát chủ.</li></ol>
 <p>Dòng tô vàng là thứ Bảy, Chủ nhật. Cột cuối là các giờ hoàng đạo ban ngày (5h–17h) để làm lễ.</p></section>
 ${groups.map(g => `<section class="card"><h2>Tháng ${lmName(g.Lu)} âm lịch</h2><p class="sub">${g.rows.length} ngày tốt</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Dương</th><th>Âm</th><th>Ngày</th><th>Ghi chú</th><th>Giờ tốt</th></tr></thead><tbody>${g.rows.join("")}</tbody></table></div></section>`).join("\n")}
 ${faqHtml(faq)}
 </div>${tetAside(file)}</div>`;
-  pages.push(page({ file, nav: "lich-am-2027.html", title, desc: desc(total), h1, lead: lead(total), crumbs: [["lich-am-2027.html", "Lịch âm 2027"], [file, crumbName]], body, schema: [faqSchema(faq)] }));
+  pages.push(page({ file, nav: "xem-theo-tuoi.html", title, desc: desc(total), h1, lead: lead(total), crumbs: [["lich-am-2027.html", "Lịch âm 2027"], [file, crumbName]], body, schema: [faqSchema(faq)] }));
   return total;
 }
 {
@@ -623,9 +642,9 @@ ${faqHtml(faq)}
     file: "ngay-tot-khai-truong-2027.html", crumbName: "Ngày tốt khai trương 2027",
     h1: "Ngày tốt khai trương, mở hàng đầu năm 2027",
     title: "Ngày tốt khai trương, mở hàng đầu năm 2027: tháng Giêng có những ngày nào? | Tờ Lịch",
-    desc: n => `${n} ngày tốt khai trương, mở hàng từ mùng 4 Tết đến hết tháng 3 âm lịch năm Đinh Mùi 2027: ngày hoàng đạo, trực Mãn, Định, Thành, Khai, kèm giờ tốt ban ngày.`,
+    desc: n => `${n} ngày tốt khai trương, mở hàng từ mùng 4 Tết đến hết tháng 3 âm lịch năm Đinh Mùi 2027: ngày hoàng đạo, trực Kiến, Mãn, Định, Thành, Khai, kèm giờ tốt ban ngày.`,
     lead: n => `${n} ngày đẹp để mở cửa hàng, khai trương từ mùng 4 Tết (${fmt(m4)}) đến hết tháng 3 âm lịch.`,
-    trucs: [2, 4, 8, 10], trucNote: "trực Mãn, Định, Thành hoặc Khai (các trực hợp với buôn bán, giao dịch)",
+    trucs: [0, 2, 4, 8, 10], trucNote: "trực Kiến, Mãn, Định, Thành hoặc Khai (các trực hợp với buôn bán, mở hàng)",
     from: m4, to: end2,
     intro: "Khai trương, mở hàng đầu năm là việc nhiều người chọn ngày kỹ. Tờ Lịch lọc các ngày từ mùng 4 Tết, khi nhiều nơi bắt đầu mở cửa lại, đến hết tháng 3 âm lịch.",
     extraFaq: [["Mở hàng ngày mùng mấy Tết thì đẹp?", "Xem bảng tháng Giêng ở trên: các ngày được liệt kê là ngày hoàng đạo, trực tốt cho buôn bán. Nếu cần mở sớm hơn mùng 4, bạn có thể xem giờ hoàng đạo của từng ngày ở trang Giờ xuất hành Tết."]],
@@ -634,9 +653,9 @@ ${faqHtml(faq)}
     file: "ngay-tot-dong-tho-2027.html", crumbName: "Ngày tốt động thổ 2027",
     h1: "Ngày tốt động thổ, làm nhà năm 2027",
     title: "Ngày tốt động thổ, làm nhà năm 2027: những ngày đẹp từng tháng | Tờ Lịch",
-    desc: n => `${n} ngày tốt động thổ, khởi công làm nhà năm Đinh Mùi 2027 theo từng tháng âm lịch: ngày hoàng đạo, trực Định, Thành, Khai, tránh Tam nương, Nguyệt kỵ.`,
+    desc: n => `${n} ngày tốt động thổ, khởi công làm nhà năm Đinh Mùi 2027 theo từng tháng âm lịch: ngày hoàng đạo, trực Định, Chấp, Thành, tránh các ngày kỵ.`,
     lead: n => `${n} ngày đẹp để động thổ, khởi công trong năm Đinh Mùi, chia theo tháng âm lịch.`,
-    trucs: [4, 8, 10], trucNote: "trực Định, Thành hoặc Khai (các trực hợp với khởi công, xây dựng)",
+    trucs: [4, 5, 8], trucNote: "trực Định, Chấp hoặc Thành (các trực hợp với khởi công, xây dựng; trực Khai kỵ động thổ)",
     from: TET27, to: L.jdToDate(L.jdFromDate(L.tetOf(2028).d, L.tetOf(2028).m, L.tetOf(2028).y) - 1),
     intro: "Động thổ là lễ cáo với thổ thần trước khi đào móng, khởi công. Tờ Lịch lọc cả năm Đinh Mùi, từ mùng 1 Tết 2027 đến hết tháng Chạp.",
     extraFaq: [["Tuổi nào được làm nhà năm 2027?", "Việc xem tuổi làm nhà (Kim lâu, Hoang ốc, Tam tai) tính theo tuổi gia chủ, Tờ Lịch chưa có công cụ này. Nhiều gia đình nhờ người hợp tuổi đứng ra động thổ khi tuổi gia chủ chưa đẹp."]],
