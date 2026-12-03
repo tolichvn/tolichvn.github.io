@@ -59,6 +59,10 @@
     txt($("s-cyear"), I.year);
     txt($("s-term"), I.term);
     var G = L.dayGod(Lu.m, I.dayChi); txt($("s-god"), G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)"));
+    var T = L.tuoi(I.dayCan, I.dayChi, sel.y);
+    txt($("s-hop"), T.hop.map(function (x) { return x.chi; }).join(", "));
+    txt($("s-ky"), T.ky.map(function (x) { return x.chi; }).join(", "));
+    txt($("s-gio"), L.goodHoursShort(I.dayChi));
     txt($("s-say"), "“" + SAYINGS[I.jd % SAYINGS.length] + "”");
 
     var isToday = same(sel, today);
