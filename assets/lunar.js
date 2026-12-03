@@ -122,6 +122,42 @@
     return runs.map(function (r) { return ((r[0] * 2 + 23) % 24) + "h\u2060–\u2060" + ((r[1] * 2 + 1) % 24) + "h"; }).join(", "); /* \u2060: không cho xuống dòng giữa một khoảng giờ */
   }
 
+  /* Ngày kỵ dân gian (đối chiếu xemlicham.com). Tháng nhuận dùng bảng của tháng thường cùng số.
+     all: kiêng mọi việc lớn; soft: các việc chỉ cần lưu ý (không chấm "Tốt") */
+  var TAM_NUONG = [3, 7, 13, 18, 22, 27], NGUYET_KY = [5, 14, 23];
+  var DUONG_CONG = { 1: [13], 2: [11], 3: [9], 4: [7], 5: [5], 6: [3], 7: [8, 29], 8: [27], 9: [25], 10: [23], 11: [21], 12: [19] };
+  var THU_TU = [10, 4, 11, 5, 0, 6, 1, 7, 2, 8, 3, 9];      /* chi ngày theo tháng âm 1..12 */
+  var SAT_CHU = [0, 1, 1, 10, 4, 4, 1, 4, 1, 4, 7, 4];
+  function ngayKy(ld, lm, dayChi) {
+    var out = [];
+    if (TAM_NUONG.indexOf(ld) >= 0) out.push({ name: "Tam nương", note: "dân gian kiêng khai trương, cưới hỏi, xuất hành và mọi việc lớn" });
+    if (NGUYET_KY.indexOf(ld) >= 0) out.push({ name: "Nguyệt kỵ", note: "kiêng đi xa, buôn bán và việc lớn" });
+    if ((DUONG_CONG[lm] || []).indexOf(ld) >= 0) out.push({ name: "Dương công kỵ", note: "rất xấu, nhất là động thổ, xây sửa" });
+    if (THU_TU[lm - 1] === dayChi) out.push({ name: "Thụ tử", note: "xấu với hầu hết mọi việc" });
+    if (SAT_CHU[lm - 1] === dayChi) out.push({ name: "Sát chủ", note: "kiêng cưới hỏi, khai trương, động thổ, về nhà mới", soft: ["xuat-hanh", "mua-xe"] });
+    return out;
+  }
+  /* Hướng xuất hành theo can ngày (Hỷ thần, Tài thần) */
+  var HY_THAN = ["Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam", "Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam"];
+  var TAI_THAN = ["Đông Nam", "Đông Nam", "Chính Đông", "Chính Đông", "Chính Bắc", "Chính Nam", "Tây Nam", "Tây Nam", "Chính Tây", "Tây Bắc"];
+  function huong(dayCan) { return { hy: HY_THAN[dayCan], tai: TAI_THAN[dayCan] }; }
+
+  /* Năm sinh: can chi, mệnh nạp âm, tuổi mụ, Kim lâu, Hoang ốc, Tam tai */
+  var NAP_AM = ["Hải trung Kim", "Lư trung Hỏa", "Đại lâm Mộc", "Lộ bàng Thổ", "Kiếm phong Kim", "Sơn đầu Hỏa", "Giản hạ Thủy", "Thành đầu Thổ", "Bạch lạp Kim", "Dương liễu Mộc",
+    "Tuyền trung Thủy", "Ốc thượng Thổ", "Tích lịch Hỏa", "Tùng bách Mộc", "Trường lưu Thủy", "Sa trung Kim", "Sơn hạ Hỏa", "Bình địa Mộc", "Bích thượng Thổ", "Kim bạch Kim",
+    "Phú đăng Hỏa", "Thiên hà Thủy", "Đại dịch Thổ", "Thoa xuyến Kim", "Tang đố Mộc", "Đại khê Thủy", "Sa trung Thổ", "Thiên thượng Hỏa", "Thạch lựu Mộc", "Đại hải Thủy"];
+  var HOANG_OC = ["Nhất Cát", "Nhì Nghi", "Tam Địa sát", "Tứ Tấn tài", "Ngũ Thọ tử", "Lục Hoang ốc"];
+  var KIM_LAU = { 1: "Kim lâu thân", 3: "Kim lâu thê", 6: "Kim lâu tử", 8: "Kim lâu lục súc" };
+  function napAm(can, chi) { return NAP_AM[Math.floor((((6 * can - 5 * chi) % 60) + 60) % 60 / 2)]; }
+  function namSinh(by, ly) {
+    var can = (by + 6) % 10, chi = (by + 8) % 12, age = ly - by + 1, r = { year: by, can: can, chi: chi, name: CAN[can] + " " + CHI[chi], con: GIAP_VN[chi], napAm: napAm(can, chi), age: age, lunarYear: ly, yearName: yearCanChi(ly) };
+    r.kimLau = KIM_LAU[age % 9] || null;
+    if (age >= 10) { var c = ((Math.floor(age / 10) - 1) % 6 + age % 10) % 6; r.hoangOc = { cung: HOANG_OC[c], bad: c === 2 || c === 4 || c === 5 }; } else r.hoangOc = null;
+    var st = { 0: 2, 1: 11, 2: 8, 3: 5 }[chi % 4], yc = (ly + 8) % 12, k = (yc - st + 12) % 12;
+    r.tamTai = k < 3 ? { lan: k + 1 } : null;
+    return r;
+  }
+
   /* Tuổi hợp, tuổi kỵ theo địa chi của ngày (dân gian, để tham khảo).
      Hợp: lục hợp + tam hợp. Kỵ: lục xung + lục hại.
      Xung khắc mạnh nhất (thiên khắc địa xung): chi xung và can khắc với can ngày, tức cách ngày 6 bước trong vòng 60. */
@@ -156,7 +192,7 @@
     TZ: TZ, jdFromDate: jdFromDate, jdToDate: jdToDate, solar2lunar: solar2lunar, lunar2solar: lunar2solar,
     leapMonthOf: leapMonthOf, monthLength: monthLength, dayInfo: dayInfo, yearCanChi: yearCanChi,
     hourIndex: hourIndex, hourName: hourName, hourRange: hourRange, goodHours: goodHours,
-    festivals: festivals, tetOf: tetOf, dayGod: dayGod, THAN: THAN, tuoi: tuoi, GIAP_VN: GIAP_VN, goodHoursShort: goodHoursShort, hoursShort: hoursShort,
+    festivals: festivals, tetOf: tetOf, dayGod: dayGod, THAN: THAN, tuoi: tuoi, GIAP_VN: GIAP_VN, goodHoursShort: goodHoursShort, hoursShort: hoursShort, ngayKy: ngayKy, huong: huong, napAm: napAm, namSinh: namSinh,
     CAN: CAN, CHI: CHI, GIAP: GIAP, TERMS: TERMS, TRUC: TRUC, HD: HD, WD: WD, LM: LM
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Lunar = api;
