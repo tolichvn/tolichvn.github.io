@@ -186,7 +186,7 @@
     out.appendChild(av);
     var text = "Tuổi xông đất Tết Đinh Mùi 2027 cho gia chủ " + g.name + " " + g.y + ":\n" +
       R.list.map(function (it) { return "- " + it.p.y + " (" + it.p.name + "), " + it.level.text.toLowerCase(); }).join("\n") +
-      "\nSáng mùng 1 (thứ bảy 6/2/2027), giờ đẹp: 3–5 giờ, 7–9 giờ, 9–11 giờ.\nXem cho tuổi khác: https://tolichvannien.com/xong-dat-2027.html";
+      "\nSáng mùng 1 (thứ bảy 6/2/2027), giờ đẹp: 3h–5h, 7h–9h, 9h–11h.\nXem cho tuổi khác: https://tolichvannien.com/xong-dat-2027.html";
     var cb = el("button", "btn tz-copy xd-copy", "Chép kết quả để gửi người nhà"); cb.type = "button";
     cb.onclick = function () { copyText(text, cb); };
     out.appendChild(cb);
