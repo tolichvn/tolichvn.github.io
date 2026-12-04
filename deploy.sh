@@ -10,7 +10,7 @@ echo "tolichvannien.com" > CNAME
 git add -A
 git -c user.name="tolichvn" -c user.email="tolichvn@users.noreply.github.com" commit -q -m "$MSG
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QhaaF7QZR9zMVzc7Az2FRG"
 timeout 90 git -c push.negotiate=true push origin main 2>&1 | tail -1
 # Sao lưu mã nguồn sang nhánh "nguon"
@@ -20,6 +20,6 @@ if [ -d "$B/.git" ]; then
   cp /home/claude/tolich-web/art-plan/{RULES.txt,all.json,scenes.txt,save.py,clean.py} "$B/art-plan/" 2>/dev/null
   cd "$B" && git add -A && (git diff --cached --quiet || (git -c user.name="tolichvn" -c user.email="tolichvn@users.noreply.github.com" commit -q -m "Sao lưu mã nguồn: $MSG
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QhaaF7QZR9zMVzc7Az2FRG" && timeout 90 git -c push.negotiate=true push -q origin nguon 2>&1 | tail -1))
 fi

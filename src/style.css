@@ -1,6 +1,6 @@
 /* Tờ Lịch — giấy lịch bloc treo trên tường vôi xanh; màu mực đổi theo thứ trong tuần như lịch in. */
 :root{
-  --wall:#d8e6df;--wall-deep:#bfd3c9;--paper:#fffdf7;--paper-2:#f3f1e8;--text:#1b2328;--muted:#5a676b;--line:#ddd9cc;
+  --wall:#d8e6df;--wall-deep:#bfd3c9;--paper:#fffdf7;--paper-2:#f3f1e8;--text:#1b2328;--muted:#44525a;--line:#ddd9cc;
   --ink:#1c3f94;--red:#c8202c;--green:#0b7a4c;--gold:#e3a712;--gold-text:#3a2a00;--night:#22303a;--night-text:#eef3f1;
   --shadow:0 1px 0 rgba(0,0,0,.04),0 12px 28px -14px rgba(30,50,40,.45);
   --display:"Lora",Georgia,"Times New Roman",serif;
@@ -31,7 +31,7 @@ button,input,select{font:inherit;color:inherit}
 
 /* Layout */
 .wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
-.crumbs{font-size:.8rem;color:var(--muted);margin:0 0 6px}
+.crumbs{font-size:.9rem;color:var(--muted);margin:0 0 6px}
 .crumbs a{color:var(--muted)}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,6vw,3rem);line-height:1.08;margin:0 0 8px;text-wrap:balance}
 .lead{margin:0 0 18px;color:var(--muted);max-width:62ch}
@@ -42,7 +42,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,6vw,3rem);l
 .card{background:var(--paper);border-radius:12px;box-shadow:var(--shadow);padding:18px}
 .card h2{font-family:var(--display);font-weight:700;font-size:1.5rem;margin:0 0 12px;line-height:1.2}
 .card h2+.sub{margin-top:-8px}
-.card .sub{color:var(--muted);font-size:.84rem;margin:0 0 12px}
+.card .sub{color:var(--muted);font-size:.95rem;margin:0 0 12px}
 
 /* Hero art */
 .hero{position:relative;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:var(--paper-2);aspect-ratio:16/6;margin:0 0 18px}
@@ -68,9 +68,9 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,6vw,3rem);l
 .lunar>div{padding:12px 14px 0;min-width:0}
 .lunar>div:first-child{text-align:center;padding-left:0;display:flex;flex-direction:column;justify-content:center}
 .lunar>div+div{border-left:1px solid var(--line);padding-right:0}
-.lab{font-size:.84rem;font-weight:600;color:var(--muted)}
+.lab{font-size:.92rem;font-weight:600;color:var(--muted)}
 .lday{font-family:var(--display);font-weight:700;font-size:3.8rem;line-height:1;font-variant-numeric:lining-nums proportional-nums}
-.lmonth{font-weight:600;font-size:.88rem}
+.lmonth{font-weight:600;font-size:.95rem}
 .cc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px;font-size:.92rem}
 .cc li{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .cc span{color:var(--muted);flex:none}
@@ -82,7 +82,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,6vw,3rem);l
 .q-ky b{color:var(--red)}
 .q-gio b{color:var(--ink);font-variant-numeric:lining-nums}
 .tuoi-go{display:flex;width:100%;margin-top:14px;padding:10px 14px;font-size:.95rem}
-.ccl{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:.84rem;color:var(--muted)}
+.ccl{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:.95rem;color:var(--muted)}
 .ccl b{color:var(--text);font-weight:600}
 .saying{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:1.12rem;text-wrap:balance}
 .daynav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
@@ -92,7 +92,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,6vw,3rem);l
 
 /* Chips & giờ */
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span,.chips a{background:var(--paper-2);border-radius:6px;padding:4px 9px;font-size:.88rem;text-decoration:none;color:var(--text)}
+.chips span,.chips a{background:var(--paper-2);border-radius:6px;padding:7px 11px;font-size:.95rem;text-decoration:none;color:var(--text)}
 .do{display:grid;gap:12px}
 .do h3{font-size:.92rem;font-weight:700;margin:0 0 6px}
 .good h3{color:var(--green)}.bad h3{color:var(--red)}
@@ -117,12 +117,12 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 
 /* Lưới tháng */
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.mgrid .dow{font-size:.72rem;font-weight:700;text-align:center;color:var(--muted);padding:4px 0}
+.mgrid .dow{font-size:.82rem;font-weight:700;text-align:center;color:var(--muted);padding:4px 0}
 .mgrid .dow.t7{color:var(--green)}.mgrid .dow.cn{color:var(--red)}
 .cell{aspect-ratio:1/1.05;border-radius:8px;background:var(--paper-2);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid transparent;position:relative;min-width:0;text-decoration:none;color:var(--text)}
 .cell b{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 .cell.t7 b{color:var(--green)}.cell.cn b,.cell.le b{color:var(--red)}
-.cell small{font-size:.66rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cell small{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .cell small.m1{color:var(--red);font-weight:700}
 .cell.today{border-color:var(--text);background:var(--gold)}
 .cell.today b,.cell.today small{color:var(--gold-text)}
@@ -131,9 +131,9 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .mhead h2{margin:0}
 
 /* Bảng */
-.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.98rem}
 .tbl th,.tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl th{font-size:.84rem;font-weight:600;color:var(--muted)}
+.tbl th{font-size:.9rem;font-weight:600;color:var(--muted)}
 .tbl tr.cn td:first-child,.tbl tr.le td:first-child{color:var(--red);font-weight:600}
 .tbl tr.today td{background:#fff3cf}
 .tbl-wrap{overflow-x:auto}
@@ -165,12 +165,21 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .app-cta{background:var(--night);color:var(--night-text);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start}
 .app-cta .ico{flex:none;width:56px;height:62px;border-radius:6px 6px 12px 12px;background:var(--red);display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:700;font-size:1.5rem;box-shadow:inset 0 10px 0 rgba(0,0,0,.2)}
 .app-cta h2{color:#fff}
-.app-cta p{margin:2px 0 0;font-size:.88rem;opacity:.9}
+.app-cta p{margin:6px 0 0;font-size:.98rem}
+.app-cta h2{font-family:var(--display);font-size:1.35rem;margin:0}
+.app-cta .app-fan{background:#fff;color:var(--night);border-color:#fff;margin-top:4px;font-size:.98rem;padding:9px 16px}
+.app-cta .app-tip{font-size:.9rem;opacity:.85}
+.share-bar{margin:0}
+.share-bar .btn{width:100%;padding:11px 16px;font-size:1rem}
+.more{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);text-align:center}
+.more summary{cursor:pointer;font-weight:600;font-size:.95rem;color:var(--ink)}
+.more .ccl{border-top:0;margin-top:6px;padding-top:0}
+.xd-next{margin-top:16px}
 .site-foot{background:var(--paper);border-top:1px solid var(--line);margin-top:20px}
-.foot-in{max-width:1080px;margin:0 auto;padding:20px 16px;font-size:.84rem;color:var(--muted);display:grid;gap:10px}
+.foot-in{max-width:1080px;margin:0 auto;padding:20px 16px;font-size:.95rem;color:var(--muted);display:grid;gap:10px}
 .foot-in nav{display:flex;flex-wrap:wrap;gap:6px 14px}
 .foot-in a{color:var(--muted)}
-.note{font-size:.8rem;color:var(--muted)}
+.note{font-size:.92rem;color:var(--muted)}
 
 /* Ngày cưới + gợi ý mua lịch */
 .tbl tr.wk td{background:#fff3cf}
@@ -179,9 +188,10 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .shop-list li+li{border-top:1px solid var(--line)}
 .shop-list a{display:block;text-decoration:none;color:var(--text);padding:9px 4px}
 .shop-list a:hover b{color:var(--red)}
-.shop-list b{display:block;font-size:.92rem;font-weight:600;line-height:1.4}
-.shop-list span{font-size:.8rem;color:var(--muted)}
-.shop .fine{margin:8px 2px 0;font-size:11px;color:#9a8c78;text-align:right}
+.shop-list b{display:block;font-size:1rem;font-weight:600;line-height:1.4}
+.shop-list span{font-size:.92rem;color:var(--muted)}
+.shop .fine{margin:-6px 0 8px;font-size:.9rem;color:var(--muted);background:var(--paper-2);border-radius:6px;padding:6px 10px}
+.shop .shop-foot{margin:8px 0 0}
 .vankhan{margin:8px 0;padding:12px 14px;background:var(--paper-2);border-radius:6px;line-height:1.7}
 .tool-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .tool-row input[type=date]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
@@ -195,7 +205,7 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .tz-back,.tz-link{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:6px 0;cursor:pointer}
 .tz-link{margin-left:auto}
 .tz .tz-h{margin:4px 0 4px;font-family:var(--display);font-size:1.5rem;line-height:1.2}
-.tz-sub{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.tz-sub{margin:0 0 12px;color:var(--muted);font-size:.98rem}
 .tz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media (min-width:560px){.tz-grid{grid-template-columns:repeat(4,1fr)}}
 .tz-pick{display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font:inherit;color:var(--text)}
@@ -216,7 +226,7 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .tz-sum.ok .tz-pill,.tz-pill.ok{background:var(--gold);color:var(--gold-text)}
 .tz-hours{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0}
 .tz-hours b{color:var(--ink);font-size:1.05rem;font-variant-numeric:lining-nums}
-.tz-note{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+.tz-note{font-size:.92rem;color:var(--muted);margin:6px 0 0}
 .tz .tz-h3{margin:18px 0 8px;font-size:1rem;font-weight:700}
 .tz-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .tz-row{width:100%;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);font:inherit;color:var(--text);cursor:pointer;text-align:left}
@@ -246,7 +256,7 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .kyday{display:inline-block;margin:6px 3px 0;border:1.5px solid var(--red);color:var(--red);font-weight:700;font-size:.8rem;padding:2px 9px;border-radius:4px}
 .kyday:empty{display:none}
 .guide-link{display:block;margin:10px auto 0;border:0;background:none;color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 8px}
-.hx{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.hx{margin:10px 0 0;font-size:.98rem;color:var(--muted)}
 .hx:empty{display:none}
 dialog.guide{border:0;border-radius:14px;padding:0;max-width:560px;width:calc(100% - 24px);max-height:85vh;background:var(--paper);color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,.3)}
 dialog.guide::backdrop{background:rgba(20,30,35,.55)}
@@ -277,12 +287,14 @@ dialog.guide::backdrop{background:rgba(20,30,35,.55)}
 .xd-y{font-family:var(--display);font-weight:700;font-size:1.55rem;line-height:1;font-variant-numeric:lining-nums tabular-nums;flex:none;min-width:3.3ch}
 .xd-m{flex:1;min-width:0;line-height:1.35}
 .xd-m b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:600}
-.xd-why{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}
-.xd-tt{display:block;font-size:.8rem;color:var(--red);font-weight:600}
+.xd-why{display:block;font-size:.95rem;color:var(--muted);margin-top:2px}
+.xd-tt{display:block;font-size:.9rem;color:var(--red);font-weight:600}
 .tz-pill.xd-so{background:var(--paper-2);color:var(--muted)}
 .xd-avoid{margin:0;padding-left:20px}
 .xd-avoid li{margin:3px 0;line-height:1.45}
-.xd-avoid b{color:var(--red);font-weight:600}
+.xd-avoid b{color:var(--text);font-weight:600}
+.app-line{margin:0;text-align:center;font-size:.95rem;color:var(--muted)}
+.app-line a{color:var(--ink);font-weight:600}
 .xd-h3{font-size:1rem;margin:16px 0 6px}
 .xd-copy{margin-top:14px}
 .tet-quick h2{font-size:1.2rem;margin-bottom:10px}

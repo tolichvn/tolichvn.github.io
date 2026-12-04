@@ -47,8 +47,9 @@ function faqHtml(items) {
 function faqSchema(items) {
   return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) };
 }
-const SHOW_APP = false; // bật lại khi app lên Google Play
-const appCta = SHOW_APP ? `<section class="app-cta"><div class="ico">TL</div><div><h2>App Tờ Lịch</h2><p>Bản app cho điện thoại Android đang được hoàn thiện, sắp có trên Google Play: xem lịch âm, giờ hoàng đạo và nhắc ngày rằm, mùng một.</p></div></section>` : "";
+/* App chưa có trên kho nào: chỉ nói "đang làm", không nút tải, không hẹn ngày. Khi app lên Google Play thì đổi APP_LIVE và thêm nút tải. */
+const appCta = `<section class="app-cta"><div class="ico">TL</div><div><h2>App Tờ Lịch đang làm</h2><p>Bản cho điện thoại đang hoàn thiện, <b>chưa có trên Google Play hay App Store</b>. Khi nào có, fanpage sẽ báo.</p><p><a class="btn app-fan" href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage để biết khi có app</a></p><p class="app-tip">Trong lúc chờ: mở menu trình duyệt, chọn “Thêm vào màn hình chính” để mở tờ lịch nhanh như một app.</p></div></section>`;
+const shareBar = `<p class="share-bar"><button class="btn solid" type="button" data-share>Gửi trang này cho người nhà</button></p>`;
 const TET_LINKS = [["xong-dat-2027.html", "Tuổi xông đất 2027"], ["ngay-dep-di-le-chua-2027.html", "Ngày đẹp đi lễ chùa 2027"], ["cung-ong-cong-ong-tao-2027.html", "Cúng ông Công ông Táo 2027"], ["giao-thua-2027.html", "Giao thừa 2027: không có 30 Tết"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành Tết"], ["ngay-tot-khai-truong-2027.html", "Ngày tốt khai trương 2027"], ["ngay-tot-dong-tho-2027.html", "Ngày tốt động thổ 2027"], ["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]];
 function tetChips(self) { return `<section class="card"><h2>Chuẩn bị Tết 2027</h2><div class="chips">${TET_LINKS.filter(x => x[0] !== self).map(x => `<a href="${x[0]}">${x[1]}</a>`).join("")}</div></section>`; }
 
@@ -105,7 +106,8 @@ ${body}
 </div></footer>
 <script>window.TL_ART="${ART}";window.TL_WEEKS=${JSON.stringify(WEEKS)}</script>
 <script src="${A}lunar.js"></script>
-<script src="${A}app.js"></script>${extraJs ? `\n<script src="${A}${extraJs}"></script>` : ""}
+<script src="${A}app.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-share]");if(!b)return;var u=location.href.split("#")[0],t=document.title.split(" | ")[0];if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}var o=b.textContent;function ok(){b.textContent="Đã chép đường dẫn, dán vào Zalo để gửi";setTimeout(function(){b.textContent=o},2200)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+"\\n"+u).then(ok,function(){})}});</script>${extraJs ? `\n<script src="${A}${extraJs}"></script>` : ""}
 </body>
 </html>`;
   fs.writeFileSync(path.join(OUT, file), html);
@@ -135,7 +137,7 @@ function sheetHtml(s) {
 </ul></div></div>
 <a class="btn solid tuoi-go" data-f="tuoi-link" href="xem-theo-tuoi.html">Xem theo tuổi của bạn</a>
 <p class="saying" data-f="say"></p>
-<ul class="ccl"><li>Ngày <b data-f="cday">${I.day}</b></li><li>Tháng <b data-f="cmonth">${I.month}</b></li><li>Năm <b data-f="cyear">${I.year}</b></li><li>Tiết <b data-f="term">${I.term}</b></li><li>Thần <b data-f="god">${G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)")}</b></li></ul>
+<details class="more"><summary>Xem can chi, tiết khí</summary><ul class="ccl"><li>Ngày <b data-f="cday">${I.day}</b></li><li>Tháng <b data-f="cmonth">${I.month}</b></li><li>Năm <b data-f="cyear">${I.year}</b></li><li>Tiết <b data-f="term">${I.term}</b></li><li>Thần <b data-f="god">${G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)")}</b></li></ul></details>
 <button class="guide-link" type="button" data-guide-open>Hướng dẫn cách xem lịch</button>
 </div></article>`;
 }
@@ -179,12 +181,12 @@ const pages = [];
 /* ---------- Gợi ý mua lịch (link tiếp thị Shopee) ---------- */
 let SHOP = [];
 try { SHOP = JSON.parse(fs.readFileSync(path.join(__dirname, "src", "shop.json"), "utf8")); } catch (e) { SHOP = []; }
-function shopHtml(focus) {
+function shopHtml(focus, n = 3) {
   if (!SHOP.length) return "";
   const has = p => (p.tags || []).includes(focus);
-  const list = (focus ? [...SHOP.filter(has), ...SHOP.filter(p => !has(p))] : SHOP).slice(0, focus ? 6 : 7);
+  const list = (focus ? [...SHOP.filter(has), ...SHOP.filter(p => !has(p))] : SHOP).slice(0, n);
   const title = focus === "xem" ? "Sách lịch xem ngày 2027 và lịch Tết" : "Lịch 2027 nên mua";
-  return `<section class="card shop"><h2>${title}</h2><p class="sub">Giá đúng như trên Shopee, mua qua đây không tốn thêm đồng nào. Bấm vào để xem giá mới nhất và mã giảm giá đang có.</p><ul class="shop-list">${list.map(p => `<li><a href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank"><b>${esc(p.name)}</b><span>${esc(p.price)}</span></a></li>`).join("")}</ul><p class="fine">Quảng cáo</p></section>`;
+  return `<section class="card shop"><h2>${title}</h2><p class="fine">Quảng cáo · liên kết tiếp thị Shopee. Tờ Lịch có thể nhận hoa hồng khi bạn mua; giá bạn trả không đổi.</p><ul class="shop-list">${list.map(p => `<li><a href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank"><b>${esc(p.name)}</b><span>${esc(p.price)}</span></a></li>`).join("")}</ul><p class="sub shop-foot">Giá ghi ở đây là giá lúc chọn món, bấm vào để xem giá hiện tại trên Shopee.</p></section>`;
 }
 
 
@@ -201,16 +203,17 @@ function shopHtml(focus) {
 <div class="stack" id="today">
 ${sheetHtml(BUILD)}
 <div class="daynav"><button class="btn" id="prev-day" type="button">‹ Ngày trước</button><button class="btn solid" id="btn-today" type="button" hidden>Về hôm nay</button><button class="btn" id="next-day" type="button">Ngày sau ›</button></div>
+<p class="app-line">App Tờ Lịch cho điện thoại đang làm. <a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage để biết khi có</a></p>
 <section class="card tet-quick"><h2>Chuẩn bị Tết 2027</h2><div class="chips"><a class="hot" href="xong-dat-2027.html">Tuổi xông đất 2027</a><a href="lich-nghi-tet-2027.html">Lịch nghỉ Tết</a><a href="gio-xuat-hanh-tet-2027.html">Giờ xuất hành</a><a href="cung-ong-cong-ong-tao-2027.html">Văn khấn ông Táo</a><a href="ngay-dep-di-le-chua-2027.html">Ngày đi lễ chùa</a></div></section>
-<section class="card"><h2>Giờ hoàng đạo <span data-sel-label>hôm nay</span></h2><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx"></p></section>
-<section class="card" id="truc"><h2 data-f="truc">Trực</h2><p class="sub">Theo 12 Trực, chỉ để tham khảo.</p><div class="do"><div class="good"><h3>Hợp làm</h3><div class="chips" data-f="good"></div></div><div class="bad"><h3>Nên tránh</h3><div class="chips" data-f="bad"></div></div></div></section>
+<section class="card"><h2>Giờ tốt <span data-sel-label>hôm nay</span></h2><p class="sub">Sáu giờ hoàng đạo theo lịch truyền thống.</p><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx"></p></section>
+<section class="card" id="truc"><h2>Hôm nay hợp làm gì?</h2><p class="sub">Theo <span data-f="truc">Trực</span> trong lịch truyền thống, chỉ để tham khảo.</p><div class="do"><div class="good"><h3>Hợp làm</h3><div class="chips" data-f="good"></div></div><div class="bad"><h3>Nên tránh</h3><div class="chips" data-f="bad"></div></div></div></section>
 ${guideHtml(faq)}
 </div>
 <aside class="stack">
 <section class="card"><h2>Đếm ngược Tết 2027</h2><p class="sub">Mùng 1 Tết Đinh Mùi: ${fmt(TET27)}.</p>${countHtml(true)}<p style="margin:10px 0 0"><a class="btn" href="dem-nguoc-tet-2027.html">Xem lịch Tết chi tiết</a></p></section>
 <section class="card"><div class="mhead"><h2>Tháng ${BUILD.m}/${BUILD.y}</h2><a href="${monthSlug(BUILD.m, BUILD.y)}">Xem cả tháng</a></div>${monthGrid(BUILD.m, BUILD.y)}</section>
-${shopHtml()}
 ${appCta}
+${shopHtml()}
 </aside></div>`;
   pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch âm hôm nay – Âm lịch, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: "", body, schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "vi" }] }));
 }
@@ -395,7 +398,7 @@ ${appCta}
 /* ---------- Lịch âm 2027 (trang tổng) ---------- */
 {
   const keyL = [[1, 1, "Tết Nguyên đán"], [15, 1, "Rằm tháng Giêng"], [3, 3, "Tết Hàn thực"], [10, 3, "Giỗ Tổ Hùng Vương"], [15, 4, "Lễ Phật Đản"], [5, 5, "Tết Đoan Ngọ"], [15, 7, "Lễ Vu Lan"], [15, 8, "Tết Trung Thu"], [23, 12, "Ông Công Ông Táo"]];
-  const rows = keyL.map(([d, m, name]) => { const r = L.lunar2solar(d, m, 2027, 0); return `<tr><td>${name}</td><td>${d}/${m} âm lịch</td><td><b>${fmt(r)}</b></td></tr>`; }).join("");
+  const rows = `<tr><td>Ông Công Ông Táo<br><small>trước Tết Đinh Mùi</small></td><td>23 tháng Chạp năm Bính Ngọ</td><td><b>${fmt(TAO)}</b></td></tr>` + keyL.map(([d, m, name]) => { const r = L.lunar2solar(d, m, 2027, 0); return `<tr><td>${name}${d === 23 && m === 12 ? "<br><small>cuối năm Đinh Mùi</small>" : ""}</td><td>${d}/${m} âm lịch</td><td><b>${fmt(r)}</b></td></tr>`; }).join("");
   const lm = L.leapMonthOf(2027);
   const faq = [
     ["Năm 2027 âm lịch có bao nhiêu ngày?", `Năm Đinh Mùi kéo dài từ ${fmt(TET27)} đến hết ngày ${fmt(L.jdToDate(L.jdFromDate(L.tetOf(2028).d, L.tetOf(2028).m, L.tetOf(2028).y) - 1))}, tổng cộng ${L.jdFromDate(L.tetOf(2028).d, L.tetOf(2028).m, L.tetOf(2028).y) - L.jdFromDate(TET27.d, TET27.m, TET27.y)} ngày.`],
@@ -487,8 +490,9 @@ const startHour = h => (h * 2 + 23) % 24;
 const tetAside = self => `<aside class="stack">
 <section class="card"><h2>Đếm ngược Tết 2027</h2>${countHtml(true)}</section>
 ${tetChips(self)}
-${shopHtml("tet")}
+${shareBar}
 ${appCta}
+${shopHtml("tet")}
 </aside>`;
 
 
@@ -605,23 +609,24 @@ ${faqHtml(faq)}
   const nm = x => `${x.p.name} ${x.p.y}`;
   const genWhy = x => x.short + (x.p.tamTai ? `<br><span class="xd-tt">Năm nay đang Tam tai, có nhà kiêng</span>` : "");
   const faq = [
-    ["Năm 2027 tuổi nào xông đất đẹp?", `Xét riêng với năm Đinh Mùi, đẹp nhất là ${gen.slice(0, 2).map(nm).join(" và ")} vì tuổi Ngọ lục hợp với Mùi. Tiếp theo là ${gen.slice(2, 5).map(nm).join(", ")}. Muốn chuẩn hơn thì xét thêm tuổi gia chủ: nhập năm sinh chủ nhà ở đầu trang.`],
-    ["Tuổi nào không nên xông đất năm 2027?", "Tuổi Mùi (năm tuổi), Sửu (xung), Tuất (hình, phá) và Tý (hại) phạm Thái Tuế năm Đinh Mùi. Người can Tân, Quý, tức năm sinh có số cuối là 1 hoặc 3, xung can Đinh của năm. Ngoài ra nên tránh tuổi xung với tuổi gia chủ."],
+    ["Năm 2027 tuổi nào xông đất đẹp?", `Theo quan niệm dân gian, xét riêng với năm Đinh Mùi thì hợp nhất là ${gen.slice(0, 2).map(nm).join(" và ")} vì tuổi Ngọ lục hợp với Mùi. Tiếp theo là ${gen.slice(2, 5).map(nm).join(", ")}. Muốn chuẩn hơn thì xét thêm tuổi gia chủ: nhập năm sinh chủ nhà ở đầu trang.`],
+    ["Tuổi nào không nên xông đất năm 2027?", "Dân gian thường kiêng tuổi Mùi (năm tuổi), Sửu (xung), Tuất (hình, phá) và Tý (hại) vì cho là phạm Thái Tuế năm Đinh Mùi. Người can Tân, Quý, tức năm sinh có số cuối là 1 hoặc 3, xung can Đinh của năm. Ngoài ra thường tránh tuổi xung với tuổi gia chủ. Tất cả chỉ để tham khảo."],
     ["Mùng 1 Tết 2027 xông đất giờ nào đẹp?", `Mùng 1 Tết là ${fmt(TET27)}, ngày ${I1.day}. Buổi sáng có các giờ hoàng đạo ${morning.map(h => hrName(I1, h)).join(", ")}.`],
-    ["Không tìm được người hợp tuổi thì làm sao?", `Gia chủ tự xông nhà: ra khỏi nhà trước giao thừa, sau 0 giờ thì quay về và là người đầu tiên bước vào nhà. Năm nay nên đi về hướng ${H1.hy} (Hỷ thần) hoặc ${H1.tai} (Tài thần) rồi mới quay về.`],
+    ["Không tìm được người hợp tuổi thì làm sao?", `Gia chủ tự xông nhà: ra khỏi nhà trước giao thừa, sau 0 giờ thì quay về và là người đầu tiên bước vào nhà. Theo lịch truyền thống, năm nay hướng ${H1.hy} (Hỷ thần) và ${H1.tai} (Tài thần) được coi là hướng tốt để đi trước khi quay về.`],
     ["Người xông đất nên ở lại bao lâu?", "Chỉ nên ngồi chừng mười, mười lăm phút để chúc Tết, uống chén trà rồi về. Dân gian cho rằng khách xông đất vào nhanh, ra nhanh thì việc nhà cả năm trôi chảy."],
     ["Trang chọn tuổi dựa vào đâu?", "Xét hai lớp: hợp với năm Đinh Mùi và hợp với gia chủ. Mỗi lớp xem địa chi (lục hợp, tam hợp, tránh xung, hại, hình), thiên can (hợp, tránh xung khắc) và mệnh ngũ hành (tương sinh hoặc bình hòa, tránh tương khắc). Tuổi phạm Thái Tuế bị loại hẳn."],
   ];
   const body = `<div class="cols"><div class="stack">
 <section class="card" id="xongdat-app"><h2>Gia chủ sinh năm nào?</h2><noscript><p>Trang cần bật JavaScript để xem theo tuổi gia chủ. Bảng tuổi đẹp chung cho năm 2027 ở ngay bên dưới.</p></noscript></section>
-<section class="card"><h2>Chưa biết tuổi gia chủ?</h2><p class="sub">Những tuổi hợp với năm Đinh Mùi nói chung, trong khoảng 18 đến 70 tuổi.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Năm sinh</th><th>Vì sao hợp</th></tr></thead><tbody>${gen.map(x => `<tr><td><b>${x.p.y}</b><br>${x.p.name}</td><td>${genWhy(x)}</td></tr>`).join("")}</tbody></table></div>
-<h3 class="xd-h3">Nên tránh năm 2027</h3>
-<ul class="xd-avoid"><li><b>Tuổi Tý, Sửu, Mùi, Tuất</b>: phạm Thái Tuế năm Đinh Mùi.</li><li><b>Năm sinh có số cuối là 1 hoặc 3</b>: can Tân, Quý xung can Đinh của năm.</li></ul></section>
+<section class="card"><h2>Chưa biết tuổi gia chủ?</h2><p class="sub">Những tuổi dân gian cho là hợp với năm Đinh Mùi nói chung, trong khoảng 18 đến 70 tuổi.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Năm sinh</th><th>Theo dân gian</th></tr></thead><tbody>${gen.map(x => `<tr><td><b>${x.p.y}</b><br>${x.p.name}</td><td>${genWhy(x)}</td></tr>`).join("")}</tbody></table></div>
+<h3 class="xd-h3">Dân gian thường kiêng năm 2027</h3>
+<ul class="xd-avoid"><li><b>Tuổi Tý, Sửu, Mùi, Tuất</b>: bị coi là phạm Thái Tuế năm Đinh Mùi.</li><li><b>Năm sinh có số cuối là 1 hoặc 3</b>: can Tân, Quý bị coi là xung can Đinh của năm.</li></ul>
+<p class="note">Đây là quan niệm dân gian, không có cơ sở khoa học. Nhà nào không kiêng thì mời ai cũng được.</p></section>
 <section class="card"><h2>Sáng mùng 1 Tết</h2><div class="tbl-wrap"><table class="tbl"><tbody>
 <tr><td>Ngày</td><td><b>${fmt(TET27)}</b>, mùng 1 tháng Giêng</td></tr>
 <tr><td>Can chi</td><td>Ngày ${I1.day}, năm ${I1.year}</td></tr>
-<tr><td>Giờ đẹp buổi sáng</td><td><b>${morning.map(gioNgan).join(", ")}</b></td></tr>
-<tr><td>Hướng tốt</td><td>${H1.hy} (Hỷ thần), ${H1.tai} (Tài thần)</td></tr>
+<tr><td>Giờ hoàng đạo buổi sáng</td><td><b>${morning.map(gioNgan).join(", ")}</b></td></tr>
+<tr><td>Hướng xuất hành</td><td>${H1.hy} (Hỷ thần), ${H1.tai} (Tài thần)</td></tr>
 </tbody></table></div></section>
 <section class="card prose">
 <h2>Người xông đất cần làm gì?</h2>
@@ -638,7 +643,7 @@ ${faqHtml(faq)}
 </section>
 ${faqHtml(faq)}
 </div>${tetAside(file)}</div>`;
-  pages.push(page({ file, nav: "dem-nguoc-tet-2027.html", title: "Tuổi xông đất 2027: nhập năm sinh gia chủ, biết ngay nên mời tuổi nào | Tờ Lịch", desc: `Chọn người xông đất Tết Đinh Mùi 2027 theo tuổi gia chủ: tuổi nên mời, tuổi nên tránh, giờ đẹp sáng mùng 1 (${TET27.d}/${TET27.m}/2027) và việc người xông đất cần làm.`, h1: "Tuổi xông đất 2027", lead: "Nhập năm sinh chủ nhà, trang gợi ý ngay những tuổi nên mời xông nhà sáng mùng 1 Tết Đinh Mùi.", crumbs: [["dem-nguoc-tet-2027.html", "Tết 2027"], [file, "Tuổi xông đất 2027"]], body, schema: [faqSchema(faq)], extraJs: "xongdat.js" }));
+  pages.push(page({ file, nav: "dem-nguoc-tet-2027.html", title: "Tuổi xông đất 2027: nhập năm sinh gia chủ, biết ngay nên mời tuổi nào | Tờ Lịch", desc: `Chọn người xông đất Tết Đinh Mùi 2027 theo tuổi gia chủ: tuổi nên mời, tuổi nên tránh, giờ đẹp sáng mùng 1 (${TET27.d}/${TET27.m}/2027) và việc người xông đất cần làm.`, h1: "Tuổi xông đất 2027", lead: "Nhập năm sinh chủ nhà, trang gợi ý những tuổi dân gian cho là hợp để mời xông nhà sáng mùng 1 Tết Đinh Mùi. Chỉ để tham khảo.", crumbs: [["dem-nguoc-tet-2027.html", "Tết 2027"], [file, "Tuổi xông đất 2027"]], body, schema: [faqSchema(faq)], extraJs: "xongdat.js" }));
 }
 
 /* Ngày đẹp đi lễ chùa đầu năm 2027 */
@@ -822,7 +827,7 @@ ${faqHtml(faq)}
 {
   const body = `<div class="cols"><div class="stack">
 <section class="card prose">
-<p>Cập nhật ngày 3/12/2026. Trang này áp dụng cho trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên trên Android.</p>
+<p>Cập nhật ngày 4/12/2026. Trang này áp dụng cho trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên trên Android.</p>
 <h2>Ứng dụng Tờ Lịch Vạn Niên</h2>
 <p>Ứng dụng <b>không thu thập, không lưu trữ và không gửi đi bất kỳ dữ liệu cá nhân nào</b> của bạn. Không cần tạo tài khoản, không có quảng cáo, không gắn công cụ theo dõi hay đo lường.</p>
 <ul>
@@ -832,18 +837,21 @@ ${faqHtml(faq)}
 <li>Widget ngoài màn hình chính chỉ hiện ngày tháng, không đọc thông tin gì khác trên máy.</li>
 </ul>
 <h2>Trang web tolichvannien.com</h2>
-<p>Trang web không yêu cầu đăng ký hay nhập thông tin cá nhân. Trang dùng phông chữ của Google Fonts nên trình duyệt của bạn tải phông chữ từ máy chủ của Google. Một số liên kết dẫn sang Shopee là liên kết quảng cáo; khi bạn bấm vào, việc mua bán diễn ra trên Shopee theo chính sách của Shopee.</p>
+<p>Trang web không yêu cầu đăng ký hay nhập thông tin cá nhân. Trang dùng phông chữ của Google Fonts nên trình duyệt của bạn tải phông chữ từ máy chủ của Google.</p>
+<p><b>Đo lượt xem:</b> trang gắn Google Tag Manager và Google Analytics để biết trang nào được xem, người xem đến từ đâu (Google, Facebook…), dùng loại thiết bị gì và ở khu vực gần đúng nào. Google có thể đặt cookie trên trình duyệt của bạn cho việc này. Số liệu chỉ ở dạng thống kê, chúng tôi không biết bạn là ai. Bạn chặn được bằng cách tắt cookie hoặc dùng tiện ích chặn theo dõi của trình duyệt; trang vẫn chạy bình thường.</p>
+<p>Năm sinh bạn nhập để xem tuổi chỉ lưu trong trình duyệt của bạn, không gửi về máy chủ của chúng tôi.</p>
+<p>Một số liên kết dẫn sang Shopee là liên kết tiếp thị, Tờ Lịch có thể nhận hoa hồng khi bạn mua; khi bạn bấm vào, việc mua bán diễn ra trên Shopee theo chính sách của Shopee.</p>
 <h2>Trẻ em</h2>
-<p>Ứng dụng và trang web dùng được cho mọi lứa tuổi và không thu thập dữ liệu của bất kỳ ai, kể cả trẻ em.</p>
+<p>Ứng dụng và trang web dùng được cho mọi lứa tuổi. Ứng dụng không thu thập dữ liệu của bất kỳ ai, kể cả trẻ em; trang web chỉ có số liệu lượt xem dạng thống kê như nêu ở trên.</p>
 <h2>Thay đổi và liên hệ</h2>
 <p>Nếu chính sách này thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo. Có câu hỏi, bạn nhắn cho <a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">fanpage Tờ Lịch Vạn Niên</a>.</p>
 </section>
 </div></div>`;
-  pages.push(page({ file: "chinh-sach-rieng-tu.html", nav: "index.html", title: "Chính sách riêng tư | Tờ Lịch", desc: "Chính sách riêng tư của trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên: không thu thập dữ liệu cá nhân.", h1: "Chính sách riêng tư", lead: "Tờ Lịch không thu thập dữ liệu cá nhân của bạn.", crumbs: [["chinh-sach-rieng-tu.html", "Chính sách riêng tư"]], body }));
+  pages.push(page({ file: "chinh-sach-rieng-tu.html", nav: "index.html", title: "Chính sách riêng tư | Tờ Lịch", desc: "Chính sách riêng tư của trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên: ứng dụng không thu thập dữ liệu cá nhân, trang web chỉ đo lượt xem dạng thống kê.", h1: "Chính sách riêng tư", lead: "Ứng dụng không thu thập dữ liệu cá nhân. Trang web không cần đăng ký, chỉ đo lượt xem dạng thống kê.", crumbs: [["chinh-sach-rieng-tu.html", "Chính sách riêng tư"]], body }));
 }
 
 /* ---------- sitemap + robots ---------- */
-const today = "2026-12-02";
+const today = "2026-12-04";
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${p.url}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log("Built", pages.length, "pages →", OUT);
