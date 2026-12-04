@@ -44,6 +44,12 @@ button{cursor:pointer}
 .art.wx-night::after{opacity:1;background:linear-gradient(180deg,rgba(10,20,60,.55),rgba(10,20,60,.35))}
 .art.wx-night.wx-rain::after{background:linear-gradient(180deg,rgba(10,20,60,.6),rgba(10,20,60,.4)),repeating-linear-gradient(105deg,transparent 0 13px,rgba(255,255,255,.4) 13px 14px,transparent 14px 31px)}
 .info{flex:1 1 auto;min-height:0;overflow-y:auto;padding:10px 16px 8px}
+#today.flow{overflow-y:auto;display:block}
+#today.flow .info{overflow:visible}
+#today.flow .navbtns{position:sticky;bottom:0;background:var(--paper);z-index:2}
+#today.tight .row{padding:5px 0}
+#today.tight .info{padding-top:6px;padding-bottom:4px}
+#today.tight .navbtns{padding-top:4px;padding-bottom:6px}
 .info.slide{animation:slide .15s ease-out}
 .info.slide-r{animation:slider .15s ease-out}
 @keyframes slide{from{transform:translateX(18px);opacity:.3}to{transform:none;opacity:1}}
@@ -359,7 +365,7 @@ select.prov{width:100%;min-height:54px;border:2px solid var(--line);border-radiu
     fitToday();
   }
   /* chữ ưu tiên: thiếu chỗ thì ẩn dòng "Hôm nay nên" trước, chứ không thu chữ */
-  function moreHint() { var info = $("info"), h = $("moreHint"); h.hidden = true; h.hidden = !(info.scrollHeight - info.clientHeight - info.scrollTop > 24); }
+  function moreHint() { var v = $("today"), sc = v.classList.contains("flow") ? v : $("info"), h = $("moreHint"); h.hidden = true; h.hidden = !(sc.scrollHeight - sc.clientHeight - sc.scrollTop > 24); }
   function fitToday() {
     var v = $("today"), art = $("art"), info = $("info"), nav = v.querySelector(".navbtns");
     if (!v.classList.contains("on")) return;
@@ -369,9 +375,18 @@ select.prov{width:100%;min-height:54px;border:2px solid var(--line);border-radiu
     var sh = $("rowShould"); sh.style.display = S.should ? "" : "none";
     var avail = v.clientHeight - nav.offsetHeight, maxArt = Math.round(window.innerHeight * 0.4);
     function content() { info.style.flex = "none"; var h = info.offsetHeight; info.style.flex = ""; return h; }
+    /* tranh luôn hiện trọn, không xén: cao đúng theo tỉ lệ tranh (820×352). Thiếu chỗ thì thu gọn khoảng cách, rồi mới cho cuộn phần chữ */
+    var nat = Math.round(art.clientWidth * 352 / 820);
+    v.classList.remove("tight", "flow");
     var free = avail - content();
-    if (free < 90 && S.should) { sh.style.display = "none"; free = avail - content(); }
-    art.style.height = Math.max(64, Math.min(maxArt, free)) + "px";
+    if (free < nat) { v.classList.add("tight"); free = avail - content(); }
+    if (free < nat && S.should) { sh.style.display = "none"; free = avail - content(); }
+    var phone = window.innerWidth <= 600;
+    art.style.height = (phone ? nat : Math.max(64, Math.min(nat, maxArt, free))) + "px";
+    /* không đủ chỗ: cả màn Hôm nay cuộn chung (tranh trôi lên theo), hàng nút vẫn ghim ở đáy */
+    v.classList.toggle("flow", phone && free < nat);
+    if (v.classList.contains("flow")) sh.style.display = S.should ? "" : "none";
+    $("moreHint").style.bottom = v.classList.contains("flow") ? (nav.offsetHeight - 2) + "px" : "-8px";
     moreHint();
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -721,6 +736,7 @@ select.prov{width:100%;min-height:54px;border:2px solid var(--line);border-radiu
   $("btnDetail").onclick = openDetail;
   $("btnShareDay").onclick = shareDay;
   $("info").addEventListener("scroll", moreHint, { passive: true });
+  $("today").addEventListener("scroll", moreHint, { passive: true });
   $("btnSet").onclick = openSettings;
   function setBig(on) { S.big = on; saveAll(); document.documentElement.classList.toggle("big", on); $("btnAa").classList.toggle("on", on); $("btnAa").setAttribute("aria-pressed", on ? "true" : "false"); renderAll(); }
   $("btnAa").onclick = function () { setBig(!S.big); toast(S.big ? "Đã bật chữ to" : "Đã về chữ thường"); };
