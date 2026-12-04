@@ -90,11 +90,15 @@
       var b = vsHost(p, g);
       if (b.out) continue;
       var t = a.s + b.s, why = b.why.concat(a.why);
-      list.push({ p: p, score: t, level: level(t), why: why, short: short(b.t, a.t) });
+      var cav = !!(p.tamTai || b.t.neg), lvl = level(t);
+      if (cav && lvl.lv >= 1) lvl = { lv: 1, text: "Hợp, có kiêng" };
+      list.push({ p: p, score: t, level: lvl, cav: cav, why: why, short: short(b.t, a.t) });
     }
     list.sort(byFit);
     var pick = list.filter(function (x) { return x.score >= 3; }).slice(0, n || 6);
     list.forEach(function (x) { if (pick.length < 4 && x.score < 3 && x.score >= 1) pick.push(x); });
+    /* tuổi có điều kiêng (Tam tai, điểm trừ) xếp sau tuổi hợp trọn */
+    pick.sort(function (a, b) { return (a.cav ? 1 : 0) - (b.cav ? 1 : 0); });
     var avoid = [];
     var xc = (g.chi + 6) % 12;
     if (THAI_TUE[xc] != null) avoid.push({ who: "Tuổi Tý, Sửu, Mùi, Tuất", why: "phạm Thái Tuế năm 2027, riêng tuổi " + CHI[xc] + " còn xung tuổi " + CHI[g.chi] + " của gia chủ" });
@@ -164,7 +168,7 @@
     out.innerHTML = "";
     pv.textContent = "";
     out.appendChild(el("p", "xd-host", "Gia chủ " + g.name + " " + g.y + ", mệnh " + g.napAm));
-    out.appendChild(el("h3", "tz-h3", "Nên mời người sinh năm"));
+    out.appendChild(el("h3", "tz-h3", "Dân gian cho là hợp: người sinh năm"));
     var ul = el("ul", "xd-list");
     R.list.forEach(function (it) {
       var li = el("li", "xd-item");
@@ -180,16 +184,24 @@
     });
     out.appendChild(ul);
     out.appendChild(el("p", "tz-note", "Ai cũng được, miễn đúng năm sinh: bạn bè, hàng xóm, đồng nghiệp hay họ hàng. Nam hay nữ đều được."));
-    out.appendChild(el("h3", "tz-h3", "Nên tránh"));
+    out.appendChild(el("h3", "tz-h3", "Dân gian thường kiêng"));
     var av = el("ul", "xd-avoid");
     R.avoid.forEach(function (a) { var li = el("li"); li.appendChild(el("b", null, a.who)); li.appendChild(document.createTextNode(": " + a.why + ".")); av.appendChild(li); });
     out.appendChild(av);
     var text = "Tuổi xông đất Tết Đinh Mùi 2027 cho gia chủ " + g.name + " " + g.y + ":\n" +
       R.list.map(function (it) { return "- " + it.p.y + " (" + it.p.name + "), " + it.level.text.toLowerCase(); }).join("\n") +
-      "\nSáng mùng 1 (thứ bảy 6/2/2027), giờ đẹp: 3h–5h, 7h–9h, 9h–11h.\nXem cho tuổi khác: https://tolichvannien.com/xong-dat-2027.html";
-    var cb = el("button", "btn tz-copy xd-copy", "Chép kết quả để gửi người nhà"); cb.type = "button";
-    cb.onclick = function () { copyText(text, cb); };
+      "\nSáng mùng 1 (thứ bảy 6/2/2027), giờ hoàng đạo: 3h–5h, 7h–9h, 9h–11h.\n(Theo quan niệm dân gian, để tham khảo.)\nXem cho tuổi khác: https://tolichvannien.com/xong-dat-2027.html";
+    var cb = el("button", "btn solid tz-copy xd-copy", "Gửi kết quả cho người nhà"); cb.type = "button";
+    cb.onclick = function () {
+      if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
+      copyText(text, cb);
+    };
     out.appendChild(cb);
+    out.appendChild(el("p", "tz-note", "Kết quả theo quan niệm dân gian, chỉ để tham khảo."));
+    var nx = el("div", "xd-next"); nx.appendChild(el("h3", "tz-h3", "Xem tiếp cho Tết"));
+    var ch = el("div", "chips");
+    [["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành đầu năm"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["cung-ong-cong-ong-tao-2027.html", "Cúng ông Táo 23 tháng Chạp (30/1)"], ["giao-thua-2027.html", "Giao thừa: không có 30 Tết"]].forEach(function (x) { var a = el("a", null, x[1]); a.href = x[0]; ch.appendChild(a); });
+    nx.appendChild(ch); out.appendChild(nx);
   }
 
   f.addEventListener("submit", function (e) {
