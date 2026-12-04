@@ -49,7 +49,7 @@ function faqSchema(items) {
 }
 const SHOW_APP = false; // bật lại khi app lên Google Play
 const appCta = SHOW_APP ? `<section class="app-cta"><div class="ico">TL</div><div><h2>App Tờ Lịch</h2><p>Bản app cho điện thoại Android đang được hoàn thiện, sắp có trên Google Play: xem lịch âm, giờ hoàng đạo và nhắc ngày rằm, mùng một.</p></div></section>` : "";
-const TET_LINKS = [["xong-dat-2027.html", "Tuổi xông đất 2027"], ["cung-ong-cong-ong-tao-2027.html", "Cúng ông Công ông Táo 2027"], ["giao-thua-2027.html", "Giao thừa 2027: không có 30 Tết"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành Tết"], ["ngay-tot-khai-truong-2027.html", "Ngày tốt khai trương 2027"], ["ngay-tot-dong-tho-2027.html", "Ngày tốt động thổ 2027"], ["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]];
+const TET_LINKS = [["xong-dat-2027.html", "Tuổi xông đất 2027"], ["ngay-dep-di-le-chua-2027.html", "Ngày đẹp đi lễ chùa 2027"], ["cung-ong-cong-ong-tao-2027.html", "Cúng ông Công ông Táo 2027"], ["giao-thua-2027.html", "Giao thừa 2027: không có 30 Tết"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành Tết"], ["ngay-tot-khai-truong-2027.html", "Ngày tốt khai trương 2027"], ["ngay-tot-dong-tho-2027.html", "Ngày tốt động thổ 2027"], ["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]];
 function tetChips(self) { return `<section class="card"><h2>Chuẩn bị Tết 2027</h2><div class="chips">${TET_LINKS.filter(x => x[0] !== self).map(x => `<a href="${x[0]}">${x[1]}</a>`).join("")}</div></section>`; }
 
 function page({ file, title, desc, h1, lead, crumbs = [], body, schema = [], nav, robots, extraJs }) {
@@ -195,7 +195,7 @@ function shopHtml(focus) {
 <div class="stack" id="today">
 ${sheetHtml(BUILD)}
 <div class="daynav"><button class="btn" id="prev-day" type="button">‹ Ngày trước</button><button class="btn solid" id="btn-today" type="button" hidden>Về hôm nay</button><button class="btn" id="next-day" type="button">Ngày sau ›</button></div>
-<section class="card tet-quick"><h2>Chuẩn bị Tết 2027</h2><div class="chips"><a class="hot" href="xong-dat-2027.html">Tuổi xông đất 2027</a><a href="lich-nghi-tet-2027.html">Lịch nghỉ Tết</a><a href="gio-xuat-hanh-tet-2027.html">Giờ xuất hành</a><a href="cung-ong-cong-ong-tao-2027.html">Cúng ông Táo</a></div></section>
+<section class="card tet-quick"><h2>Chuẩn bị Tết 2027</h2><div class="chips"><a class="hot" href="xong-dat-2027.html">Tuổi xông đất 2027</a><a href="lich-nghi-tet-2027.html">Lịch nghỉ Tết</a><a href="gio-xuat-hanh-tet-2027.html">Giờ xuất hành</a><a href="cung-ong-cong-ong-tao-2027.html">Văn khấn ông Táo</a><a href="ngay-dep-di-le-chua-2027.html">Ngày đi lễ chùa</a></div></section>
 <section class="card"><h2>Giờ hoàng đạo <span data-sel-label>hôm nay</span></h2><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx"></p></section>
 <section class="card" id="truc"><h2 data-f="truc">Trực</h2><p class="sub">Theo 12 Trực, chỉ để tham khảo.</p><div class="do"><div class="good"><h3>Hợp làm</h3><div class="chips" data-f="good"></div></div><div class="bad"><h3>Nên tránh</h3><div class="chips" data-f="bad"></div></div></div></section>
 ${guideHtml(faq)}
@@ -485,6 +485,13 @@ ${shopHtml("tet")}
 ${appCta}
 </aside>`;
 
+
+/* Nút chép bài khấn (dùng chung) */
+const copyJs = `<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var t=document.getElementById(b.getAttribute("data-copy")).innerText.trim();function ok(){var o=b.textContent;b.textContent="Đã chép";setTimeout(function(){b.textContent=o},1500)}function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){}document.body.removeChild(a)}try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);return}}catch(x){}fb()});</script>`;
+const vanKhan = (id, lines) => `<blockquote class="vankhan" id="${id}">${lines.join("<br>\n")}</blockquote>\n<button class="btn vk-copy" type="button" data-copy="${id}">Chép bài khấn</button>`;
+const gioNgan = h => `${startHour(h)}h–${(startHour(h) + 2) % 24}h`;
+const gioNw = hs => hs.map(h => `<span class="nw">${gioNgan(h)}</span>`).join(", ");
+
 /* Ông Công ông Táo 2027 */
 {
   const file = "cung-ong-cong-ong-tao-2027.html";
@@ -523,19 +530,23 @@ ${appCta}
 <li>Đứng sát mép nước, nghiêng chậu thả nhẹ, không ném từ trên cầu cao xuống.</li>
 <li>Mang túi nilon về bỏ thùng rác, không vứt xuống hồ.</li>
 </ul>
-<h2>Bài khấn tham khảo</h2>
-<blockquote class="vankhan">Nam mô A Di Đà Phật! (3 lần)<br>
-Con kính lạy Đông trù Tư mệnh Táo phủ Thần quân.<br>
-Hôm nay là ngày 23 tháng Chạp năm Bính Ngọ, tín chủ con là [họ tên], ngụ tại [địa chỉ].<br>
-Nhân ngày Táo quân về chầu trời, gia đình con thành tâm sắm sửa hương hoa, lễ vật, kính dâng trước án.<br>
-Cúi xin Tôn thần chứng giám lòng thành, tâu với Thiên đình những điều tốt đẹp, phù hộ cho cả nhà năm mới bình an, mạnh khỏe, làm ăn thuận lợi.<br>
-Chúng con lễ bạc tâm thành, cúi xin chứng giám.<br>
-Nam mô A Di Đà Phật! (3 lần)</blockquote>
-<p class="note">Bài khấn chỉ để tham khảo. Mỗi vùng, mỗi nhà có cách khấn riêng, quan trọng là lòng thành.</p>
+<h2>Văn khấn cúng ông Công ông Táo</h2>
+<p>Điền họ tên, địa chỉ vào chỗ trong ngoặc vuông rồi đọc trước bàn thờ. Bấm nút để chép, dán vào điện thoại cho dễ đọc.</p>
+${vanKhan("vk-tao", [
+  "Nam mô A Di Đà Phật! (3 lần)",
+  "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+  "Con kính lạy Đông trù Tư mệnh Táo phủ Thần quân.",
+  "Tín chủ con là: [họ tên], cùng toàn thể gia đình, ngụ tại: [địa chỉ].",
+  "Hôm nay là ngày 23 tháng Chạp năm Bính Ngọ, tín chủ con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, đốt nén tâm hương dâng lên trước án, kính tiễn Táo quân về chầu Ngọc Hoàng Thượng đế.",
+  "Trong năm qua, gia đình con có điều gì sơ suất, lỗi lầm, cúi xin Tôn thần lượng thứ, tâu với Thiên đình những điều tốt đẹp.",
+  "Cúi xin Tôn thần phù hộ cho cả nhà năm mới được bình an, mạnh khỏe, công việc hanh thông, gia đạo hưng long, vạn sự như ý.",
+  "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin chứng giám.",
+  "Nam mô A Di Đà Phật! (3 lần)"])}
+<p class="note">Bài khấn soạn theo lối văn khấn cổ truyền, chỉ để tham khảo. Mỗi vùng, mỗi nhà có cách khấn riêng, quan trọng là lòng thành.</p>
 </section>
 ${faqHtml(faq)}
-</div>${tetAside(file)}</div>`;
-  pages.push(page({ file, nav: "dem-nguoc-tet-2027.html", title: `Ông Táo 2027 về trời ${WD[dow(TAO.d, TAO.m, TAO.y)].toLowerCase()} ${TAO.d}/${TAO.m}: cúng giờ nào đẹp, mâm cúng cần gì? | Tờ Lịch`, desc: `Cúng ông Công ông Táo 2027 vào ${fmt(TAO)} (23 tháng Chạp Bính Ngọ). Giờ hoàng đạo trong ngày, mâm cúng, cách thả cá chép và bài khấn tham khảo.`, h1: "Cúng ông Công ông Táo 2027", lead: `23 tháng Chạp năm Bính Ngọ rơi vào ${fmt(TAO)}. Dưới đây là giờ đẹp, mâm cúng và bài khấn.`, crumbs: [["dem-nguoc-tet-2027.html", "Tết 2027"], [file, "Ông Công ông Táo 2027"]], body, schema: [faqSchema(faq)] }));
+</div>${tetAside(file)}</div>${copyJs}`;
+  pages.push(page({ file, nav: "dem-nguoc-tet-2027.html", title: `Ông Táo 2027 về trời ${WD[dow(TAO.d, TAO.m, TAO.y)].toLowerCase()} ${TAO.d}/${TAO.m}: giờ cúng đẹp, mâm cúng, văn khấn ông Công ông Táo | Tờ Lịch`, desc: `Cúng ông Công ông Táo 2027 vào ${fmt(TAO)} (23 tháng Chạp Bính Ngọ). Giờ hoàng đạo trong ngày, mâm cúng, cách thả cá chép và văn khấn đầy đủ, chép được ngay.`, h1: "Cúng ông Công ông Táo 2027", lead: `23 tháng Chạp năm Bính Ngọ rơi vào ${fmt(TAO)}. Dưới đây là giờ đẹp, mâm cúng và văn khấn.`, crumbs: [["dem-nguoc-tet-2027.html", "Tết 2027"], [file, "Ông Công ông Táo 2027"]], body, schema: [faqSchema(faq)] }));
 }
 
 /* Giao thừa 2027 – không có 30 Tết */
@@ -603,7 +614,7 @@ ${faqHtml(faq)}
 <section class="card"><h2>Sáng mùng 1 Tết</h2><div class="tbl-wrap"><table class="tbl"><tbody>
 <tr><td>Ngày</td><td><b>${fmt(TET27)}</b>, mùng 1 tháng Giêng</td></tr>
 <tr><td>Can chi</td><td>Ngày ${I1.day}, năm ${I1.year}</td></tr>
-<tr><td>Giờ đẹp buổi sáng</td><td><b>${morning.map(h => `${String(startHour(h)).padStart(2, "0")}–${String((startHour(h) + 2) % 24).padStart(2, "0")} giờ`).join(", ")}</b></td></tr>
+<tr><td>Giờ đẹp buổi sáng</td><td><b>${morning.map(gioNgan).join(", ")}</b></td></tr>
 <tr><td>Hướng tốt</td><td>${H1.hy} (Hỷ thần), ${H1.tai} (Tài thần)</td></tr>
 </tbody></table></div></section>
 <section class="card prose">
@@ -622,6 +633,74 @@ ${faqHtml(faq)}
 ${faqHtml(faq)}
 </div>${tetAside(file)}</div>`;
   pages.push(page({ file, nav: "dem-nguoc-tet-2027.html", title: "Tuổi xông đất 2027: nhập năm sinh gia chủ, biết ngay nên mời tuổi nào | Tờ Lịch", desc: `Chọn người xông đất Tết Đinh Mùi 2027 theo tuổi gia chủ: tuổi nên mời, tuổi nên tránh, giờ đẹp sáng mùng 1 (${TET27.d}/${TET27.m}/2027) và việc người xông đất cần làm.`, h1: "Tuổi xông đất 2027", lead: "Nhập năm sinh chủ nhà, trang gợi ý ngay những tuổi nên mời xông nhà sáng mùng 1 Tết Đinh Mùi.", crumbs: [["dem-nguoc-tet-2027.html", "Tết 2027"], [file, "Tuổi xông đất 2027"]], body, schema: [faqSchema(faq)], extraJs: "xongdat.js" }));
+}
+
+/* Ngày đẹp đi lễ chùa đầu năm 2027 */
+{
+  const file = "ngay-dep-di-le-chua-2027.html";
+  const HOLI = [4, 5, 6, 7, 8, 9, 10]; // công chức nghỉ Tết 4/2 đến hết 10/2/2027
+  const all = [];
+  for (let i = 0; i < 31; i++) {
+    const r = L.jdToDate(L.jdFromDate(TET27.d, TET27.m, TET27.y) + i), I = L.dayInfo(r.d, r.m, r.y);
+    if (I.lunar.m !== 1) break;
+    const G = L.dayGod(1, I.dayChi), ks = L.ngayKy(I.lunar.d, I.lunar.m, I.dayChi), hard = ks.filter(k => !k.soft || k.soft.indexOf("xuat-hanh") < 0);
+    const good = G.good && !hard.length && [6, 7, 11].indexOf(I.truc) < 0;
+    const hol = r.m === 2 && HOLI.indexOf(r.d) >= 0, wk = I.dow === 0 || I.dow === 6;
+    const sang = L.goodHours(I.dayChi).filter(h => startHour(h) >= 5 && startHour(h) <= 13);
+    const T = L.tuoi(I.dayCan, I.dayChi);
+    all.push({ r, I, G, ks, hard, good, hol, wk, sang, ky: T.ky.map(x => x.chi) });
+  }
+  const good = all.filter(x => x.good);
+  const ram = all.find(x => x.I.lunar.d === 15), m1 = all[0];
+  const tag = x => x.hol ? "Nghỉ Tết" : x.wk ? WD[x.I.dow] : "";
+  const amText = x => x.I.lunar.d <= 10 ? `mùng ${x.I.lunar.d}` : `${x.I.lunar.d} tháng Giêng`;
+  const dShort = x => `${x.r.d}/${x.r.m}`;
+  const inHol = good.filter(x => x.hol), afterWk = good.filter(x => !x.hol && x.wk);
+  const quick = (x) => `<li class="xd-item"><span class="xd-y">${dShort(x)}</span><span class="xd-m"><b>${WD[x.I.dow]}, ${amText(x)}${tag(x) && tag(x) !== WD[x.I.dow] ? ` <span class="tz-pill good">${tag(x)}</span>` : ""}</b><span class="xd-why">Giờ đẹp: ${gioNw(x.sang)}</span></span></li>`;
+  const avoid = all.filter(x => x.ks.some(k => k.name === "Tam nương" || k.name === "Nguyệt kỵ"));
+  const faq = [
+    ["Đi lễ chùa đầu năm 2027 ngày nào đẹp?", `Trong kỳ nghỉ Tết có ${inHol.map(x => `${amText(x)} (${WD[x.I.dow].toLowerCase()} ${dShort(x)})`).join(", ")}. Sau Tết, những ngày đẹp rơi vào cuối tuần là ${afterWk.map(x => `${WD[x.I.dow].toLowerCase()} ${dShort(x)} (${amText(x)})`).join(", ")}.`],
+    ["Rằm tháng Giêng 2027 là ngày nào?", `Rằm tháng Giêng năm Đinh Mùi là ${fmt(ram.r)}, ngày ${ram.I.day}. Đây là ngày lễ chính nên không cần chọn ngày, chỉ cần chọn giờ hoàng đạo: ${ram.sang.map(gioNgan).join(", ")}.`],
+    ["Đi lễ chùa nên mang lễ gì?", "Lễ chay là đủ: hương, hoa tươi, trái cây, oản, xôi chè hoặc bánh kẹo. Không đặt đồ mặn lên ban Phật. Nhiều chùa không nhận đốt vàng mã, nên hỏi trước hoặc không mang theo."],
+    ["Có nên đi lễ vào ngày Tam nương, Nguyệt kỵ?", "Dân gian thường tránh làm việc lớn vào các ngày này, nhiều người cũng tránh đi lễ cầu may. Nếu chỉ những ngày đó mới rảnh thì vẫn đi được, chọn giờ hoàng đạo và giữ lòng thành là chính."],
+    ["Ngày đẹp trên trang chọn theo cách nào?", "Ngày hoàng đạo trong tháng Giêng, không phạm Tam nương, Nguyệt kỵ, Dương công kỵ, Thụ tử, và không rơi vào trực Phá, Nguy, Bế. Giờ đẹp là giờ hoàng đạo từ sáng đến đầu giờ chiều. Chỉ để tham khảo theo lịch dân gian."],
+  ];
+  const body = `<div class="cols"><div class="stack">
+<section class="card"><h2>Chọn nhanh</h2>
+<h3 class="xd-h3">Trong kỳ nghỉ Tết</h3><ul class="xd-list">${inHol.map(quick).join("")}</ul>
+<h3 class="xd-h3">Cuối tuần sau Tết</h3><ul class="xd-list">${afterWk.map(quick).join("")}</ul>
+<p class="tz-note">Kỳ nghỉ Tết của công chức, viên chức: 4/2 đến hết 10/2/2027.</p></section>
+<section class="card"><h2>Rằm tháng Giêng</h2><div class="tbl-wrap"><table class="tbl"><tbody>
+<tr><td>Ngày</td><td><b>${fmt(ram.r)}</b></td></tr>
+<tr><td>Can chi</td><td>Ngày ${ram.I.day}</td></tr>
+<tr><td>Giờ đẹp</td><td><b>${ram.sang.map(gioNgan).join(", ")}</b></td></tr>
+</tbody></table></div><p class="tz-note">Rằm tháng Giêng là ngày lễ chính, chùa rất đông. Muốn tránh chen chúc thì đi sớm buổi sáng.</p></section>
+<section class="card"><h2>Tất cả ngày đẹp tháng Giêng</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ngày</th><th>Âm lịch</th><th>Giờ đẹp</th><th>Tuổi nên tránh</th></tr></thead><tbody>${good.map(x => `<tr class="${x.hol || x.wk ? "wk" : ""}"><td><b>${wdShort[x.I.dow]} ${dShort(x)}</b>${tag(x) === "Nghỉ Tết" ? `<br><small class="nw">Nghỉ Tết</small>` : ""}</td><td>${amText(x)}</td><td>${gioNw(x.sang)}</td><td>${x.ky.join(", ")}</td></tr>`).join("")}</tbody></table></div>
+<p class="tz-note">Dòng tô vàng là ngày nghỉ Tết hoặc cuối tuần. Người có tuổi ở cột cuối nên chọn ngày khác.</p></section>
+<section class="card"><h2>Ngày nên tránh</h2><p class="sub">Tam nương, Nguyệt kỵ trong tháng Giêng.</p><div class="chips">${avoid.map(x => `<span>${dShort(x)} (${amText(x)})</span>`).join("")}</div></section>
+<section class="card prose">
+<h2>Đi lễ chùa cần biết</h2>
+<ul>
+<li><b>Lễ vật:</b> hương, hoa tươi, trái cây, oản, xôi chè hoặc bánh kẹo. Chỉ lễ chay trên ban Phật.</li>
+<li><b>Trang phục:</b> kín đáo, lịch sự, tránh váy ngắn, áo hở vai.</li>
+<li><b>Thứ tự lễ:</b> thường lễ ban Đức Ông trước, rồi chính điện thờ Phật, sau đó các ban khác và nhà Tổ.</li>
+<li><b>Giữ ý:</b> nói nhỏ, không chen lấn, không nhét tiền vào tay tượng, bỏ tiền công đức vào hòm.</li>
+</ul>
+<h2>Văn khấn lễ Phật đầu năm</h2>
+${vanKhan("vk-chua", [
+  "Nam mô A Di Đà Phật! (3 lần)",
+  "Con kính lạy Đức Phật Thích Ca Mâu Ni, Đức Phật A Di Đà, chư Phật mười phương, chư vị Bồ Tát, chư vị Hiền Thánh Tăng.",
+  "Con kính lạy Đức Hộ pháp, chư vị Thiên Long Bát Bộ, Đức Ông, Đức Thánh Hiền cùng chư vị Thần linh cai quản trong chùa.",
+  "Đệ tử con là: [họ tên], ngụ tại: [địa chỉ].",
+  "Hôm nay là ngày [ngày] tháng Giêng năm Đinh Mùi, nhân dịp đầu xuân năm mới, con thành tâm đến chùa [tên chùa], kính dâng lễ mọn, hương hoa, phẩm vật lên trước Tam bảo.",
+  "Cúi xin chư Phật, chư Bồ Tát từ bi chứng giám, gia hộ cho con và gia đình năm mới thân tâm an lạc, mạnh khỏe, bình an, công việc hanh thông, mọi điều tốt lành.",
+  "Con xin nguyện sống thiện lành, làm nhiều điều tốt, giữ lòng hướng thiện.",
+  "Nam mô A Di Đà Phật! (3 lần)"])}
+<p class="note">Bài khấn soạn theo lối văn khấn cổ truyền, chỉ để tham khảo. Đến chùa, lòng thành quan trọng hơn câu chữ.</p>
+</section>
+${faqHtml(faq)}
+</div>${tetAside(file)}</div>${copyJs}`;
+  pages.push(page({ file, nav: "dem-nguoc-tet-2027.html", title: "Ngày đẹp đi lễ chùa đầu năm 2027: chọn nhanh ngày, giờ tốt tháng Giêng Đinh Mùi | Tờ Lịch", desc: `Ngày đẹp đi lễ chùa đầu năm 2027: ngày hoàng đạo trong kỳ nghỉ Tết và các cuối tuần tháng Giêng, giờ đẹp, rằm tháng Giêng (${ram.r.d}/${ram.r.m}/2027), lễ vật và văn khấn lễ Phật.`, h1: "Ngày đẹp đi lễ chùa đầu năm 2027", lead: "Ngày hoàng đạo tháng Giêng Đinh Mùi, không phạm ngày kỵ, kèm giờ đẹp. Có sẵn ngày rơi vào kỳ nghỉ Tết và cuối tuần.", crumbs: [["dem-nguoc-tet-2027.html", "Tết 2027"], [file, "Đi lễ chùa 2027"]], body, schema: [faqSchema(faq)] }));
 }
 
 /* Lịch nghỉ Tết 2027 */
