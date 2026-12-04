@@ -7,6 +7,8 @@ cd /home/claude/tolichvn.github.io
 find . -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md ! -name .nojekyll -exec rm -rf {} +
 cp -r /home/claude/tolich-web/dist/. .
 echo "tolichvannien.com" > CNAME
+# Bản dùng thử của app (không cho Google lập chỉ mục)
+mkdir -p demo && cp -r /home/claude/demo-tolich/. demo/
 git add -A
 git -c user.name="tolichvn" -c user.email="tolichvn@users.noreply.github.com" commit -q -m "$MSG
 
