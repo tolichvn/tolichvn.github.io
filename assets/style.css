@@ -346,3 +346,5 @@ select.prov{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1px s
 .tl-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--text);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;max-width:calc(100% - 32px);text-align:center}
 .tl-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.tl-toast,.art-box::after{transition:none}}
+/* Máy tính: bỏ nút gửi ảnh và ô ghi việc cho thoáng, chỉ giữ trên điện thoại */
+@media (min-width:901px){.day-tools,#mytasks{display:none}}
