@@ -8,6 +8,8 @@ const OUT = path.join(__dirname, FLAT ? "dist-flat" : "dist");
 const A = FLAT ? "" : "assets/", ART = FLAT ? "" : "assets/art/";
 const WEEKS = fs.readdirSync(path.join(__dirname, "src", "art")).map(f => (f.match(/^w(\d\d)\.webp$/) || [])[1]).filter(Boolean).map(Number).sort((a, b) => a - b);
 const WXV = {}; for (const f of fs.readdirSync(path.join(__dirname, "src", "art"))) { const m = f.match(/^w(\d\d)-(rain|cloud|night)\.webp$/); if (m) WXV[+m[1]] = (WXV[+m[1]] || "") + m[2][0]; }
+const VER = {}; for (const f of ["style.css", "lunar.js", "app.js", "anh.js", "tuoi.js", "xongdat.js", "plus.js"]) VER[f] = require("crypto").createHash("md5").update(fs.readFileSync(path.join(__dirname, "src", f))).digest("hex").slice(0, 8);
+const v = f => `${A}${f}?v=${VER[f] || "1"}`;
 const BUILD = { y: 2026, m: 12, d: 2 }; // ngày dựng bản đầu (chỉ dùng cho nội dung dự phòng khi tắt JS)
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -84,7 +86,7 @@ function page({ file, title, desc, h1, lead, crumbs = [], body, schema = [], nav
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Crect width='32' height='36' rx='5' fill='%23c8202c'/%3E%3Ctext x='16' y='26' font-size='18' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3ETL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${A}style.css">
+<link rel="stylesheet" href="${v("style.css")}">
 ${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join("\n")}
 </head>
 <body>
@@ -106,9 +108,9 @@ ${body}
 <p class="note">Âm lịch tính theo múi giờ Việt Nam (GMT+7) bằng thuật toán thiên văn. Thông tin ngày giờ tốt xấu dựa trên lịch truyền thống, chỉ mang tính tham khảo.</p>
 </div></footer>
 <script>window.TL_ART="${ART}";window.TL_WEEKS=${JSON.stringify(WEEKS)};window.TL_WX=${JSON.stringify(WXV)}</script>
-<script src="${A}lunar.js"></script>
-<script src="${A}app.js"></script>
-<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-share]");if(!b)return;var u=location.href.split("#")[0],t=document.title.split(" | ")[0];if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}var o=b.textContent;function ok(){b.textContent="Đã chép đường dẫn, dán vào Zalo để gửi";setTimeout(function(){b.textContent=o},2200)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+"\\n"+u).then(ok,function(){})}});</script>${extraJs ? `\n<script src="${A}${extraJs}"></script>` : ""}
+<script src="${v("lunar.js")}"></script>
+<script src="${v("app.js")}"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-share]");if(!b)return;var u=location.href.split("#")[0],t=document.title.split(" | ")[0];if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}var o=b.textContent;function ok(){b.textContent="Đã chép đường dẫn, dán vào Zalo để gửi";setTimeout(function(){b.textContent=o},2200)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+"\\n"+u).then(ok,function(){})}});</script>${extraJs ? `\n<script src="${v(extraJs)}"></script>` : ""}
 </body>
 </html>`;
   fs.writeFileSync(path.join(OUT, file), html);
