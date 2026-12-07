@@ -13,13 +13,13 @@
   var Notif = native && window.capacitorLocalNotifications ? window.capacitorLocalNotifications.LocalNotifications : null;
   var AppP = native && window.capacitorApp ? window.capacitorApp.App : null;
 
-  /* ---------- Ngày giờ Việt Nam, bất kể máy đặt múi giờ nào ---------- */
+  /* ---------- Ngày giờ theo đồng hồ của máy: người ở múi giờ nào thấy "hôm nay" của nơi đó ---------- */
   function nowVN() {
-    var d = new Date(Date.now() + 7 * 3600000);
-    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds() };
+    var d = new Date();
+    return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes(), s: d.getSeconds() };
   }
-  /* Mốc thời gian (ms) của giờ h:mi ngày d/m/y theo giờ Việt Nam */
-  function vnTime(d, m, y, h, mi) { return Date.UTC(y, m - 1, d, h, mi || 0) - 7 * 3600000; }
+  /* Mốc thời gian (ms) của giờ h:mi ngày d/m/y theo giờ của máy */
+  function vnTime(d, m, y, h, mi) { return new Date(y, m - 1, d, h, mi || 0).getTime(); }
   function same(a, b) { return a.y === b.y && a.m === b.m && a.d === b.d; }
   function jdOf(o) { return L.jdFromDate(o.d, o.m, o.y); }
   function fromJd(jd) { var r = L.jdToDate(jd); return { y: r.y, m: r.m, d: r.d }; }

@@ -6,7 +6,7 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function load(k, d) { try { var v = localStorage.getItem("tl_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem("tl_" + k, JSON.stringify(v)); } catch (e) {} }
-  function nowVN() { var d = new Date(Date.now() + 7 * 3600000); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours() }; }
+  function nowVN() { var d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours() }; }
   function jdOf(o) { return L.jdFromDate(o.d, o.m, o.y); }
   function dowOf(o) { return (jdOf(o) + 1) % 7; }
   function lunarOf(o) { return L.solar2lunar(o.d, o.m, o.y); }

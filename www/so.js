@@ -1,5 +1,5 @@
 /* Tờ Lịch Vạn Niên — Sổ tay: việc theo giờ (có nhắc) và ghi chú.
-   Dữ liệu chỉ nằm trong máy (localStorage). Cần lunar.js nạp trước. */
+   Dữ liệu chỉ nằm trong máy (localStorage, keep.js chép thêm vào kho bền của máy). Cần lunar.js nạp trước. */
 (function () {
   "use strict";
   var L = window.Lunar;
@@ -10,8 +10,8 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function nowVN() { var d = new Date(Date.now() + 7 * 3600000); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() }; }
-  function vnTime(o, h, mi) { return Date.UTC(o.y, o.m - 1, o.d, h, mi || 0) - 7 * 3600000; }
+  function nowVN() { var d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes() }; }
+  function vnTime(o, h, mi) { return new Date(o.y, o.m - 1, o.d, h, mi || 0).getTime(); }
   function key(o) { return o.y + "-" + two(o.m) + "-" + two(o.d); }
   function parse(k) { var a = String(k).split("-").map(Number); return { y: a[0], m: a[1], d: a[2] }; }
   function jdOf(o) { return L.jdFromDate(o.d, o.m, o.y); }
@@ -345,8 +345,8 @@
   }
   function firstLine(n) { return (n.b || "").split("\n")[0].slice(0, 60); }
   function ago(ts) {
-    var d = new Date(ts + 7 * 3600000), o = { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }, t = todayO();
-    if (same(o, t)) return "Hôm nay, " + two(d.getUTCHours()) + ":" + two(d.getUTCMinutes());
+    var d = new Date(ts), o = { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }, t = todayO();
+    if (same(o, t)) return "Hôm nay, " + two(d.getHours()) + ":" + two(d.getMinutes());
     if (same(o, add(t, -1))) return "Hôm qua";
     return o.d + "/" + o.m + "/" + o.y;
   }
