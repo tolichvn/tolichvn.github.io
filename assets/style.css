@@ -303,3 +303,46 @@ dialog.guide::backdrop{background:rgba(20,30,35,.55)}
 .chips a.hot{background:var(--red);color:#fff;font-weight:600}
 .vk-copy{margin-top:8px}
 .nw{white-space:nowrap}
+
+/* Trang chủ: thời tiết, tranh theo trời, gửi ảnh, việc của bạn, sắp tới */
+.art-box{position:relative;line-height:0}
+.art-box::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none}
+.art-box.wx-rain::after{opacity:1;background:linear-gradient(180deg,rgba(40,60,80,.28),rgba(40,60,80,.12)),repeating-linear-gradient(105deg,transparent 0 13px,rgba(255,255,255,.5) 13px 14px,transparent 14px 31px)}
+.art-box.wx-cloud::after{opacity:1;background:linear-gradient(180deg,rgba(120,130,140,.35),rgba(120,130,140,.12))}
+.art-box.wx-night::after{opacity:1;background:linear-gradient(180deg,rgba(10,20,60,.55),rgba(10,20,60,.35))}
+.art-box.wx-night.wx-rain::after{background:linear-gradient(180deg,rgba(10,20,60,.6),rgba(10,20,60,.4)),repeating-linear-gradient(105deg,transparent 0 13px,rgba(255,255,255,.4) 13px 14px,transparent 14px 31px)}
+.wx-line{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);background:var(--paper-2);padding:8px 16px;font:inherit;font-size:.92rem;font-weight:500;color:var(--text);cursor:pointer;text-align:left}
+.wx-line[hidden]{display:none}
+.wx-line:hover .wx-val{text-decoration:underline}
+.wx-ic{flex:none;width:20px;height:20px}
+.wx-ic svg{width:20px;height:20px;display:block}
+.day-tools{margin:8px 0 0}
+.day-tools .btn{width:100%;padding:11px 16px;font-size:1rem}
+.btn.wide{width:100%;padding:11px 16px;font-size:1rem}
+.btn:disabled{opacity:.6;cursor:wait}
+select.prov{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text)}
+.lnk{background:none;border:0;padding:4px 2px;font:inherit;font-size:.86rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnk.muted{color:var(--muted)}
+.task-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.task-form input[type=text]{flex:1 1 200px;min-width:0;font:inherit;font-size:1rem;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text)}
+.task-form select{flex:1 1 170px;font:inherit;font-size:.95rem;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text)}
+.task-form .btn{flex:0 0 auto;padding:9px 18px;font-size:.95rem}
+.task-list,.up-list{list-style:none;margin:10px 0 0;padding:0}
+.task-list li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line)}
+.task-list li.empty{color:var(--muted);font-size:.95rem}
+.task-list input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none}
+.task-list .t{flex:1 1 160px;min-width:0}
+.task-list li.done b{text-decoration:line-through;color:var(--muted)}
+.task-list .meta,.up-list .meta{display:block;font-size:.84rem;color:var(--muted)}
+.up-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.up-list li:first-child,.task-list li:first-child{border-top:0}
+.up-list li.mine b{color:var(--green)}
+.up-list .when{flex:none;font-size:.86rem;font-weight:600;background:var(--paper-2);border-radius:6px;padding:3px 8px}
+.card-view{position:fixed;inset:0;z-index:60;background:rgba(20,24,28,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.card-view img{max-width:100%;max-height:66vh;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.card-view p{color:#fff;text-align:center;margin:0;max-width:30em;line-height:1.45}
+.card-view div{display:flex;gap:10px}
+.card-view .btn{padding:10px 20px;font-size:1rem}
+.tl-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--text);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;max-width:calc(100% - 32px);text-align:center}
+.tl-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.tl-toast,.art-box::after{transition:none}}
