@@ -54,7 +54,7 @@ function faqSchema(items) {
 const appCta = `<p class="app-line">App Tờ Lịch cho điện thoại đang hoàn thiện. <a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage để biết khi có</a></p>`;
 const shareBar = `<p class="share-bar"><button class="btn solid" type="button" data-share>Gửi trang này cho người nhà</button></p>`;
 const TET_LINKS = [["xong-dat-2027.html", "Tuổi xông đất 2027"], ["ngay-dep-di-le-chua-2027.html", "Ngày đẹp đi lễ chùa 2027"], ["cung-ong-cong-ong-tao-2027.html", "Cúng ông Công ông Táo 2027"], ["giao-thua-2027.html", "Giao thừa 2027: không có 30 Tết"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành Tết"], ["ngay-tot-khai-truong-2027.html", "Ngày tốt khai trương 2027"], ["ngay-tot-dong-tho-2027.html", "Ngày tốt động thổ 2027"], ["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]];
-function tetChips(self) { return `<section class="card"><h2>Chuẩn bị Tết 2027</h2><div class="chips">${TET_LINKS.filter(x => x[0] !== self).map(x => `<a href="${x[0]}">${x[1]}</a>`).join("")}</div></section>`; }
+function tetChips(self) { return `<section class="card"><h2>Chuẩn bị Tết 2027</h2><div class="chips">${TET_LINKS.filter(x => x[0] !== self).map(x => `<a${x[0] === "xong-dat-2027.html" ? ' class="hot"' : ""} href="${x[0]}">${x[1]}</a>`).join("")}</div></section>`; }
 
 function page({ file, title, desc, h1, lead, crumbs = [], body, schema = [], nav, robots, extraJs }) {
   const url = file === "index.html" ? BASE + "/" : `${BASE}/${file}`;
@@ -209,7 +209,6 @@ ${sheetHtml(BUILD)}
 <div class="daynav"><button class="btn" id="prev-day" type="button">‹ Ngày trước</button><button class="btn solid" id="btn-today" type="button" hidden>Về hôm nay</button><button class="btn" id="next-day" type="button">Ngày sau ›</button></div>
 <p class="day-tools"><button class="btn solid" type="button" data-card>Gửi ảnh tờ lịch cho bạn bè</button></p>
 <p class="app-line">App Tờ Lịch cho điện thoại đang hoàn thiện. <a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage để biết khi có</a></p>
-<section class="card tet-quick"><h2>Chuẩn bị Tết 2027</h2><div class="chips"><a class="hot" href="xong-dat-2027.html">Tuổi xông đất 2027</a><a href="lich-nghi-tet-2027.html">Lịch nghỉ Tết</a><a href="gio-xuat-hanh-tet-2027.html">Giờ xuất hành</a><a href="cung-ong-cong-ong-tao-2027.html">Văn khấn ông Táo</a><a href="ngay-dep-di-le-chua-2027.html">Ngày đi lễ chùa</a></div></section>
 <section class="card" id="mytasks"><h2>Việc của bạn <span data-tasks-day>hôm nay</span></h2><p class="sub">Ghi giỗ, sinh nhật, việc cần nhớ. Chỉ lưu trên máy bạn. Bấm "Thêm vào lịch điện thoại" để điện thoại nhắc lúc 7 giờ sáng.</p>
 <form class="task-form"><input type="text" data-text maxlength="120" placeholder="Ví dụ: giỗ ông nội" aria-label="Việc cần ghi"><select data-rep aria-label="Lặp lại"><option value="none">Một lần</option><option value="ly">Hằng năm theo âm</option><option value="lm">Hằng tháng theo âm</option><option value="sy">Hằng năm theo dương</option></select><button class="btn solid" type="submit">Ghi việc</button></form>
 <ul class="task-list" data-task-list></ul></section>
@@ -335,6 +334,7 @@ ${appCta}
   const body = `<figure class="hero tet"><img src="${ART}tet-2027.webp" alt="Tranh kiểu Đông Hồ: chú dê trắng giữa hoa đào, hoa mai đón Tết Đinh Mùi 2027" width="1200" height="674"></figure>
 <div class="cols"><div class="stack">
 <section class="card"><h2>Còn bao lâu nữa đến Tết?</h2><p class="sub">Tính đến 0 giờ ngày mùng 1 Tết Đinh Mùi, ${fmt(TET27)} (giờ Việt Nam).</p>${countHtml(false)}<p style="margin:12px 0 0">Tính cả hôm nay, còn <b data-days-left="${TET27.y}-${TET27.m}-${TET27.d}">–</b> tờ lịch nữa là đến mùng 1 Tết.</p></section>
+${tetChips("dem-nguoc-tet-2027.html")}
 <section class="card"><h2>Các mốc ngày Tết 2027</h2><div class="tbl-wrap"><table class="tbl"><tbody>${facts.map(f => `<tr><td>${f[0]}</td><td><b>${f[1]}</b></td></tr>`).join("")}</tbody></table></div></section>
 <section class="card prose">
 <h2>Tết Đinh Mùi 2027 có gì đặc biệt?</h2>
@@ -350,8 +350,6 @@ ${appCta}
 </section>
 ${faqHtml(faq)}
 </div><aside class="stack">
-<section class="card"><h2>Giờ xuất hành Tết</h2><p class="sub">Giờ hoàng đạo mùng 1, 2, 3 Tết Đinh Mùi.</p><a class="btn" href="gio-xuat-hanh-tet-2027.html">Xem giờ xuất hành</a></section>
-${tetChips("dem-nguoc-tet-2027.html")}
 <section class="card"><h2>Tháng 2/2027</h2>${monthGrid(2, 2027)}<p style="margin:10px 0 0"><a href="${monthSlug(2, 2027)}">Xem lịch âm tháng 2/2027</a></p></section>
 ${shopHtml("tet")}
 ${appCta}
