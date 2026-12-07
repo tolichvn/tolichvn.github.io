@@ -351,7 +351,7 @@
       return r.notifications && r.notifications.length ? Notif.cancel({ notifications: r.notifications.map(function (n) { return { id: n.id }; }) }) : null;
     }).then(function () {
       /* iPhone chỉ giữ 64 thông báo hẹn trước: việc trong sổ tay lấy trước, phần còn lại cho mùng 1, rằm */
-      var own = window.SoTay ? window.SoTay.notifs(24) : [];
+      var own = window.SoTay ? window.SoTay.notifs(40) : [];
       var days = p.morning || p.evening ? buildNotifs(p).slice(0, Math.max(0, 60 - own.length)) : [];
       var list = own.concat(days);
       if (!list.length) return 0;

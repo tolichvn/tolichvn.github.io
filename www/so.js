@@ -81,27 +81,55 @@
   function toggleDone(t, o) { t.done = t.done || {}; var k = key(o); if (t.done[k]) delete t.done[k]; else t.done[k] = 1; save("tasks"); }
 
   /* ---------- Thông báo cho việc (main.js gộp với nhắc mùng 1, rằm) ---------- */
+  /* Giờ báo của một lần việc diễn ra vào ngày o */
+  function remAt(o, t) {
+    var st = hm(t.s);
+    if (t.rem === "e20") return vnTime(add(o, -1), 20, 0);
+    if (t.rem === "m7" || st == null) return vnTime(o, 7, 0);
+    return vnTime(o, Math.floor(st / 60), st % 60) - (+t.rem || 0) * 60000;
+  }
+  /* Giờ báo cố định cho việc lặp hằng ngày, hằng tuần (shift = -1 là báo từ hôm trước) */
+  function remClock(t) {
+    var st = hm(t.s), m, shift = 0;
+    if (t.rem === "e20") { m = 1200; shift = -1; }
+    else if (t.rem === "m7" || st == null) m = 420;
+    else { m = st - (+t.rem || 0); if (m < 0) { m += 1440; shift = -1; } }
+    return { m: m, shift: shift };
+  }
+  /* iPhone chỉ giữ 64 thông báo hẹn trước, nên:
+     - việc lặp hằng ngày, hằng tuần dùng lịch lặp của máy, mỗi việc chỉ tốn 1 chỗ;
+     - ngày giỗ, sinh nhật (lặp hằng năm) hẹn trước cả năm;
+     - còn lại xếp theo thời gian, gần trước xa sau. */
   function notifs(cap) {
-    var out = [], nowMs = Date.now(), t0 = todayO(), id = 100000;
-    var tasks = [];
-    for (var i = 0; i < 45; i++) {
-      var o = add(t0, i);
-      tasksOn(o).forEach(function (t) {
-        if (t.rem == null || String(t.rem) === "-1" || isDone(t, o)) return;
-        var st = hm(t.s), at;
-        if (t.rem === "m7") at = vnTime(o, 7, 0);
-        else if (t.rem === "e20") at = vnTime(add(o, -1), 20, 0);
-        else if (st != null) at = vnTime(o, Math.floor(st / 60), st % 60) - (+t.rem || 0) * 60000;
-        else at = vnTime(o, 7, 0);
-        if (at > nowMs + 60000) tasks.push({ at: at, t: t, o: o });
-      });
-    }
-    tasks.sort(function (a, b) { return a.at - b.at; });
-    tasks.slice(0, Math.max(0, (cap || 30) - out.length)).forEach(function (x) {
-      var when = x.t.s ? x.t.s + (x.t.e ? "–" + x.t.e : "") + ", " : "";
-      out.push({ id: 200000 + out.length, title: x.t.t, body: when + dayLabel(x.o) + (x.t.note ? ". " + x.t.note : ""), schedule: { at: new Date(x.at), allowWhileIdle: true }, channelId: "nhac-viec", smallIcon: "ic_stat_tolich", iconColor: "#c8202c", extra: { kind: "task", y: x.o.y, m: x.o.m, d: x.o.d } });
+    cap = cap || 40;
+    var nowMs = Date.now(), t0 = todayO(), jd0 = jdOf(t0), fixed = [], yearly = [], dated = [];
+    D.tasks.forEach(function (t) {
+      if (t.rem == null || String(t.rem) === "-1") return;
+      var when = t.s ? t.s + (t.e ? "–" + t.e : "") : "";
+      if ((t.rep === "d" || t.rep === "w") && jdOf(parse(t.d)) <= jd0) {
+        var c = remClock(t), on = { hour: Math.floor(c.m / 60), minute: c.m % 60 };
+        if (t.rep === "w") on.weekday = ((dow(parse(t.d)) + c.shift + 7) % 7) + 1; /* 1 = Chủ nhật */
+        fixed.push({ t: t, schedule: { on: on, allowWhileIdle: true }, body: (when ? when + ", " : "") + (t.rep === "d" ? "hằng ngày" : "hằng tuần") + (t.note ? ". " + t.note : "") });
+        return;
+      }
+      var yr = t.rep === "y" || t.rep === "ly";
+      var horizon = yr || t.rep === "none" ? 400 : t.rep === "d" || t.rep === "w" ? 21 : 120;
+      for (var i = 0, n = 0; i < horizon && n < (yr || t.rep === "none" ? 1 : 3); i++) {
+        var o = add(t0, i);
+        if (!occurs(t, o) || isDone(t, o)) continue;
+        var at = remAt(o, t);
+        if (at > nowMs + 60000) { (yr ? yearly : dated).push({ at: at, t: t, o: o, when: when }); n++; }
+      }
     });
-    return out.slice(0, cap || 30);
+    dated.sort(function (a, b) { return a.at - b.at; });
+    var out = [], id = 100000;
+    function common(t) { return { id: id++, title: t.t, channelId: "nhac-viec", smallIcon: "ic_stat_tolich", iconColor: "#c8202c" }; }
+    fixed.forEach(function (x) { if (out.length < cap) out.push(Object.assign(common(x.t), { body: x.body, schedule: x.schedule, extra: { kind: "task" } })); });
+    yearly.concat(dated).forEach(function (x) {
+      if (out.length >= cap) return;
+      out.push(Object.assign(common(x.t), { body: (x.when ? x.when + ", " : "") + dayLabel(x.o) + (x.t.note ? ". " + x.t.note : ""), schedule: { at: new Date(x.at), allowWhileIdle: true }, extra: { kind: "task", y: x.o.y, m: x.o.m, d: x.o.d } }));
+    });
+    return out;
   }
   function needsNotif() { return D.tasks.some(function (t) { return t.rem != null && String(t.rem) !== "-1"; }); }
   function resched(ask) {
