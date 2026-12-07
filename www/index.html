@@ -7,6 +7,7 @@
 <title>Tờ Lịch Vạn Niên</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="so.css">
 </head>
 <body>
 <header class="top">
@@ -50,6 +51,7 @@
       <button class="btn" id="next-day" type="button">Hôm sau ›</button>
     </div>
     <p class="hint" id="swipe-hint">Vuốt tờ lịch sang trái, phải để lật ngày.</p>
+    <section class="card so-today" id="so-today" aria-label="Việc trong ngày"></section>
 
     <section class="card">
       <h2>Giờ hoàng đạo</h2>
@@ -142,6 +144,8 @@
       <p class="sub">Doanh nghiệp chọn một trong ba phương án nghỉ và báo cho người lao động trước ít nhất 30 ngày.</p>
     </section>
   </section>
+  <!-- Sổ tay -->
+  <section class="view" id="v-so" aria-label="Sổ tay"><div id="so-box"></div></section>
   <section class="view" id="v-tuoi" aria-label="Xem theo tuổi">
     <section class="card" id="tuoi-box"></section>
   </section>
@@ -154,6 +158,9 @@
   <button type="button" data-v="v-month">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 10h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 16h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4Z"/></svg>
     <span>Lịch tháng</span></button>
+  <button type="button" data-v="v-so">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 2v16h12V4Zm2 3h2v2H8Zm4 0h4v2h-4Zm-4 4h2v2H8Zm4 0h4v2h-4Zm-4 4h2v2H8Zm4 0h4v2h-4Z"/></svg>
+    <span>Sổ tay</span></button>
   <button type="button" data-v="v-conv">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4V8H5V6h11Zm-8 10v3h11v2H8v3l-4-4Z"/></svg>
     <span>Đổi ngày</span></button>
@@ -189,6 +196,7 @@
 <script src="vendor/local-notifications.js"></script>
 <script src="lunar.js"></script>
 <script src="tuoi.js"></script>
+<script src="so.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
