@@ -143,3 +143,4 @@ dialog.guide .btn.wide{min-height:46px}
 .so-opt{border-top:1px solid var(--line);padding-top:10px}
 .so-opt summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--ink);padding:2px 0}
 .so-opt .so-fields{margin-top:10px;overflow:visible}
+.saying.up{margin:8px 0 0;padding:0;border:0;font-size:1rem;color:var(--muted)}

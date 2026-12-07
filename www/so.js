@@ -152,7 +152,7 @@
     if (hint) l.appendChild(hint); parent.appendChild(l); return input;
   }
   function inp(type, val, attrs) { var i = el("input"); i.type = type; if (val != null) i.value = val; for (var k in attrs || {}) i.setAttribute(k, attrs[k]); return i; }
-  function sel(map, val) { var s = el("select"); Object.keys(map).forEach(function (k) { var o = el("option", null, map[k]); o.value = k; s.appendChild(o); }); s.value = val; return s; }
+  function sel(map, val, keys) { var s = el("select"); (keys ? keys.concat(keys.indexOf(val) < 0 ? [val] : []) : Object.keys(map)).forEach(function (k) { var o = el("option", null, map[k]); o.value = k; s.appendChild(o); }); s.value = val; return s; }
   /* ---------- Giao diện Sổ tay ---------- */
   var root = null, tab = store("tl_sotab") || "day", dayO = todayO(), weekStart = null;
   var TABS = [["day", "Lịch việc"], ["note", "Ghi chú"]];
@@ -210,16 +210,13 @@
       strip.appendChild(b);
     })(add(weekStart, i));
     c.appendChild(strip);
-    var I = L.dayInfo(dayO.d, dayO.m, dayO.y);
-    var gp = el("p", "so-good"); gp.appendChild(el("span", null, "Giờ hoàng đạo: ")); gp.appendChild(el("b", null, L.goodHoursShort(I.dayChi)));
-    c.appendChild(gp);
     body.appendChild(c);
 
     var lc = el("section", "card");
     lc.appendChild(el("h2", null, dayLabel(dayO)));
     var items = tasksOn(dayO);
     if (!items.length) {
-      lc.appendChild(el("p", "so-empty", "Chưa có việc nào. Chia khung giờ cho ngày này để Tờ Lịch nhắc bạn đúng lúc."));
+      lc.appendChild(el("p", "so-empty", "Chưa có việc nào."));
       var add1 = el("button", "btn solid", "Thêm việc"); add1.type = "button"; add1.addEventListener("click", function () { editTask(null); }); lc.appendChild(add1);
     } else {
       var ul = el("ul", "so-tl");
@@ -239,7 +236,6 @@
     var bd = el("button", "so-ibody"); bd.type = "button";
     bd.appendChild(el("b", null, t.t));
     var meta = [], hi = hourInfo(o, t.s);
-    if (hi && full) meta.push("giờ " + hi.name + (hi.good ? ", hoàng đạo" : ""));
     if (t.rep && t.rep !== "none") meta.push(REP[t.rep].toLowerCase());
     if (full && t.note) meta.push(t.note);
     if (meta.length) bd.appendChild(el("span", null, meta.join(", ")));
@@ -264,8 +260,8 @@
       var opt = el("details", "so-opt"), os = el("summary", null, "Nhắc, lặp lại, ghi chú"), ob = el("div", "so-fields");
       opt.appendChild(os); opt.appendChild(ob); b.appendChild(opt);
       opt.open = (t.rem != null && String(t.rem) !== "-1") || (t.rep && t.rep !== "none") || !!t.note;
-      f.rem = field(ob, "Nhắc", sel(REM, String(t.rem == null ? "-1" : t.rem)));
-      f.rep = field(ob, "Lặp lại", sel(REP, t.rep || "none"));
+      f.rem = field(ob, "Nhắc", sel(REM, String(t.rem == null ? "-1" : t.rem), ["-1", "0", "30", "m7", "e20"]));
+      f.rep = field(ob, "Lặp lại", sel(REP, t.rep || "none", ["none", "d", "w", "y", "ly"]));
       ob.appendChild(el("small", "so-hint", "Hằng năm âm lịch hợp cho ngày giỗ, sinh nhật âm."));
       f.note = field(ob, "Ghi chú", (function () { var x = el("textarea"); x.rows = 2; x.maxLength = 300; x.value = t.note || ""; return x; })());
       return { autofocus: isNew };
@@ -290,7 +286,7 @@
     var c = el("section", "card so-notes");
     var q = inp("search", noteQ, { placeholder: "Tìm ghi chú", "aria-label": "Tìm ghi chú" }); q.className = "so-search";
     q.addEventListener("input", function () { noteQ = q.value; draw(); });
-    c.appendChild(q);
+    if (D.notes.length > 5) c.appendChild(q);
     var list = el("div", "so-nlist"); c.appendChild(list);
     body.appendChild(c);
     function draw() {
@@ -298,7 +294,7 @@
       var s = noteQ.trim().toLowerCase();
       var arr = D.notes.filter(function (n) { return !s || (n.t + " " + (n.b || "") + " " + (n.list || []).map(function (x) { return x.t; }).join(" ")).toLowerCase().indexOf(s) >= 0; })
         .sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.u - a.u; });
-      if (!D.notes.length) { list.appendChild(el("p", "so-empty", "Ghi nhanh điều cần nhớ, hoặc lập danh sách đi chợ, sắm Tết. Bấm dấu cộng để bắt đầu.")); return; }
+      if (!D.notes.length) { list.appendChild(el("p", "so-empty", "Chưa có ghi chú nào. Bấm dấu cộng để ghi.")); return; }
       if (!arr.length) { list.appendChild(el("p", "so-empty", "Không thấy ghi chú nào có chữ này.")); return; }
       arr.forEach(function (n) {
         var b = el("button", "so-note"); b.type = "button";
