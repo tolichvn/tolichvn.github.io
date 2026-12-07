@@ -257,10 +257,10 @@
       b.appendChild(hint);
       function upd() { var o2 = parse(f.d.value || t.d), h = hourInfo(o2, f.s.value); hint.textContent = h ? f.s.value + " là giờ " + h.name + (h.good ? ", giờ hoàng đạo." : ", không phải giờ hoàng đạo.") : "Bỏ trống giờ nếu là việc cả ngày."; hint.classList.toggle("good", !!(h && h.good)); }
       f.s.addEventListener("input", upd); f.d.addEventListener("input", upd); upd();
-      var opt = el("details", "so-opt"), os = el("summary", null, "Nhắc, lặp lại, ghi chú"), ob = el("div", "so-fields");
+      var opt = el("details", "so-opt"), os = el("summary", null, "Lặp lại, ghi chú"), ob = el("div", "so-fields");
+      f.rem = field(b, "Nhắc tôi", sel(REM, String(t.rem == null ? "-1" : t.rem), ["-1", "0", "30", "m7", "e20"]));
       opt.appendChild(os); opt.appendChild(ob); b.appendChild(opt);
-      opt.open = (t.rem != null && String(t.rem) !== "-1") || (t.rep && t.rep !== "none") || !!t.note;
-      f.rem = field(ob, "Nhắc", sel(REM, String(t.rem == null ? "-1" : t.rem), ["-1", "0", "30", "m7", "e20"]));
+      opt.open = (t.rep && t.rep !== "none") || !!t.note;
       f.rep = field(ob, "Lặp lại", sel(REP, t.rep || "none", ["none", "d", "w", "y", "ly"]));
       ob.appendChild(el("small", "so-hint", "Hằng năm âm lịch hợp cho ngày giỗ, sinh nhật âm."));
       f.note = field(ob, "Ghi chú", (function () { var x = el("textarea"); x.rows = 2; x.maxLength = 300; x.value = t.note || ""; return x; })());
