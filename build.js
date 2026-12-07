@@ -186,7 +186,7 @@ function shopHtml(focus, n = 3) {
   const has = p => (p.tags || []).includes(focus);
   const list = (focus ? [...SHOP.filter(has), ...SHOP.filter(p => !has(p))] : SHOP).slice(0, n);
   const title = focus === "xem" ? "Sách lịch xem ngày 2027 và lịch Tết" : "Lịch 2027 nên mua";
-  return `<section class="card shop"><h2>${title}</h2><p class="fine">QC</p><ul class="shop-list">${list.map(p => `<li><a href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank"><b>${esc(p.name)}</b><span>${esc(p.price)}</span></a></li>`).join("")}</ul><p class="sub shop-foot">Giá ghi ở đây là giá lúc chọn món, bấm vào để xem giá hiện tại trên Shopee.</p></section>`;
+  return `<section class="card shop"><h2>${title}</h2><p class="fine">Quảng cáo</p><ul class="shop-list">${list.map(p => `<li><a href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank"><b>${esc(p.name)}</b><span>${esc(p.price)}</span></a></li>`).join("")}</ul><p class="sub shop-foot">Giá ghi ở đây là giá lúc chọn món, bấm vào để xem giá hiện tại trên Shopee.</p></section>`;
 }
 
 
