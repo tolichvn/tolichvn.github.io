@@ -134,3 +134,12 @@ select.prov{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1px s
 .wx-line{background:none;border-bottom:1px solid var(--line);font-size:.86rem;padding:7px 16px;color:var(--muted)}
 .lab+select.prov{margin-top:4px}
 dialog.guide .btn.wide{min-height:46px}
+
+/* Rà gọn: nút gửi ảnh nằm trên tranh, can chi vào màn chi tiết, bảng thêm việc gập bớt */
+.art-share{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,253,247,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:1}
+.art-share svg{width:20px;height:20px;fill:var(--text)}
+.art-share:disabled{opacity:.6}
+.ccl.in-card{margin:0;padding:0;border:0;justify-content:flex-start;font-size:.92rem;gap:4px 16px}
+.so-opt{border-top:1px solid var(--line);padding-top:10px}
+.so-opt summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--ink);padding:2px 0}
+.so-opt .so-fields{margin-top:10px;overflow:visible}

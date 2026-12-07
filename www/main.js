@@ -282,7 +282,6 @@
     var tabId = PARENT[id] || id;
     Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { if (b.dataset.v === tabId) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     if (id === "v-today") renderToday(); else txt($("title"), id === "v-detail" ? "Ngày " + sel.d + "/" + sel.m + "/" + sel.y : TITLES[id]);
-    $("btn-share").hidden = id !== "v-today";
     if (id === "v-month") renderMonth();
     if (id === "v-so" && window.SoTay) window.SoTay.render();
     window.scrollTo(0, 0);

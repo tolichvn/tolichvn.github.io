@@ -13,9 +13,6 @@
 <header class="top">
   <span class="mark" aria-hidden="true">TL</span>
   <h1 id="title">Hôm nay</h1>
-  <button class="icon-btn" id="btn-share" type="button" aria-label="Gửi ảnh tờ lịch cho bạn bè">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 7.2 7.4l1.4 1.4L11 6.4V15h2V6.4l2.4 2.4 1.4-1.4ZM5 11h3v2H6v6h12v-6h-2v-2h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z"/></svg>
-  </button>
   <button class="icon-btn txt" id="btn-font" type="button" aria-label="Chữ to hơn" aria-pressed="false">Aa</button>
   <button class="icon-btn" id="btn-remind" type="button" aria-label="Nhắc mùng 1, rằm">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.4H9.6A2.4 2.4 0 0 0 12 22Zm7-5.6-1.6-1.6V10a5.4 5.4 0 0 0-4.2-5.3V4a1.2 1.2 0 1 0-2.4 0v.7A5.4 5.4 0 0 0 6.6 10v4.8L5 16.4v1h14Z"/></svg>
@@ -27,7 +24,9 @@
   <section class="view on" id="v-today" aria-label="Tờ lịch">
     <article class="sheet" id="sheet">
       <div class="binding"><i></i><i></i></div>
-      <div class="art-box" id="art-box"><img class="sheet-art" id="art" alt="" width="820" height="352"></div>
+      <div class="art-box" id="art-box"><img class="sheet-art" id="art" alt="" width="820" height="352"><button class="art-share" id="btn-share" type="button" aria-label="Gửi ảnh tờ lịch cho bạn bè">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 7.2 7.4l1.4 1.4L11 6.4V15h2V6.4l2.4 2.4 1.4-1.4ZM5 11h3v2H6v6h12v-6h-2v-2h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z"/></svg>
+  </button></div>
       <button class="wx-line" id="wx-line" type="button" hidden><span class="wx-ic"></span><span class="wx-val"></span></button>
       <div class="sheet-in">
         <div class="my" id="s-my"></div>
@@ -45,7 +44,6 @@
         </div>
         <button class="btn solid tuoi-go" id="go-tuoi" type="button">Xem theo tuổi của bạn</button>
         <p class="saying" id="s-say"></p>
-        <ul class="ccl"><li>Ngày <b id="s-cday"></b></li><li>Tháng <b id="s-cmonth"></b></li><li>Năm <b id="s-cyear"></b></li><li>Tiết <b id="s-term"></b></li><li>Thần <b id="s-god"></b></li></ul>
         <button class="guide-link" type="button" id="go-detail">Chi tiết ngày này</button>
       </div>
     </article>
@@ -63,6 +61,10 @@
   <!-- Chi tiết ngày (mở từ tờ lịch) -->
   <section class="view" id="v-detail" aria-label="Chi tiết ngày">
     <div class="sub-top"><button class="tz-back" type="button" data-back="v-today">‹ Tờ lịch</button></div>
+    <section class="card">
+      <h2>Can chi</h2>
+        <ul class="ccl in-card"><li>Ngày <b id="s-cday"></b></li><li>Tháng <b id="s-cmonth"></b></li><li>Năm <b id="s-cyear"></b></li><li>Tiết <b id="s-term"></b></li><li>Thần <b id="s-god"></b></li></ul>
+    </section>
     <section class="card">
       <h2>Giờ hoàng đạo</h2>
       <div class="chips" id="hd-chips"></div>
