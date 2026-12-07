@@ -241,7 +241,7 @@
     tet = { o: { y: t.y, m: t.m, d: t.d }, ly: ly };
     var ten = "Tết " + L.yearCanChi(ly) + " " + ly;
     txt($("tet-title"), "Còn bao lâu nữa đến " + ten + "?");
-    txt($("tet-sub"), "Mùng 1 Tết rơi vào " + fmt(tet.o) + ". Tính theo giờ Việt Nam.");
+    txt($("tet-sub"), "Mùng 1 Tết rơi vào " + fmt(tet.o) + ".");
     var tao = L.lunar2solar(23, 12, Lu.y, 0), rows = [];
     var tj = jdOf(tet.o);
     if (tao) rows.push(["Ông Công ông Táo (23 tháng Chạp)", fmt(tao, 1)]);
