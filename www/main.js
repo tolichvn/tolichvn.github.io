@@ -47,7 +47,7 @@
     var sheet = $("sheet");
     sheet.className = "sheet" + (I.dow === 6 ? " sat" : "") + (I.dow === 0 ? " sun" : "") + (f.length ? " holiday" : "");
     var art = $("art"), src = artFor(sel);
-    if (art.getAttribute("src") !== src) art.setAttribute("src", src);
+    if ((art.getAttribute("src") || "").replace(/-(rain|cloud|night)\.webp$/, ".webp") !== src) art.setAttribute("src", src);
     txt($("s-my"), "Tháng " + sel.m + " năm " + sel.y);
     txt($("s-day"), sel.d);
     txt($("s-wd"), L.WD[I.dow]);
@@ -78,6 +78,7 @@
     chips($("truc-bad"), TRUC_AVOID[I.truc]);
     renderNext();
     renderSoToday(isToday);
+    try { document.dispatchEvent(new CustomEvent("tl:day", { detail: { y: sel.y, m: sel.m, d: sel.d } })); } catch (e) {}
   }
 
   /* Việc của ngày đang xem, ngay dưới tờ lịch */
@@ -281,6 +282,7 @@
     var tabId = PARENT[id] || id;
     Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { if (b.dataset.v === tabId) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     if (id === "v-today") renderToday(); else txt($("title"), id === "v-detail" ? "Ngày " + sel.d + "/" + sel.m + "/" + sel.y : TITLES[id]);
+    $("btn-share").hidden = id !== "v-today";
     if (id === "v-month") renderMonth();
     if (id === "v-so" && window.SoTay) window.SoTay.render();
     window.scrollTo(0, 0);
@@ -411,6 +413,7 @@
   if (AppP) {
     AppP.addListener("backButton", function () {
       if (window.SoTay && window.SoTay.closeSheet()) return;
+      if (window.TLWx && window.TLWx.closeDialog()) return;
       if (guideOpen()) { closeGuide(); return; }
       if (!$("m-remind").hidden) { closeRemind(); return; }
       if (current === "v-tuoi" && tv && tv.back()) return;

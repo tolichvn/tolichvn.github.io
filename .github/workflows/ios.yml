@@ -1,0 +1,33 @@
+name: Build app iPhone (chạy thử trên máy ảo)
+
+on:
+  push:
+    branches: [ios]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build và chạy thử
+        run: bash ci/ios.sh
+        continue-on-error: true
+      - name: Đẩy kết quả lên nhánh ios-build
+        if: always()
+        run: |
+          mkdir -p out
+          echo "${GITHUB_SHA}" > out/SOURCE_SHA
+          cd out
+          git init -q
+          git checkout -q -b ios-build
+          git add -A
+          git -c user.name="build-bot" -c user.email="build-bot@users.noreply.github.com" commit -qm "iOS build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-build

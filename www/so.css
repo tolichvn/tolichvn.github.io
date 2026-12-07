@@ -110,3 +110,27 @@
 .tet-line::after{content:"›";font-size:1.4rem;line-height:1;color:var(--muted)}
 .tet-line b{color:var(--red);font-family:var(--display);font-size:1.15rem}
 #v-detail>.guide-link{margin-top:0}
+
+/* Thời tiết, tranh theo trời, ảnh gửi bạn bè */
+.art-box{position:relative;line-height:0}
+.art-box::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none}
+.art-box.wx-rain::after{opacity:1;background:linear-gradient(180deg,rgba(40,60,80,.28),rgba(40,60,80,.12)),repeating-linear-gradient(105deg,transparent 0 13px,rgba(255,255,255,.5) 13px 14px,transparent 14px 31px)}
+.art-box.wx-cloud::after{opacity:1;background:linear-gradient(180deg,rgba(120,130,140,.35),rgba(120,130,140,.12))}
+.art-box.wx-night::after{opacity:1;background:linear-gradient(180deg,rgba(10,20,60,.55),rgba(10,20,60,.35))}
+.art-box.wx-night.wx-rain::after{background:linear-gradient(180deg,rgba(10,20,60,.6),rgba(10,20,60,.4)),repeating-linear-gradient(105deg,transparent 0 13px,rgba(255,255,255,.4) 13px 14px,transparent 14px 31px)}
+.wx-line{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);background:var(--paper-2);padding:8px 16px;font:inherit;font-size:.92rem;font-weight:500;color:var(--text);cursor:pointer;text-align:left}
+.wx-line[hidden]{display:none}
+.wx-line:hover .wx-val{text-decoration:underline}
+.wx-ic{flex:none;width:20px;height:20px}
+.wx-ic svg{width:20px;height:20px;display:block}
+.btn:disabled{opacity:.6;cursor:wait}
+select.prov{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text)}
+.lnk{background:none;border:0;padding:4px 2px;font:inherit;font-size:.86rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.card-view{position:fixed;inset:0;z-index:60;background:rgba(20,24,28,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.card-view img{max-width:100%;max-height:66vh;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.card-view p{color:#fff;text-align:center;margin:0;max-width:30em;line-height:1.45}
+.card-view div{display:flex;gap:10px}
+.card-view .btn{padding:10px 20px;font-size:1rem}
+.wx-line{background:none;border-bottom:1px solid var(--line);font-size:.86rem;padding:7px 16px;color:var(--muted)}
+.lab+select.prov{margin-top:4px}
+dialog.guide .btn.wide{min-height:46px}
