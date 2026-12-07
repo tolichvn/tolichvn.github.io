@@ -83,7 +83,7 @@ function page({ file, title, desc, h1, lead, crumbs = [], body, schema = [], nav
 <meta property="og:image" content="${BASE}/${ART}og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="674">
 <meta name="theme-color" content="#c8202c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Crect width='32' height='36' rx='5' fill='%23c8202c'/%3E%3Ctext x='16' y='26' font-size='18' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3ETL%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="${BASE}/${ART}icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="${BASE}/${ART}icon-192.png"><link rel="apple-touch-icon" href="${BASE}/${ART}icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${v("style.css")}">
