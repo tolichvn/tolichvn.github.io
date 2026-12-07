@@ -82,7 +82,7 @@ function page({ file, title, desc, h1, lead, crumbs = [], body, schema = [], nav
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/${ART}og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="674">
-<meta name="theme-color" content="#c8202c">
+<meta name="theme-color" content="#1c3f94">
 <link rel="icon" type="image/png" sizes="32x32" href="${BASE}/${ART}icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="${BASE}/${ART}icon-192.png"><link rel="apple-touch-icon" href="${BASE}/${ART}icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">

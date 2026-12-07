@@ -16,7 +16,7 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* Header */
-.site-head{background:var(--paper);border-bottom:3px solid var(--red);position:sticky;top:0;z-index:5}
+.site-head{background:var(--paper);border-bottom:3px solid var(--ink);position:sticky;top:0;z-index:5}
 .head-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
 .logo-mark{width:40px;height:40px;border-radius:9px;display:block}
