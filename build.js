@@ -91,7 +91,7 @@ ${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</scr
 </head>
 <body>
 <header class="site-head"><div class="head-in">
-<a class="logo" href="index.html"><span class="logo-mark">TL</span><span><b>Tờ Lịch</b><small>Lịch âm, giờ tốt, ngày lễ</small></span></a>
+<a class="logo" href="index.html"><img class="logo-mark" src="${ART}icon-192.png" alt="" width="40" height="40"><span><b>Tờ Lịch</b><small>Lịch âm, giờ tốt, ngày lễ</small></span></a>
 <nav class="nav" aria-label="Mục chính">${NAV.map(([h, t]) => `<a href="${h}"${(NAV_OF[nav] || nav) === h ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
 </div></header>
 <main class="wrap">
