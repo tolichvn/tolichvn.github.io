@@ -96,6 +96,7 @@
       txt($("#sel-label"), isToday ? "hôm nay" : "ngày " + sel.d + "/" + sel.m + "/" + sel.y);
       $$("[data-sel-label]").forEach(function (el) { el.textContent = isToday ? "hôm nay" : "ngày " + sel.d + "/" + sel.m; });
       var bt = $("#btn-today"); if (bt) bt.hidden = isToday;
+      try { document.dispatchEvent(new CustomEvent("tl:day", { detail: { y: sel.y, m: sel.m, d: sel.d, today: isToday } })); } catch (e) {}
       var ans = $("#ans-today");
       if (ans) ans.textContent = "Hôm nay " + L.WD[L.dayInfo(today.d, today.m, today.y).dow].toLowerCase() + ", ngày " + today.d + "/" + today.m + "/" + today.y + " dương lịch, tức ngày " + L.dayInfo(today.d, today.m, today.y).lunar.d + " tháng " + L.LM[L.dayInfo(today.d, today.m, today.y).lunar.m] + " năm " + L.dayInfo(today.d, today.m, today.y).year + " âm lịch.";
     }

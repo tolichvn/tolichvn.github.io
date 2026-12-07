@@ -7,11 +7,12 @@ const FLAT = !!process.env.FLAT; // FLAT=1: mọi file nằm ở thư mục gố
 const OUT = path.join(__dirname, FLAT ? "dist-flat" : "dist");
 const A = FLAT ? "" : "assets/", ART = FLAT ? "" : "assets/art/";
 const WEEKS = fs.readdirSync(path.join(__dirname, "src", "art")).map(f => (f.match(/^w(\d\d)\.webp$/) || [])[1]).filter(Boolean).map(Number).sort((a, b) => a - b);
+const WXV = {}; for (const f of fs.readdirSync(path.join(__dirname, "src", "art"))) { const m = f.match(/^w(\d\d)-(rain|cloud|night)\.webp$/); if (m) WXV[+m[1]] = (WXV[+m[1]] || "") + m[2][0]; }
 const BUILD = { y: 2026, m: 12, d: 2 }; // ngày dựng bản đầu (chỉ dùng cho nội dung dự phòng khi tắt JS)
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, A, "art").replace(/art$/, FLAT ? "" : "art"), { recursive: true });
-for (const f of ["lunar.js", "app.js", "style.css", "anh.js", "tuoi.js", "xongdat.js"]) fs.copyFileSync(path.join(__dirname, "src", f), path.join(OUT, A, f));
+for (const f of ["lunar.js", "app.js", "style.css", "anh.js", "tuoi.js", "xongdat.js", "plus.js"]) fs.copyFileSync(path.join(__dirname, "src", f), path.join(OUT, A, f));
 for (const f of fs.readdirSync(path.join(__dirname, "src", "art"))) fs.copyFileSync(path.join(__dirname, "src", "art", f), path.join(OUT, ART, f));
 for (const f of fs.readdirSync(path.join(__dirname, "src")).filter(n => /^google.*\.html$/.test(n))) fs.copyFileSync(path.join(__dirname, "src", f), path.join(OUT, f));
 
@@ -104,7 +105,7 @@ ${body}
 <p class="note"><a href="chinh-sach-rieng-tu.html">Chính sách riêng tư</a></p>
 <p class="note">Âm lịch tính theo múi giờ Việt Nam (GMT+7) bằng thuật toán thiên văn. Thông tin ngày giờ tốt xấu dựa trên lịch truyền thống, chỉ mang tính tham khảo.</p>
 </div></footer>
-<script>window.TL_ART="${ART}";window.TL_WEEKS=${JSON.stringify(WEEKS)}</script>
+<script>window.TL_ART="${ART}";window.TL_WEEKS=${JSON.stringify(WEEKS)};window.TL_WX=${JSON.stringify(WXV)}</script>
 <script src="${A}lunar.js"></script>
 <script src="${A}app.js"></script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-share]");if(!b)return;var u=location.href.split("#")[0],t=document.title.split(" | ")[0];if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}var o=b.textContent;function ok(){b.textContent="Đã chép đường dẫn, dán vào Zalo để gửi";setTimeout(function(){b.textContent=o},2200)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+"\\n"+u).then(ok,function(){})}});</script>${extraJs ? `\n<script src="${A}${extraJs}"></script>` : ""}
@@ -122,7 +123,8 @@ function sheetHtml(s) {
   const cls = "sheet" + (I.dow === 6 ? " sat" : "") + (I.dow === 0 ? " sun" : "") + (f.length ? " holiday" : "");
   return `<article class="${cls}">
 <div class="binding"><i></i><i></i></div>
-<img class="sheet-art" src="${ART}dong.webp" alt="Tranh đồng quê" width="960" height="360">
+<div class="art-box" id="art"><img class="sheet-art" src="${ART}dong.webp" alt="Tranh đồng quê" width="960" height="360"></div>
+<button class="wx-line" id="wx-line" type="button" hidden><span class="wx-ic" aria-hidden="true"></span><span class="wx-val">Xem thời tiết nơi bạn ở</span></button>
 <div class="sheet-in">
 <div class="my" data-f="my">Tháng ${s.m} năm ${s.y}</div>
 <div class="big" data-f="day">${s.d}</div>
@@ -203,19 +205,24 @@ function shopHtml(focus, n = 3) {
 <div class="stack" id="today">
 ${sheetHtml(BUILD)}
 <div class="daynav"><button class="btn" id="prev-day" type="button">‹ Ngày trước</button><button class="btn solid" id="btn-today" type="button" hidden>Về hôm nay</button><button class="btn" id="next-day" type="button">Ngày sau ›</button></div>
+<p class="day-tools"><button class="btn solid" type="button" data-card>Gửi ảnh tờ lịch cho bạn bè</button></p>
 <p class="app-line">App Tờ Lịch cho điện thoại đang hoàn thiện. <a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage để biết khi có</a></p>
 <section class="card tet-quick"><h2>Chuẩn bị Tết 2027</h2><div class="chips"><a class="hot" href="xong-dat-2027.html">Tuổi xông đất 2027</a><a href="lich-nghi-tet-2027.html">Lịch nghỉ Tết</a><a href="gio-xuat-hanh-tet-2027.html">Giờ xuất hành</a><a href="cung-ong-cong-ong-tao-2027.html">Văn khấn ông Táo</a><a href="ngay-dep-di-le-chua-2027.html">Ngày đi lễ chùa</a></div></section>
+<section class="card" id="mytasks"><h2>Việc của bạn <span data-tasks-day>hôm nay</span></h2><p class="sub">Ghi giỗ, sinh nhật, việc cần nhớ. Chỉ lưu trên máy bạn. Bấm "Thêm vào lịch điện thoại" để điện thoại nhắc lúc 7 giờ sáng.</p>
+<form class="task-form"><input type="text" data-text maxlength="120" placeholder="Ví dụ: giỗ ông nội" aria-label="Việc cần ghi"><select data-rep aria-label="Lặp lại"><option value="none">Một lần</option><option value="ly">Hằng năm theo âm</option><option value="lm">Hằng tháng theo âm</option><option value="sy">Hằng năm theo dương</option></select><button class="btn solid" type="submit">Ghi việc</button></form>
+<ul class="task-list" data-task-list></ul></section>
 <section class="card"><h2>Giờ tốt <span data-sel-label>hôm nay</span></h2><p class="sub">Sáu giờ hoàng đạo theo lịch truyền thống.</p><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx"></p></section>
 <section class="card" id="truc"><h2>Hôm nay hợp làm gì?</h2><p class="sub">Theo <span data-f="truc">Trực</span> trong lịch truyền thống, chỉ để tham khảo.</p><div class="do"><div class="good"><h3>Hợp làm</h3><div class="chips" data-f="good"></div></div><div class="bad"><h3>Nên tránh</h3><div class="chips" data-f="bad"></div></div></div></section>
 ${guideHtml(faq)}
 </div>
 <aside class="stack">
+<section class="card" id="upcoming"><h2>Sắp tới</h2><ul class="up-list" data-up-list></ul></section>
 <section class="card"><h2>Đếm ngược Tết 2027</h2><p class="sub">Mùng 1 Tết Đinh Mùi: ${fmt(TET27)}.</p>${countHtml(true)}<p style="margin:10px 0 0"><a class="btn" href="dem-nguoc-tet-2027.html">Xem lịch Tết chi tiết</a></p></section>
 <section class="card"><div class="mhead"><h2>Tháng ${BUILD.m}/${BUILD.y}</h2><a href="${monthSlug(BUILD.m, BUILD.y)}">Xem cả tháng</a></div>${monthGrid(BUILD.m, BUILD.y)}</section>
 
 ${shopHtml()}
 </aside></div>`;
-  pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch âm hôm nay – Âm lịch, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: "", body, schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "vi" }] }));
+  pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch âm hôm nay – Âm lịch, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: "", body, extraJs: "plus.js", schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "vi" }] }));
 }
 
 /* ---------- Xem theo tuổi ---------- */
@@ -827,7 +834,7 @@ ${faqHtml(faq)}
 {
   const body = `<div class="cols"><div class="stack">
 <section class="card prose">
-<p>Cập nhật ngày 4/12/2026. Trang này áp dụng cho trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên trên Android.</p>
+<p>Cập nhật ngày 7/12/2026. Trang này áp dụng cho trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên trên Android.</p>
 <h2>Ứng dụng Tờ Lịch Vạn Niên</h2>
 <p>Ứng dụng <b>không thu thập, không lưu trữ và không gửi đi bất kỳ dữ liệu cá nhân nào</b> của bạn. Không cần tạo tài khoản, không có quảng cáo, không gắn công cụ theo dõi hay đo lường.</p>
 <ul>
@@ -840,6 +847,8 @@ ${faqHtml(faq)}
 <p>Trang web không yêu cầu đăng ký hay nhập thông tin cá nhân. Trang dùng phông chữ của Google Fonts nên trình duyệt của bạn tải phông chữ từ máy chủ của Google.</p>
 <p><b>Đo lượt xem:</b> trang gắn Google Tag Manager và Google Analytics để biết trang nào được xem, người xem đến từ đâu (Google, Facebook…), dùng loại thiết bị gì và ở khu vực gần đúng nào. Google có thể đặt cookie trên trình duyệt của bạn cho việc này. Số liệu chỉ ở dạng thống kê, chúng tôi không biết bạn là ai. Bạn chặn được bằng cách tắt cookie hoặc dùng tiện ích chặn theo dõi của trình duyệt; trang vẫn chạy bình thường.</p>
 <p>Năm sinh bạn nhập để xem tuổi chỉ lưu trong trình duyệt của bạn, không gửi về máy chủ của chúng tôi.</p>
+<p><b>Việc bạn ghi</b> ở trang chủ chỉ lưu trong trình duyệt trên máy bạn. Khi bạn bấm "Thêm vào lịch điện thoại", trang tạo một tệp lịch ngay trên máy để bạn mở bằng ứng dụng lịch; không có gì gửi về máy chủ của chúng tôi.</p>
+<p><b>Thời tiết:</b> chỉ khi bạn bấm xem thời tiết, trình duyệt mới hỏi quyền vị trí (hoặc bạn tự chọn tỉnh). Vị trí gần đúng được gửi thẳng tới dịch vụ thời tiết Open-Meteo để lấy dự báo; Tờ Lịch không nhận và không lưu vị trí của bạn.</p>
 <p>Một số liên kết dẫn sang Shopee là liên kết tiếp thị, Tờ Lịch có thể nhận hoa hồng khi bạn mua; khi bạn bấm vào, việc mua bán diễn ra trên Shopee theo chính sách của Shopee.</p>
 <h2>Trẻ em</h2>
 <p>Ứng dụng và trang web dùng được cho mọi lứa tuổi. Ứng dụng không thu thập dữ liệu của bất kỳ ai, kể cả trẻ em; trang web chỉ có số liệu lượt xem dạng thống kê như nêu ở trên.</p>
