@@ -141,7 +141,7 @@
       b.textContent = x.name;
       s.textContent = x.o.d + "/" + x.o.m + (x.diff === 0 ? ", hôm nay" : x.diff === 1 ? ", ngày mai" : ", còn " + x.diff + " ngày");
       li.appendChild(b); li.appendChild(s);
-      li.addEventListener("click", function () { sel = x.o; renderToday(); window.scrollTo(0, 0); });
+      li.addEventListener("click", function () { sel = x.o; show("v-today"); });
       ul.appendChild(li);
     });
   }
@@ -257,6 +257,9 @@
     $("sheets-left").appendChild(document.createTextNode("Tính cả hôm nay, còn "));
     var b = document.createElement("b"); b.textContent = left; $("sheets-left").appendChild(b);
     $("sheets-left").appendChild(document.createTextNode(" tờ lịch nữa là đến mùng 1 Tết."));
+    var tl = $("tet-line-t"); tl.innerHTML = "";
+    if (left > 0) { tl.appendChild(document.createTextNode("Còn ")); var lb = document.createElement("b"); lb.textContent = left; tl.appendChild(lb); tl.appendChild(document.createTextNode(" ngày nữa là " + ten)); }
+    else tl.textContent = "Hôm nay là mùng 1 " + ten;
   }
   function tick() {
     if (!tet) return;
@@ -268,18 +271,25 @@
   }
 
   /* ---------- Chuyển mục ---------- */
-  var TITLES = { "v-today": "Hôm nay", "v-month": "Lịch tháng", "v-conv": "Đổi ngày", "v-tet": "Đếm ngược Tết", "v-tuoi": "Xem theo tuổi", "v-so": "Sổ tay" };
+  var TITLES = { "v-today": "Hôm nay", "v-month": "Lịch tháng", "v-conv": "Đổi ngày", "v-tet": "Đếm ngược Tết", "v-tuoi": "Xem theo tuổi", "v-so": "Sổ tay", "v-detail": "Chi tiết ngày" };
+  /* Màn phụ thuộc mục nào ở thanh dưới */
+  var PARENT = { "v-detail": "v-today", "v-tuoi": "v-today", "v-tet": "v-today", "v-conv": "v-month" };
   var current = "v-today";
   function show(id) {
     current = id;
     Array.prototype.forEach.call(document.querySelectorAll(".view"), function (v) { v.classList.toggle("on", v.id === id); });
-    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { if (b.dataset.v === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-    if (id === "v-today") renderToday(); else txt($("title"), TITLES[id]);
+    var tabId = PARENT[id] || id;
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { if (b.dataset.v === tabId) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    if (id === "v-today") renderToday(); else txt($("title"), id === "v-detail" ? "Ngày " + sel.d + "/" + sel.m + "/" + sel.y : TITLES[id]);
     if (id === "v-month") renderMonth();
     if (id === "v-so" && window.SoTay) window.SoTay.render();
     window.scrollTo(0, 0);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.addEventListener("click", function () { show(b.dataset.v); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function (b) { b.addEventListener("click", function () { show(b.dataset.back); }); });
+  $("go-detail").addEventListener("click", function () { show("v-detail"); });
+  $("go-conv").addEventListener("click", function () { show("v-conv"); });
+  $("tet-line").addEventListener("click", function () { show("v-tet"); });
 
   /* ---------- Hướng dẫn cách xem lịch ---------- */
   var guide = $("guide");
@@ -404,6 +414,7 @@
       if (guideOpen()) { closeGuide(); return; }
       if (!$("m-remind").hidden) { closeRemind(); return; }
       if (current === "v-tuoi" && tv && tv.back()) return;
+      if (PARENT[current]) { show(PARENT[current]); return; }
       if (current !== "v-today") { show("v-today"); return; }
       if (!same(sel, today)) { sel = { y: today.y, m: today.m, d: today.d }; renderToday(); return; }
       AppP.minimizeApp ? AppP.minimizeApp() : AppP.exitApp();

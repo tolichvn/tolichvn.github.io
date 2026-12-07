@@ -1,6 +1,5 @@
 /* Sổ tay: lịch việc và ghi chú */
-.tabs{grid-template-columns:repeat(5,1fr)}
-.tabs button{font-size:.7rem}
+.tabs{grid-template-columns:repeat(3,1fr)}
 
 .so-seg,.so-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--paper);border-radius:999px;box-shadow:var(--shadow)}
 .so-seg button,.so-mode button{border:0;background:none;border-radius:999px;min-height:40px;font-weight:600;font-size:.92rem;color:var(--muted);cursor:pointer}
@@ -103,3 +102,11 @@
 .so-toast{position:fixed;left:50%;bottom:calc(var(--tabs) + var(--sb) + 88px);z-index:20;transform:translate(-50%,12px);background:var(--text);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
 .so-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.so-toast{transition:none}}
+
+/* Bản iPhone gọn: màn phụ, dòng đếm ngược Tết */
+.sub-top{display:flex;margin:-6px 0 -6px}
+.btn.wide{width:100%}
+.tet-line{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;border-radius:12px;background:var(--paper);box-shadow:var(--shadow);padding:13px 16px;font:inherit;font-weight:600;color:var(--text);text-align:left;cursor:pointer}
+.tet-line::after{content:"›";font-size:1.4rem;line-height:1;color:var(--muted)}
+.tet-line b{color:var(--red);font-family:var(--display);font-size:1.15rem}
+#v-detail>.guide-link{margin-top:0}

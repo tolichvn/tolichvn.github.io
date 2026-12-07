@@ -42,7 +42,7 @@
         <button class="btn solid tuoi-go" id="go-tuoi" type="button">Xem theo tuổi của bạn</button>
         <p class="saying" id="s-say"></p>
         <ul class="ccl"><li>Ngày <b id="s-cday"></b></li><li>Tháng <b id="s-cmonth"></b></li><li>Năm <b id="s-cyear"></b></li><li>Tiết <b id="s-term"></b></li><li>Thần <b id="s-god"></b></li></ul>
-        <button class="guide-link" type="button" id="open-guide">Hướng dẫn cách xem lịch</button>
+        <button class="guide-link" type="button" id="go-detail">Chi tiết ngày này</button>
       </div>
     </article>
     <div class="daynav">
@@ -53,6 +53,12 @@
     <p class="hint" id="swipe-hint">Vuốt tờ lịch sang trái, phải để lật ngày.</p>
     <section class="card so-today" id="so-today" aria-label="Việc trong ngày"></section>
 
+    <button class="tet-line" id="tet-line" type="button"><span id="tet-line-t"></span></button>
+  </section>
+
+  <!-- Chi tiết ngày (mở từ tờ lịch) -->
+  <section class="view" id="v-detail" aria-label="Chi tiết ngày">
+    <div class="sub-top"><button class="tz-back" type="button" data-back="v-today">‹ Tờ lịch</button></div>
     <section class="card">
       <h2>Giờ hoàng đạo</h2>
       <div class="chips" id="hd-chips"></div>
@@ -74,6 +80,7 @@
       <h2>Sắp tới</h2>
       <ul class="next" id="next-list"></ul>
     </section>
+    <button class="guide-link" type="button" id="open-guide">Hướng dẫn cách xem lịch</button>
   </section>
 
   <!-- Lịch tháng -->
@@ -87,6 +94,7 @@
       <div class="mgrid" id="m-grid"></div>
       <p class="note">Số nhỏ là ngày âm lịch, số nhỏ màu đỏ là mùng 1. Ngày lễ và chủ nhật in số đỏ. Chạm vào một ngày để xem tờ lịch.</p>
     </section>
+    <button class="btn wide" id="go-conv" type="button">Đổi ngày âm, dương</button>
     <section class="card">
       <h2>Ngày lễ trong tháng</h2>
       <ul class="next" id="m-fest"></ul>
@@ -95,6 +103,7 @@
 
   <!-- Đổi ngày -->
   <section class="view" id="v-conv" aria-label="Đổi ngày">
+    <div class="sub-top"><button class="tz-back" type="button" data-back="v-month">‹ Lịch</button></div>
     <section class="card">
       <h2>Dương lịch sang âm lịch</h2>
       <form class="conv" id="f-duong">
@@ -125,6 +134,7 @@
 
   <!-- Tết -->
   <section class="view" id="v-tet" aria-label="Tết">
+    <div class="sub-top"><button class="tz-back" type="button" data-back="v-today">‹ Tờ lịch</button></div>
     <img class="tet-art" src="art/tet-2027.webp" alt="" width="820" height="352">
     <section class="card">
       <h2 id="tet-title">Còn bao lâu nữa đến Tết?</h2>
@@ -157,16 +167,10 @@
     <span>Hôm nay</span></button>
   <button type="button" data-v="v-month">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 10h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 16h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4Z"/></svg>
-    <span>Lịch tháng</span></button>
+    <span>Lịch</span></button>
   <button type="button" data-v="v-so">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 2v16h12V4Zm2 3h2v2H8Zm4 0h4v2h-4Zm-4 4h2v2H8Zm4 0h4v2h-4Zm-4 4h2v2H8Zm4 0h4v2h-4Z"/></svg>
     <span>Sổ tay</span></button>
-  <button type="button" data-v="v-conv">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4V8H5V6h11Zm-8 10v3h11v2H8v3l-4-4Z"/></svg>
-    <span>Đổi ngày</span></button>
-  <button type="button" data-v="v-tet">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 2.5 2.6 3.4 2.6 6a2.6 2.6 0 0 1-5.2 0C9.4 5.4 11.5 4.5 12 2Zm-5 10h10l-1.2 10H8.2Zm2.3 2 .6 6h4.2l.6-6Z"/></svg>
-    <span>Tết</span></button>
 </nav>
 
 <!-- Hướng dẫn cách xem lịch -->
