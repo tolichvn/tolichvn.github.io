@@ -96,7 +96,10 @@
       var b = $("[data-geo]", dlg); b.textContent = "Đang lấy vị trí…";
       navigator.geolocation.getCurrentPosition(function (p) {
         b.textContent = "Dùng vị trí của tôi"; close();
-        setPlace({ lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2), name: "Nơi bạn ở" });
+        var la = +p.coords.latitude.toFixed(2), lo = +p.coords.longitude.toFixed(2), best = null, bd = 1e9;
+        /* Gọi tên theo tỉnh gần nhất (trong khoảng ~150 km), xa hơn thì ghi "Nơi bạn ở" */
+        PROV.forEach(function (v) { var d = (v[1] - la) * (v[1] - la) + (v[2] - lo) * (v[2] - lo); if (d < bd) { bd = d; best = v[0]; } });
+        setPlace({ lat: la, lon: lo, name: bd < 1.9 ? best : "Nơi bạn ở" });
       }, function () { b.textContent = "Dùng vị trí của tôi"; toast("Chưa có quyền vị trí, bạn chọn tỉnh nhé"); }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 3600000 });
     }
     $("[data-clear-wrap]", dlg).hidden = !PLACE;

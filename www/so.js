@@ -280,7 +280,7 @@
   }
   function editTask(t, o) {
     var isNew = !t;
-    t = t || { id: uid(), t: "", d: key(o || dayO), s: "", e: "", rem: "-1", rep: "none", note: "" };
+    t = t || { id: uid(), t: "", d: key(o || dayO), s: "", e: "", rem: "0", rep: "none", note: "" };
     var f = {};
     openSheet(isNew ? "Thêm việc" : "Sửa việc", function (b) {
       f.t = field(b, "Việc gì", inp("text", t.t, { placeholder: "Ví dụ: Họp giao ban, đón con, đi chợ", maxlength: "80", enterkeyhint: "done" }));

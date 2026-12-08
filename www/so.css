@@ -56,6 +56,7 @@
 .so-today .so-thead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
 .so-today h2{margin:0}
 .so-today ul{list-style:none;margin:0;padding:0}
+.so-today .so-thead .so-link{min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
 .so-today .so-none{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;color:var(--muted);font-size:.92rem}
 .so-today .so-none .btn{min-height:38px;padding:4px 14px;flex:none}
 .so-more{margin:8px 0 0}

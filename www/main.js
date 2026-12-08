@@ -87,26 +87,21 @@
     if (isToday === undefined) isToday = same(sel, today);
     box.innerHTML = "";
     var items = S.tasksOn(sel), o = { y: sel.y, m: sel.m, d: sel.d };
+    /* Nhắc việc nằm ngay ở màn ngày: tiêu đề, nút thêm, rồi toàn bộ việc của ngày đó (không còn mục Sổ tay riêng) */
+    var hd = document.createElement("div"); hd.className = "so-thead";
+    var h = document.createElement("h2"); h.textContent = isToday ? "Nhắc việc hôm nay" : "Nhắc việc ngày này";
+    var b = document.createElement("button"); b.type = "button"; b.className = "so-link"; b.textContent = "+ Thêm";
+    b.setAttribute("aria-label", "Thêm việc cần nhắc");
+    b.addEventListener("click", function () { S.addTask(o); });
+    hd.appendChild(h); hd.appendChild(b); box.appendChild(hd);
     if (!items.length) {
       var p = document.createElement("p"); p.className = "so-none";
-      p.appendChild(document.createTextNode(isToday ? "Hôm nay chưa có việc nào." : "Ngày này chưa có việc nào."));
-      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "+ Thêm việc";
-      b.addEventListener("click", function () { S.addTask(o); });
-      p.appendChild(b); box.appendChild(p); return;
+      p.textContent = "Chưa có việc nào. Bấm Thêm để ghi và hẹn giờ nhắc.";
+      box.appendChild(p); return;
     }
-    var hd = document.createElement("div"); hd.className = "so-thead";
-    var h = document.createElement("h2"); h.textContent = isToday ? "Việc hôm nay" : "Việc ngày này";
-    var lk = document.createElement("button"); lk.type = "button"; lk.className = "so-link"; lk.textContent = "Sổ tay ›";
-    lk.addEventListener("click", function () { S.openDay(o); show("v-so"); });
-    hd.appendChild(h); hd.appendChild(lk); box.appendChild(hd);
     var ul = document.createElement("ul");
-    items.slice(0, 4).forEach(function (t) { ul.appendChild(S.taskRow(t, o, false)); });
+    items.forEach(function (t) { ul.appendChild(S.taskRow(t, o, false)); });
     box.appendChild(ul);
-    if (items.length > 4) {
-      var mo = document.createElement("button"); mo.type = "button"; mo.className = "so-link so-more"; mo.textContent = "Xem cả " + items.length + " việc";
-      mo.addEventListener("click", function () { S.openDay(o); show("v-so"); });
-      box.appendChild(mo);
-    }
   }
 
   function renderHours(I, isToday) {
@@ -429,7 +424,7 @@
     Notif.createChannel({ id: "nhac-viec", name: "Nhắc việc trong sổ tay", description: "Nhắc các việc bạn ghi trong Sổ tay", importance: 4, visibility: 1 }).catch(function () {});
     Notif.addListener("localNotificationActionPerformed", function (a) {
       var x = a && a.notification && a.notification.extra;
-      if (x && x.kind === "task" && window.SoTay) { sel = { y: x.y, m: x.m, d: x.d }; window.SoTay.openDay(sel); show("v-so"); return; }
+      if (x && x.kind === "task" && x.y) { sel = { y: x.y, m: x.m, d: x.d }; show("v-today"); return; }
       if (x && x.y) { sel = { y: x.y, m: x.m, d: x.d }; show("v-today"); }
     });
   }

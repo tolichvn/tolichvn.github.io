@@ -146,7 +146,7 @@ main{padding:14px 14px calc(var(--tabs) + var(--sb) + 18px);max-width:640px;marg
 .tbl td:last-child{font-weight:600;text-align:right;white-space:nowrap;padding-left:10px}
 
 /* Thanh chuyển mục */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(2,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--sb)}
 .tabs button{height:var(--tabs);border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.74rem;font-weight:600;color:var(--muted);cursor:pointer}
 .tabs svg{width:24px;height:24px;fill:currentColor}
 .tabs button[aria-current=page]{color:var(--red)}
