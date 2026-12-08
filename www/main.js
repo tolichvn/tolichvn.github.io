@@ -345,7 +345,7 @@
   }
 
   function reschedule() {
-    if (!Notif) return Promise.resolve(0);
+    if (!Notif) { if (window.TL) window.TL.lastError = native ? "thiếu phần thông báo của máy" : ""; return Promise.resolve(0); }
     var p = prefs();
     return Notif.getPending().then(function (r) {
       return r.notifications && r.notifications.length ? Notif.cancel({ notifications: r.notifications.map(function (n) { return { id: n.id }; }) }) : null;
@@ -356,7 +356,8 @@
       var list = own.concat(days);
       if (!list.length) return 0;
       return Notif.schedule({ notifications: list }).then(function () { return days.length; });
-    }).catch(function () { return 0; });
+    }).then(function (n) { if (window.TL) window.TL.lastError = ""; return n; })
+      .catch(function (e) { if (window.TL) window.TL.lastError = String((e && e.message) || e || "lỗi không rõ").slice(0, 120); return 0; });
   }
 
   function ensurePermission() {

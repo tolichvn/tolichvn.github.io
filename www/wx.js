@@ -58,7 +58,7 @@
     if (c === undefined) { ic.innerHTML = ICON.pin; val.textContent = WX.name + ": chưa có dự báo cho ngày này"; paintArt("", false); return; }
     var k = wxKind(c); paintArt(k, night);
     ic.innerHTML = k === "rain" ? ICON.rain : night ? ICON.moon : k === "sun" ? ICON.sun : ICON.cloud;
-    if (t && WX.daily[1]) extra = ", mai " + Math.round(WX.daily[1].min) + "–" + Math.round(WX.daily[1].max) + "°";
+    if (t && WX.daily[0]) extra = ", hôm nay " + Math.round(WX.daily[0].min) + "–" + Math.round(WX.daily[0].max) + "°";
     val.textContent = WX.name + ": " + temp + ", " + wxText(c) + extra;
   }
   function fetchWx() {

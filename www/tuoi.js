@@ -274,6 +274,9 @@
   var KEY_Y = "tl_namsinh";
   function store(v) { try { if (v == null) localStorage.removeItem(KEY_Y); else localStorage.setItem(KEY_Y, String(v)); } catch (e) {} }
   function load() { try { var v = +localStorage.getItem(KEY_Y); return v >= 1900 && v <= 2100 ? v : null; } catch (e) { return null; } }
+  var KEY_G = "tl_gioi";
+  function storeG(v) { try { localStorage.setItem(KEY_G, v); } catch (e) {} }
+  function loadG() { try { var v = localStorage.getItem(KEY_G); return v === "nam" || v === "nu" ? v : null; } catch (e) { return null; } }
   function shift(s, n) { return L.jdToDate(L.jdFromDate(s.d, s.m, s.y) + n); }
   function same(a, b) { return a.y === b.y && a.m === b.m && a.d === b.d; }
   function chiOf(by) { return (by + 8) % 12; }
@@ -337,8 +340,15 @@
       var bar = el("div", "tz-date"), I = L.dayInfo(st.cur.d, st.cur.m, st.cur.y);
       bar.appendChild(btn("tz-arrow", "‹", function () { st.cur = shift(st.cur, -1); draw(); }));
       var mid = el("div", "tz-dmid");
-      mid.appendChild(el("b", null, (same(st.cur, st.today) ? "Hôm nay, " : "") + L.WD[I.dow].toLowerCase() + " " + st.cur.d + "/" + st.cur.m));
+      mid.appendChild(el("b", null, (same(st.cur, st.today) ? "Hôm nay, " : "") + L.WD[I.dow].toLowerCase() + " " + st.cur.d + "/" + st.cur.m + (st.cur.y !== st.today.y ? "/" + st.cur.y : "")));
       mid.appendChild(el("span", null, "Âm lịch " + I.lunar.d + "/" + I.lunar.m + ", ngày " + I.day));
+      /* Bấm vào ngày để mở bảng chọn ngày của máy, khỏi phải bấm mũi tên từng ngày */
+      var pk = el("input", "tz-pick"); pk.type = "date"; pk.min = "1920-01-01"; pk.max = "2099-12-31"; pk.setAttribute("aria-label", "Chọn ngày");
+      pk.value = st.cur.y + "-" + ("0" + st.cur.m).slice(-2) + "-" + ("0" + st.cur.d).slice(-2);
+      pk.addEventListener("change", function () { var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(pk.value); if (!p || +p[1] < 1920 || +p[1] > 2099) return; st.cur = { d: +p[3], m: +p[2], y: +p[1] }; draw(); });
+      pk.addEventListener("click", function () { try { if (pk.showPicker) pk.showPicker(); } catch (e) {} });
+      mid.appendChild(el("span", "tz-dhint", same(st.cur, st.today) ? "Bấm để chọn ngày khác" : "Bấm để đổi ngày"));
+      mid.appendChild(pk);
       bar.appendChild(mid);
       bar.appendChild(btn("tz-arrow", "›", function () { st.cur = shift(st.cur, 1); draw(); }));
       bar.firstChild.setAttribute("aria-label", "Ngày trước"); bar.lastChild.setAttribute("aria-label", "Ngày sau");
@@ -362,18 +372,44 @@
     }
 
     function drawYear(N) {
+      /* Xem được cả các năm khác: st.yo là số năm lệch so với năm âm của ngày đang xem */
+      var base = N.lunarYear; st.yo = st.yo || 0;
+      if (N.age + st.yo < 15) st.yo = 0;
+      if (st.yo) N = L.namSinh(N.year, base + st.yo);
       var ys = yearChecks(N); if (!ys.length) return;
-      var w = el("div", "tz-year");
-      w.appendChild(el("p", "tz-ytitle", "Năm " + N.yearName + ", bạn " + N.age + " tuổi mụ"));
+      var w = el("div", "tz-year"), hd = el("div", "tz-yhead");
+      var pb = btn("tz-arrow sm", "‹", function () { st.yo -= 1; draw(); }), nb = btn("tz-arrow sm", "›", function () { st.yo += 1; draw(); });
+      pb.setAttribute("aria-label", "Năm trước"); nb.setAttribute("aria-label", "Năm sau");
+      if (N.age - 1 < 15 || st.yo <= -10) pb.disabled = true;
+      if (st.yo >= 20) nb.disabled = true;
+      hd.appendChild(pb);
+      hd.appendChild(el("p", "tz-ytitle", "Năm " + N.yearName + " " + N.lunarYear + ", bạn " + N.age + " tuổi mụ"));
+      hd.appendChild(nb); w.appendChild(hd);
+      if (st.yo) { var bk = btn("tz-ynow", "Về năm " + base, function () { st.yo = 0; draw(); }); w.appendChild(bk); }
       var ul = el("ul", "tz-ylist");
       ys.forEach(function (c) { var li = el("li", c.bad ? "bad" : "good"); li.appendChild(el("span", null, c.label)); li.appendChild(el("b", null, c.text)); ul.appendChild(li); });
-      w.appendChild(ul); box.appendChild(w);
+      w.appendChild(ul);
+      /* Sao hạn, cung mệnh: nam nữ khác nhau nên hỏi ngay tại đây, không bắt nhập từ đầu */
+      var g = loadG(), row = el("div", "tz-gioi");
+      row.appendChild(el("span", "lab", "Sao hạn, cung mệnh"));
+      [["nam", "Nam"], ["nu", "Nữ"]].forEach(function (o) {
+        var b = btn("tz-gbtn" + (g === o[0] ? " on" : ""), o[1], function () { storeG(o[0]); draw(); });
+        b.setAttribute("aria-pressed", g === o[0] ? "true" : "false"); row.appendChild(b);
+      });
+      w.appendChild(row);
+      if (g) {
+        var G = L.theoGioi(N.year, N.age, g === "nu"), u2 = el("ul", "tz-ylist two");
+        var l1 = el("li", G.saoLv === 0 ? "bad" : G.saoLv === 2 ? "good" : ""); l1.appendChild(el("span", null, "Sao chiếu mệnh")); l1.appendChild(el("b", null, G.sao + (G.saoLv === 0 ? ", xấu" : G.saoLv === 2 ? ", tốt" : ", trung bình"))); u2.appendChild(l1);
+        var l2 = el("li"); l2.appendChild(el("span", null, "Cung mệnh")); l2.appendChild(el("b", null, G.cung + ", " + (G.dong ? "Đông" : "Tây") + " tứ mệnh")); u2.appendChild(l2);
+        w.appendChild(u2);
+      } else w.appendChild(el("p", "tz-gnote", "Chọn Nam hoặc Nữ để xem."));
+      box.appendChild(w);
     }
 
     function drawViec() {
       var I = L.dayInfo(st.cur.d, st.cur.m, st.cur.y), x = chiOf(st.by), N = L.namSinh(st.by, I.lunar.y), r = rel(I, x), dc = L.CHI[I.dayChi], xn = L.CHI[x], ks = kyOf(I);
       var t = top(opts.closeText || null, opts.onClose);
-      t.appendChild(btn("tz-link", "Đổi năm sinh", function () { st.by = null; store(null); draw(); }));
+      t.appendChild(btn("tz-link", "Đổi năm sinh", function () { st.by = null; st.yo = 0; store(null); draw(); }));
       box.appendChild(t);
       box.appendChild(el("h2", "tz-h", N.name + " " + st.by));
       box.appendChild(el("p", "tz-sub", "Tuổi " + xn + " (" + N.con + "), mệnh " + N.napAm));

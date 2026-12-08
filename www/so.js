@@ -118,7 +118,7 @@
         var o = add(t0, i);
         if (!occurs(t, o) || isDone(t, o)) continue;
         var at = remAt(o, t);
-        if (at > nowMs + 60000) { (yr ? yearly : dated).push({ at: at, t: t, o: o, when: when }); n++; }
+        if (at > nowMs + 3000) { (yr ? yearly : dated).push({ at: at, t: t, o: o, when: when }); n++; }
       }
     });
     dated.sort(function (a, b) { return a.at - b.at; });
@@ -132,10 +132,16 @@
     return out;
   }
   function needsNotif() { return D.tasks.some(function (t) { return t.rem != null && String(t.rem) !== "-1"; }); }
-  function resched(ask) {
-    var TL = window.TL; if (!TL) return;
-    if (ask && needsNotif()) TL.ensurePermission().then(function (ok) { if (!ok) toast("Máy chưa cho gửi thông báo. Vào Cài đặt, Tờ Lịch Vạn Niên, Thông báo để bật."); TL.reschedule(); });
-    else TL.reschedule();
+  function resched(ask, msg) {
+    var TL = window.TL; if (!TL) { if (msg) toast(msg); return; }
+    function go(ok) {
+      return TL.reschedule().then(function () {
+        if (TL.lastError) toast("Không hẹn được thông báo: " + TL.lastError);
+        else if (ok === false) toast("Máy chưa cho gửi thông báo. Vào Cài đặt, Tờ Lịch Vạn Niên, Thông báo để bật.");
+        else if (msg) toast(msg);
+      });
+    }
+    if (ask && needsNotif()) TL.ensurePermission().then(go); else go();
   }
 
   /* ---------- Thông báo nhỏ dưới màn ---------- */
@@ -278,10 +284,10 @@
     var f = {};
     openSheet(isNew ? "Thêm việc" : "Sửa việc", function (b) {
       f.t = field(b, "Việc gì", inp("text", t.t, { placeholder: "Ví dụ: Họp giao ban, đón con, đi chợ", maxlength: "80", enterkeyhint: "done" }));
-      f.d = field(b, "Ngày", inp("date", t.d, { min: "1900-01-01", max: "2199-12-31" }));
       var row = el("div", "so-row"); b.appendChild(row);
+      f.d = field(row, "Ngày", inp("date", t.d, { min: "1900-01-01", max: "2199-12-31" }));
       var hint = el("small", "so-hint");
-      f.s = field(row, "Từ", inp("time", t.s)); f.e = field(row, "Đến", inp("time", t.e));
+      f.s = field(row, "Giờ", inp("time", t.s));
       b.appendChild(hint);
       function upd() { var o2 = parse(f.d.value || t.d), h = hourInfo(o2, f.s.value); hint.textContent = h ? f.s.value + " là giờ " + h.name + (h.good ? ", giờ hoàng đạo." : ", không phải giờ hoàng đạo.") : "Bỏ trống giờ nếu là việc cả ngày."; hint.classList.toggle("good", !!(h && h.good)); }
       f.s.addEventListener("input", upd); f.d.addEventListener("input", upd); upd();
@@ -296,15 +302,20 @@
     }, function () {
       var name = f.t.value.trim();
       if (!name) { f.t.focus(); f.t.classList.add("bad"); return false; }
-      var s = f.s.value, e = f.e.value;
-      if (s && e && hm(e) <= hm(s)) e = "";
+      var s = f.s.value;
       var rem = f.rem.value;
       if (!s && /^(0|10|30|60)$/.test(rem)) rem = "m7";
-      Object.assign(t, { t: name, d: f.d.value || t.d, s: s, e: s ? e : "", rem: rem, rep: f.rep.value, note: f.note.value.trim() });
+      Object.assign(t, { t: name, d: f.d.value || t.d, s: s, e: "", rem: rem, rep: f.rep.value, note: f.note.value.trim() });
       if (isNew) D.tasks.push(t);
       dayO = parse(t.d); weekStart = null;
-      save("tasks"); resched(true);
-      toast(isNew ? "Đã thêm việc." : "Đã lưu.");
+      save("tasks");
+      /* Nói rõ khi nào sẽ nhắc, để người dùng biết thông báo đã được hẹn hay chưa */
+      var msg = isNew ? "Đã thêm việc." : "Đã lưu.";
+      if (String(rem) !== "-1" && t.rep === "none") {
+        var at = remAt(parse(t.d), t), dt = new Date(at);
+        msg = at > Date.now() + 3000 ? "Sẽ nhắc lúc " + ("0" + dt.getHours()).slice(-2) + ":" + ("0" + dt.getMinutes()).slice(-2) + " ngày " + dt.getDate() + "/" + (dt.getMonth() + 1) + "." : "Giờ nhắc đã qua nên không nhắc được.";
+      }
+      resched(true, msg);
     }, isNew ? null : function () { D.tasks = D.tasks.filter(function (x) { return x !== t; }); save("tasks"); resched(false); toast("Đã xóa việc."); });
   }
 

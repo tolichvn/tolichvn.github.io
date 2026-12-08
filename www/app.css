@@ -248,3 +248,21 @@ html.lg-text .icon-btn.txt{background:var(--gold-soft)}
 .daynav .btn{white-space:nowrap}
 html.lg-text .daynav .btn{padding:7px 10px;font-size:.82rem}
 .tz-vkt{margin:12px 0 0;font-weight:700;color:var(--ink)}
+
+/* Xem theo tuổi: chọn Nam/Nữ, lật năm, bấm đổi ngày (giống bản web) */
+.tz-yhead{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.tz-yhead .tz-ytitle{margin:0;flex:1;text-align:center}
+.tz-arrow.sm{width:32px;height:32px;min-width:32px;font-size:1.1rem}
+.tz-arrow:disabled{opacity:.3;cursor:default}
+.tz-ynow{display:block;margin:0 auto 8px;border:0;background:none;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px 8px}
+.tz-ylist.two{grid-template-columns:repeat(2,1fr);margin-top:8px}
+.tz-gioi{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.tz-gioi .lab{font-size:.82rem;color:var(--muted);margin-right:auto}
+.tz-gbtn{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.85rem;font-weight:600;padding:5px 14px;border-radius:999px;cursor:pointer;min-height:32px}
+.tz-gbtn.on{background:var(--ink);color:var(--paper,#fff);border-color:var(--ink)}
+.tz-gbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tz-gnote{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
+.tz-dmid{position:relative;cursor:pointer;border-radius:8px}
+.tz-dmid .tz-dhint{color:var(--ink);font-weight:600;text-decoration:underline;margin-top:2px}
+.tz-pick{display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font:inherit;color:var(--text)}
+.tz-dmid:focus-within{outline:2px solid var(--ink);outline-offset:2px}
