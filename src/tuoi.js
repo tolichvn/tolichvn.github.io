@@ -274,6 +274,9 @@
   var KEY_Y = "tl_namsinh";
   function store(v) { try { if (v == null) localStorage.removeItem(KEY_Y); else localStorage.setItem(KEY_Y, String(v)); } catch (e) {} }
   function load() { try { var v = +localStorage.getItem(KEY_Y); return v >= 1900 && v <= 2100 ? v : null; } catch (e) { return null; } }
+  var KEY_G = "tl_gioi";
+  function storeG(v) { try { localStorage.setItem(KEY_G, v); } catch (e) {} }
+  function loadG() { try { var v = localStorage.getItem(KEY_G); return v === "nam" || v === "nu" ? v : null; } catch (e) { return null; } }
   function shift(s, n) { return L.jdToDate(L.jdFromDate(s.d, s.m, s.y) + n); }
   function same(a, b) { return a.y === b.y && a.m === b.m && a.d === b.d; }
   function chiOf(by) { return (by + 8) % 12; }
@@ -367,7 +370,22 @@
       w.appendChild(el("p", "tz-ytitle", "Năm " + N.yearName + ", bạn " + N.age + " tuổi mụ"));
       var ul = el("ul", "tz-ylist");
       ys.forEach(function (c) { var li = el("li", c.bad ? "bad" : "good"); li.appendChild(el("span", null, c.label)); li.appendChild(el("b", null, c.text)); ul.appendChild(li); });
-      w.appendChild(ul); box.appendChild(w);
+      w.appendChild(ul);
+      /* Sao hạn, cung mệnh: nam nữ khác nhau nên hỏi ngay tại đây, không bắt nhập từ đầu */
+      var g = loadG(), row = el("div", "tz-gioi");
+      row.appendChild(el("span", "lab", "Sao hạn, cung mệnh"));
+      [["nam", "Nam"], ["nu", "Nữ"]].forEach(function (o) {
+        var b = btn("tz-gbtn" + (g === o[0] ? " on" : ""), o[1], function () { storeG(o[0]); draw(); });
+        b.setAttribute("aria-pressed", g === o[0] ? "true" : "false"); row.appendChild(b);
+      });
+      w.appendChild(row);
+      if (g) {
+        var G = L.theoGioi(N.year, N.age, g === "nu"), u2 = el("ul", "tz-ylist two");
+        var l1 = el("li", G.saoLv === 0 ? "bad" : G.saoLv === 2 ? "good" : ""); l1.appendChild(el("span", null, "Sao chiếu mệnh")); l1.appendChild(el("b", null, G.sao + (G.saoLv === 0 ? ", xấu" : G.saoLv === 2 ? ", tốt" : ", trung bình"))); u2.appendChild(l1);
+        var l2 = el("li"); l2.appendChild(el("span", null, "Cung mệnh")); l2.appendChild(el("b", null, G.cung + ", " + (G.dong ? "Đông" : "Tây") + " tứ mệnh")); u2.appendChild(l2);
+        w.appendChild(u2);
+      } else w.appendChild(el("p", "tz-gnote", "Chọn Nam hoặc Nữ để xem."));
+      box.appendChild(w);
     }
 
     function drawViec() {
