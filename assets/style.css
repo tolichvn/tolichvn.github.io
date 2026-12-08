@@ -245,6 +245,11 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .tz-preview{margin:0;color:var(--ink);font-weight:600;min-height:1.4em;line-height:1.4}
 .tz-year{margin:14px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .tz-ytitle{margin:0 0 6px;font-weight:700;font-size:.92rem}
+.tz-yhead{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.tz-yhead .tz-ytitle{margin:0;flex:1;text-align:center}
+.tz-arrow.sm{width:32px;height:32px;min-width:32px;font-size:1.1rem}
+.tz-arrow:disabled{opacity:.3;cursor:default}
+.tz-ynow{display:block;margin:0 auto 8px;border:0;background:none;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px 8px}
 .tz-ylist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .tz-ylist li{display:flex;flex-direction:column;font-size:.82rem;min-width:0}
 .tz-ylist span{color:var(--muted)}
