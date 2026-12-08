@@ -52,8 +52,8 @@
   function onChange(f) { listeners.push(f); }
 
   /* ---------- Việc: lặp lại theo dương hoặc âm lịch ---------- */
-  var REP = { none: "Không lặp", d: "Hằng ngày", w: "Hằng tuần", m: "Hằng tháng", y: "Hằng năm", lm: "Hằng tháng âm lịch", ly: "Hằng năm âm lịch" };
-  var REM = { "-1": "Không nhắc", "0": "Đúng giờ", "10": "Trước 10 phút", "30": "Trước 30 phút", "60": "Trước 1 giờ", "m7": "7 giờ sáng hôm đó", "e20": "20 giờ tối hôm trước" };
+  var REP = { none: "Không lặp", n5: "Mỗi 5 phút", n10: "Mỗi 10 phút", d: "Hằng ngày", w: "Hằng tuần", m: "Hằng tháng", y: "Hằng năm", lm: "Hằng tháng âm lịch", ly: "Hằng năm âm lịch" };
+  var REM = { "-1": "Không nhắc", "0": "Đúng giờ", "10": "Trước 10 phút", "30": "Trước 30 phút", "60": "Trước 1 giờ", "t": "Tự chọn giờ", "m7": "7 giờ sáng hôm đó", "e20": "20 giờ tối hôm trước" };
   function occurs(t, o) {
     var b = parse(t.d), jb = jdOf(b), jo = jdOf(o);
     if (jo < jb) return false;
@@ -85,12 +85,14 @@
   function remAt(o, t) {
     var st = hm(t.s);
     if (t.rem === "e20") return vnTime(add(o, -1), 20, 0);
+    if (t.rem === "t" && hm(t.ra) != null) return vnTime(o, Math.floor(hm(t.ra) / 60), hm(t.ra) % 60);
     if (t.rem === "m7" || st == null) return vnTime(o, 7, 0);
     return vnTime(o, Math.floor(st / 60), st % 60) - (+t.rem || 0) * 60000;
   }
   /* Giờ báo cố định cho việc lặp hằng ngày, hằng tuần (shift = -1 là báo từ hôm trước) */
   function remClock(t) {
     var st = hm(t.s), m, shift = 0;
+    if (t.rem === "t" && hm(t.ra) != null) return { m: hm(t.ra), shift: 0 };
     if (t.rem === "e20") { m = 1200; shift = -1; }
     else if (t.rem === "m7" || st == null) m = 420;
     else { m = st - (+t.rem || 0); if (m < 0) { m += 1440; shift = -1; } }
@@ -112,13 +114,18 @@
         fixed.push({ t: t, schedule: { on: on, allowWhileIdle: true }, body: (when ? when + ", " : "") + (t.rep === "d" ? "hằng ngày" : "hằng tuần") + (t.note ? ". " + t.note : "") });
         return;
       }
-      var yr = t.rep === "y" || t.rep === "ly";
-      var horizon = yr || t.rep === "none" ? 400 : t.rep === "d" || t.rep === "w" ? 21 : 120;
-      for (var i = 0, n = 0; i < horizon && n < (yr || t.rep === "none" ? 1 : 3); i++) {
+      var yr = t.rep === "y" || t.rep === "ly", nag = t.rep === "n5" ? 5 : t.rep === "n10" ? 10 : 0, once = t.rep === "none" || nag > 0;
+      var horizon = yr || once ? 400 : t.rep === "d" || t.rep === "w" ? 21 : 120;
+      for (var i = 0, n = 0; i < horizon && n < (yr || once ? 1 : 3); i++) {
         var o = add(t0, i);
         if (!occurs(t, o) || isDone(t, o)) continue;
         var at = remAt(o, t);
-        if (at > nowMs + 3000) { (yr ? yearly : dated).push({ at: at, t: t, o: o, when: when }); n++; }
+        /* Nhắc lại mỗi 5 hoặc 10 phút: thêm tối đa 5 lần sau lần đầu, tới khi đánh dấu xong */
+        for (var k = 0, hit = false; k <= (nag ? 5 : 0); k++) {
+          var ak = at + k * nag * 60000;
+          if (ak > nowMs + 3000) { (yr ? yearly : dated).push({ at: ak, t: t, o: o, when: when }); hit = true; }
+        }
+        if (hit) n++;
       }
     });
     dated.sort(function (a, b) { return a.at - b.at; });
@@ -314,11 +321,15 @@
       function upd() { var o2 = parse(f.d.value || t.d), h = hourInfo(o2, f.s.value); hint.textContent = h ? f.s.value + " là giờ " + h.name + (h.good ? ", giờ hoàng đạo." : ", không phải giờ hoàng đạo.") : "Bỏ trống giờ nếu là việc cả ngày."; hint.classList.toggle("good", !!(h && h.good)); }
       f.s.addEventListener("input", upd); f.d.addEventListener("input", upd); upd();
       var opt = el("details", "so-opt"), os = el("summary", null, "Lặp lại, ghi chú"), ob = el("div", "so-fields");
-      f.rem = field(b, "Nhắc tôi", sel(REM, String(t.rem == null ? "-1" : t.rem), ["-1", "0", "30", "m7", "e20"]));
-      opt.appendChild(os); opt.appendChild(ob); b.appendChild(opt);
+      f.rem = field(b, "Nhắc tôi", sel(REM, String(t.rem == null ? "-1" : t.rem), ["-1", "0", "10", "30", "t"]));
+      f.ra = field(b, "Nhắc lúc", inp("time", t.ra || t.s || ""));
+      var raBox = f.ra.parentNode;
+      function updRa() { raBox.hidden = f.rem.value !== "t"; if (!raBox.hidden && !f.ra.value) f.ra.value = f.s.value || "07:00"; }
+      f.rem.addEventListener("change", updRa); updRa();
+      os.textContent = "Nhắc lại, ghi chú"; opt.appendChild(os); opt.appendChild(ob); b.appendChild(opt);
       opt.open = (t.rep && t.rep !== "none") || !!t.note;
-      f.rep = field(ob, "Lặp lại", sel(REP, t.rep || "none", ["none", "d", "w", "y", "ly"]));
-      ob.appendChild(el("small", "so-hint", "Hằng năm âm lịch hợp cho ngày giỗ, sinh nhật âm."));
+      f.rep = field(ob, "Nhắc lại", sel(REP, t.rep || "none", ["none", "n5", "n10", "d", "w"]));
+      ob.appendChild(el("small", "so-hint", "Mỗi 5, 10 phút: nhắc thêm tối đa 5 lần, tới khi bạn đánh dấu xong."));
       f.note = field(ob, "Ghi chú", (function () { var x = el("textarea"); x.rows = 2; x.maxLength = 300; x.value = t.note || ""; return x; })());
       return { autofocus: isNew };
     }, function () {
@@ -327,13 +338,15 @@
       var s = f.s.value;
       var rem = f.rem.value;
       if (!s && /^(0|10|30|60)$/.test(rem)) rem = "m7";
-      Object.assign(t, { t: name, d: f.d.value || t.d, s: s, e: "", rem: rem, rep: f.rep.value, note: f.note.value.trim() });
+      var ra = rem === "t" ? f.ra.value : "";
+      if (rem === "t" && !ra) rem = "m7";
+      Object.assign(t, { t: name, d: f.d.value || t.d, s: s, e: "", rem: rem, ra: ra, rep: f.rep.value, note: f.note.value.trim() });
       if (isNew) D.tasks.push(t);
       dayO = parse(t.d); weekStart = null;
       save("tasks");
       /* Nói rõ khi nào sẽ nhắc, để người dùng biết thông báo đã được hẹn hay chưa */
       var msg = isNew ? "Đã thêm việc." : "Đã lưu.";
-      if (String(rem) !== "-1" && t.rep === "none") {
+      if (String(rem) !== "-1" && /^(none|n5|n10)$/.test(t.rep)) {
         var at = remAt(parse(t.d), t), dt = new Date(at);
         msg = at > Date.now() + 3000 ? "Sẽ nhắc lúc " + ("0" + dt.getHours()).slice(-2) + ":" + ("0" + dt.getMinutes()).slice(-2) + " ngày " + dt.getDate() + "/" + (dt.getMonth() + 1) + "." : "Giờ nhắc đã qua nên không nhắc được.";
       }

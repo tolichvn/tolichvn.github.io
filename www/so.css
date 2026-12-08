@@ -82,7 +82,7 @@
 .so-field input.bad{border-color:var(--red);outline:2px solid var(--red)}
 .so-field textarea{resize:vertical;line-height:1.5}
 .so-area{width:100%;border:1px solid var(--line);background:var(--paper-2);border-radius:10px;padding:12px;font:inherit;font-size:1rem;line-height:1.55;color:var(--text);resize:vertical}
-.so-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.so-row{display:grid;grid-template-columns:3fr 2fr;gap:10px}
 .so-row>*{min-width:0}
 /* iPhone tự giãn ô ngày, giờ ra ngoài khung: ép về đúng bề rộng */
 .so-field input[type=date],.so-field input[type=time]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;max-width:100%;min-height:44px;text-align:left}
@@ -159,3 +159,8 @@ dialog.guide .btn.wide{min-height:46px}
 .so-chips{display:flex;flex-wrap:wrap;gap:8px}
 .so-chip{min-height:40px;padding:8px 14px;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;font:inherit;font-size:.92rem;font-weight:600;color:var(--text);cursor:pointer}
 .so-chip.on{background:var(--text);border-color:var(--text);color:var(--paper)}
+
+/* Ô ngày không xuống dòng, kể cả khi bật chữ to */
+.so-field input[type=date],.so-field input[type=time]{white-space:nowrap;overflow:hidden}
+html.lg-text .so-field input[type=date],html.lg-text .so-field input[type=time]{font-size:.88rem;padding-left:10px;padding-right:8px}
+.so-field[hidden]{display:none}
