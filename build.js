@@ -835,18 +835,20 @@ ${faqHtml(faq)}
   page({ file: "anh-to-lich.html", nav: "index.html", title: "Tạo ảnh tờ lịch hôm nay | Tờ Lịch", desc: "Công cụ tạo ảnh tờ lịch âm hôm nay để đăng mạng xã hội.", h1: "Ảnh tờ lịch hôm nay", lead: "", body, robots: "noindex, nofollow", extraJs: "anh.js" });
 }
 
-/* ---------- Chính sách riêng tư (dùng cho web và app trên Google Play) ---------- */
+/* ---------- Chính sách riêng tư (dùng cho web và app trên Google Play, App Store) ---------- */
 {
   const body = `<div class="cols"><div class="stack">
 <section class="card prose">
-<p>Cập nhật ngày 7/12/2026. Trang này áp dụng cho trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên trên Android.</p>
+<p>Cập nhật ngày 8/12/2026. Trang này áp dụng cho trang web tolichvannien.com và ứng dụng Tờ Lịch Vạn Niên trên Android và iPhone.</p>
 <h2>Ứng dụng Tờ Lịch Vạn Niên</h2>
-<p>Ứng dụng <b>không thu thập, không lưu trữ và không gửi đi bất kỳ dữ liệu cá nhân nào</b> của bạn. Không cần tạo tài khoản, không có quảng cáo, không gắn công cụ theo dõi hay đo lường.</p>
+<p>Ứng dụng <b>không thu thập và không lưu dữ liệu cá nhân nào của bạn trên máy chủ của Tờ Lịch</b>. Không cần tạo tài khoản, không có quảng cáo, không gắn công cụ theo dõi hay đo lường.</p>
 <ul>
 <li>Âm lịch, giờ hoàng đạo, ngày lễ được tính ngay trên điện thoại, chạy được khi không có mạng.</li>
 <li>Nếu bạn bật <b>nhắc mùng 1, rằm</b>, các lời nhắc được hẹn sẵn trên chính điện thoại của bạn. Ứng dụng chỉ xin quyền gửi thông báo để hiện lời nhắc, và bạn tắt được bất cứ lúc nào trong ứng dụng hoặc trong Cài đặt của điện thoại.</li>
-<li>Lựa chọn của bạn (bật hay tắt nhắc ngày) chỉ lưu trong bộ nhớ của ứng dụng trên máy, mất đi khi bạn gỡ ứng dụng.</li>
-<li>Widget ngoài màn hình chính chỉ hiện ngày tháng, không đọc thông tin gì khác trên máy.</li>
+<li>Việc bạn ghi, giờ nhắc, năm sinh bạn nhập và các lựa chọn khác chỉ lưu trên điện thoại của bạn. Trên iPhone, chúng nằm trong bản sao lưu iCloud của chính bạn nếu bạn bật sao lưu. Tờ Lịch không nhận được những dữ liệu này.</li>
+<li>Lời nhắc việc được hẹn sẵn trên điện thoại bằng thông báo của máy, không đi qua máy chủ nào.</li>
+<li>Thời tiết: chỉ khi bạn bấm xem thời tiết, ứng dụng mới hỏi quyền vị trí (hoặc bạn tự chọn tỉnh). Vị trí được làm tròn còn khoảng 1 km rồi gửi thẳng tới dịch vụ thời tiết Open-Meteo để lấy dự báo; Tờ Lịch không nhận và không lưu vị trí của bạn.</li>
+<li>Widget ngoài màn hình chính và màn hình khóa chỉ hiện ngày tháng, không đọc thông tin gì khác trên máy.</li>
 </ul>
 <h2>Trang web tolichvannien.com</h2>
 <p>Trang web không yêu cầu đăng ký hay nhập thông tin cá nhân. Trang dùng phông chữ của Google Fonts nên trình duyệt của bạn tải phông chữ từ máy chủ của Google.</p>
