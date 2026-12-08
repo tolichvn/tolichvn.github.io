@@ -365,9 +365,20 @@
     }
 
     function drawYear(N) {
+      /* Xem được cả các năm khác: st.yo là số năm lệch so với năm âm của ngày đang xem */
+      var base = N.lunarYear; st.yo = st.yo || 0;
+      if (N.age + st.yo < 15) st.yo = 0;
+      if (st.yo) N = L.namSinh(N.year, base + st.yo);
       var ys = yearChecks(N); if (!ys.length) return;
-      var w = el("div", "tz-year");
-      w.appendChild(el("p", "tz-ytitle", "Năm " + N.yearName + ", bạn " + N.age + " tuổi mụ"));
+      var w = el("div", "tz-year"), hd = el("div", "tz-yhead");
+      var pb = btn("tz-arrow sm", "‹", function () { st.yo -= 1; draw(); }), nb = btn("tz-arrow sm", "›", function () { st.yo += 1; draw(); });
+      pb.setAttribute("aria-label", "Năm trước"); nb.setAttribute("aria-label", "Năm sau");
+      if (N.age - 1 < 15 || st.yo <= -10) pb.disabled = true;
+      if (st.yo >= 20) nb.disabled = true;
+      hd.appendChild(pb);
+      hd.appendChild(el("p", "tz-ytitle", "Năm " + N.yearName + " " + N.lunarYear + ", bạn " + N.age + " tuổi mụ"));
+      hd.appendChild(nb); w.appendChild(hd);
+      if (st.yo) { var bk = btn("tz-ynow", "Về năm " + base, function () { st.yo = 0; draw(); }); w.appendChild(bk); }
       var ul = el("ul", "tz-ylist");
       ys.forEach(function (c) { var li = el("li", c.bad ? "bad" : "good"); li.appendChild(el("span", null, c.label)); li.appendChild(el("b", null, c.text)); ul.appendChild(li); });
       w.appendChild(ul);
@@ -391,7 +402,7 @@
     function drawViec() {
       var I = L.dayInfo(st.cur.d, st.cur.m, st.cur.y), x = chiOf(st.by), N = L.namSinh(st.by, I.lunar.y), r = rel(I, x), dc = L.CHI[I.dayChi], xn = L.CHI[x], ks = kyOf(I);
       var t = top(opts.closeText || null, opts.onClose);
-      t.appendChild(btn("tz-link", "Đổi năm sinh", function () { st.by = null; store(null); draw(); }));
+      t.appendChild(btn("tz-link", "Đổi năm sinh", function () { st.by = null; st.yo = 0; store(null); draw(); }));
       box.appendChild(t);
       box.appendChild(el("h2", "tz-h", N.name + " " + st.by));
       box.appendChild(el("p", "tz-sub", "Tuổi " + xn + " (" + N.con + "), mệnh " + N.napAm));
