@@ -250,6 +250,13 @@ aside .hours li{font-size:.86rem;padding:6px 8px;gap:6px}
 .tz-ylist span{color:var(--muted)}
 .tz-ylist b{font-size:.88rem;line-height:1.3}
 .tz-ylist li.bad b{color:var(--red)}.tz-ylist li.good b{color:var(--green)}
+.tz-ylist.two{grid-template-columns:repeat(2,1fr);margin-top:8px}
+.tz-gioi{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.tz-gioi .lab{font-size:.82rem;color:var(--muted);margin-right:auto}
+.tz-gbtn{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.85rem;font-weight:600;padding:5px 14px;border-radius:999px;cursor:pointer;min-height:32px}
+.tz-gbtn.on{background:var(--ink);color:var(--paper,#fff);border-color:var(--ink)}
+.tz-gbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tz-gnote{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
 .tz-warn{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#fff4dc;border:1px solid #f0d58a}
 .tz-warn p{margin:4px 0 0;font-size:.9rem;line-height:1.45}
 /* Ngày kỵ trên tờ lịch, hướng xuất hành, hộp hướng dẫn */
