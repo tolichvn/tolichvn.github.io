@@ -184,7 +184,7 @@
         if (sheetOpen !== m) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); return; }
         var kb = vv.height < window.innerHeight - 120;
         m.classList.toggle("kb", kb);
-        m.style.top = kb ? vv.offsetTop + "px" : ""; m.style.bottom = kb ? "auto" : ""; m.style.height = kb ? vv.height + "px" : "";
+        m.style.top = kb ? vv.offsetTop + "px" : ""; m.style.bottom = kb ? "auto" : ""; m.style.height = kb ? (vv.height + 500) + "px" : ""; p.style.height = kb ? vv.height + "px" : "";
       };
       vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
     }

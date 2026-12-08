@@ -168,17 +168,18 @@ struct LichWidgetView: View {
             Text("Âm lịch " + info.amNgan + ", ngày " + info.canChiNgay).nenKhoa()
         case .accessoryCircular:
             VStack(spacing: 0) {
-                Text("ÂM").font(.system(size: 9, weight: .semibold))
-                Text("\(info.lunarDay)").font(.system(size: 22, weight: .bold, design: .serif)).minimumScaleFactor(0.6)
-                Text("Th. \(info.lunarMonth)").font(.system(size: 9))
+                Text("ÂM").font(.system(size: 10, weight: .bold))
+                Text("\(info.lunarDay)").font(.system(size: 24, weight: .heavy)).minimumScaleFactor(0.6)
+                Text("Th.\(info.lunarMonth)").font(.system(size: 10, weight: .bold))
             }
             .nenKhoa()
         case .accessoryRectangular:
-            VStack(alignment: .leading, spacing: 1) {
-                Text(info.thu + ", " + "\(info.d)/\(info.m)").font(.system(size: 14, weight: .bold))
-                Text("Âm lịch " + info.amNgan + ", " + info.canChiNgay).font(.system(size: 12))
-                Text("Giờ tốt " + info.gioTot).font(.system(size: 11)).minimumScaleFactor(0.6).lineLimit(1)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(info.thu + ", " + "\(info.d)/\(info.m)").font(.system(size: 17, weight: .heavy))
+                Text("Âm lịch " + info.amNgan).font(.system(size: 16, weight: .bold))
+                Text("Hợp " + info.hop).font(.system(size: 14, weight: .semibold))
             }
+            .lineLimit(1).minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .nenKhoa()
         case .systemMedium:

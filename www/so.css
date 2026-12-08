@@ -150,7 +150,9 @@ dialog.guide .btn.wide{min-height:46px}
 .saying.up{margin:8px 0 0;padding:0;border:0;font-size:1rem;color:var(--muted)}
 
 /* Bàn phím đang mở: khung nhập phủ kín phần màn còn thấy */
-.so-modal.kb .so-panel{height:100%;max-height:none;border-radius:0;padding-top:calc(var(--st) + 14px);padding-bottom:14px}
+/* Nền kín kéo dài xuống dưới bàn phím (bàn phím iOS mới trong suốt, không che được trang phía sau) */
+.so-modal.kb{background:var(--paper);align-items:flex-start}
+.so-modal.kb .so-panel{max-height:none;border-radius:0;padding-top:calc(var(--st) + 14px);padding-bottom:14px}
 .so-panel input:focus-visible,.so-panel select:focus-visible,.so-panel textarea:focus-visible{outline-offset:-2px}
 
 /* Dãy nút chọn một */
