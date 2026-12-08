@@ -352,7 +352,7 @@
       var msg = isNew ? "Đã thêm việc." : "Đã lưu.";
       if (String(rem) !== "-1" && /^(none|n\d*)$/.test(t.rep)) {
         var at = remAt(parse(t.d), t), dt = new Date(at);
-        msg = at > Date.now() + 3000 ? "Sẽ nhắc lúc " + ("0" + dt.getHours()).slice(-2) + ":" + ("0" + dt.getMinutes()).slice(-2) + " ngày " + dt.getDate() + "/" + (dt.getMonth() + 1) + "." : "Giờ nhắc đã qua nên không nhắc được.";
+        msg = at > Date.now() + 3000 ? "Sẽ nhắc lúc " + ("0" + dt.getHours()).slice(-2) + ":" + ("0" + dt.getMinutes()).slice(-2) + " ngày " + dt.getDate() + "/" + (dt.getMonth() + 1) + "." : (s || rem === "t" ? "Giờ nhắc đã qua nên không nhắc được." : "Chưa điền giờ nên không nhắc. Muốn nhắc thì điền giờ.");
       }
       resched(true, msg);
     }, isNew ? null : function () { D.tasks = D.tasks.filter(function (x) { return x !== t; }); save("tasks"); resched(false); toast("Đã xóa việc."); });
