@@ -148,3 +148,7 @@ dialog.guide .btn.wide{min-height:46px}
 .so-opt summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--ink);padding:2px 0}
 .so-opt .so-fields{margin-top:10px;overflow:visible}
 .saying.up{margin:8px 0 0;padding:0;border:0;font-size:1rem;color:var(--muted)}
+
+/* Bàn phím đang mở: khung nhập phủ kín phần màn còn thấy */
+.so-modal.kb .so-panel{height:100%;max-height:none;border-radius:0;padding-top:calc(var(--st) + 14px);padding-bottom:14px}
+.so-panel input:focus-visible,.so-panel select:focus-visible,.so-panel textarea:focus-visible{outline-offset:-2px}

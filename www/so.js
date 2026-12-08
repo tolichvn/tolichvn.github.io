@@ -177,6 +177,17 @@
     m.addEventListener("click", function (e) { if (e.target === m) closeSheet(); });
     m.appendChild(p); document.body.appendChild(m);
     sheetOpen = m;
+    /* Khi bàn phím hiện: khung nhập chiếm trọn phần màn còn thấy, để không có gì lấn lên thanh giờ, pin */
+    var vv = window.visualViewport;
+    if (vv) {
+      var fit = function () {
+        if (sheetOpen !== m) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); return; }
+        var kb = vv.height < window.innerHeight - 120;
+        m.classList.toggle("kb", kb);
+        m.style.top = kb ? vv.offsetTop + "px" : ""; m.style.bottom = kb ? "auto" : ""; m.style.height = kb ? vv.height + "px" : "";
+      };
+      vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
+    }
     setTimeout(function () { var f = api.focus || p.querySelector("input,textarea"); if (f && api.autofocus !== false) f.focus(); }, 60);
     return p;
   }
