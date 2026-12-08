@@ -2,6 +2,13 @@
 require 'xcodeproj'
 proj = Xcodeproj::Project.open('App.xcodeproj')
 app = proj.targets.find { |t| t.name == 'App' } or abort 'KHONG_THAY_TARGET_APP'
+# Khai báo lý do dùng kho cài đặt của máy (UserDefaults, phần Preferences dùng để giữ dữ liệu), Apple bắt buộc khi gửi duyệt
+app_grp = proj.main_group.children.find { |g| g.respond_to?(:path) && g.path == 'App' } || proj.main_group
+unless app.resources_build_phase.files.any? { |f| f.file_ref && f.file_ref.path.to_s.end_with?('PrivacyInfo.xcprivacy') }
+  app.add_resources([app_grp.new_file('PrivacyInfo.xcprivacy')])
+  proj.save
+  puts 'PRIVACY_DA_THEM'
+end
 if proj.targets.any? { |t| t.name == 'LichWidget' }
   puts 'WIDGET_DA_CO'; exit 0
 end

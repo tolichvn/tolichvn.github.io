@@ -349,7 +349,7 @@
     list.forEach(function (n) { keep[n.id] = 1; });
     return Notif.getPending().then(function (r) {
       /* Chỉ hủy những hẹn không còn dùng. Hẹn trùng số thì máy tự thay; hủy rồi hẹn lại ngay cùng số dễ bị máy xóa mất cái mới. */
-      var old = (r.notifications || []).filter(function (n) { return !keep[n.id] && n.id !== 99; });
+      var old = (r.notifications || []).filter(function (n) { return !keep[n.id]; });
       return old.length ? Notif.cancel({ notifications: old.map(function (n) { return { id: n.id }; }) }) : null;
     }).then(function () {
       if (!list.length) return 0;
@@ -362,16 +362,6 @@
         });
     }).then(function (n) { if (window.TL) window.TL.lastError = ""; return n; })
       .catch(function (e) { if (window.TL) window.TL.lastError = String((e && e.message) || e || "lỗi không rõ").slice(0, 120); return 0; });
-  }
-
-  /* Thử ngay: hẹn một thông báo sau 5 giây để biết máy có kêu không */
-  function testNotif() {
-    if (!Notif) { status("Phần thông báo chỉ chạy trong app trên điện thoại."); return; }
-    ensurePermission().then(function (ok) {
-      if (!ok) { status("Máy chưa cho Tờ Lịch gửi thông báo. Mở Cài đặt, Tờ Lịch Vạn Niên, Thông báo, rồi bật lên."); return; }
-      return Notif.schedule({ notifications: [{ id: 99, title: "Tờ Lịch Vạn Niên", body: "Thông báo chạy tốt.", sound: "default", schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] })
-        .then(function () { status("Đã hẹn. Khóa màn hình ngay, 5 giây nữa máy sẽ báo."); });
-    }).catch(function (e) { status("Không hẹn được: " + String((e && e.message) || e).slice(0, 120)); });
   }
 
   function ensurePermission() {
@@ -407,7 +397,6 @@
   function closeRemind() { $("m-remind").hidden = true; }
   $("btn-remind").addEventListener("click", openRemind);
   $("r-close").addEventListener("click", closeRemind);
-  $("r-test").addEventListener("click", testNotif);
   $("m-remind").addEventListener("click", function (e) { if (e.target === $("m-remind")) closeRemind(); });
 
   /* ---------- Khi mở lại app: cập nhật ngày nếu đã qua nửa đêm ---------- */
@@ -464,7 +453,7 @@
   }
   if (Notif) {
     Notif.createChannel({ id: CHANNEL, name: "Nhắc mùng 1, rằm", description: "Nhắc các ngày cúng: mùng 1, rằm và ngày lễ âm lịch", importance: 4, visibility: 1 }).catch(function () {});
-    Notif.createChannel({ id: "nhac-viec", name: "Nhắc việc trong sổ tay", description: "Nhắc các việc bạn ghi trong Sổ tay", importance: 4, visibility: 1 }).catch(function () {});
+    Notif.createChannel({ id: "nhac-viec", name: "Nhắc việc", description: "Nhắc các việc bạn đã hẹn giờ", importance: 4, visibility: 1 }).catch(function () {});
     Notif.addListener("localNotificationActionPerformed", function (a) {
       var x = a && a.notification && a.notification.extra;
       if (x && x.kind === "task" && x.y) { sel = { y: x.y, m: x.m, d: x.d }; show("v-today"); return; }
