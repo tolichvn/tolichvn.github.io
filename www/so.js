@@ -52,7 +52,7 @@
   function onChange(f) { listeners.push(f); }
 
   /* ---------- Việc: lặp lại theo dương hoặc âm lịch ---------- */
-  var REP = { none: "Không lặp", n5: "Mỗi 5 phút", n10: "Mỗi 10 phút", d: "Hằng ngày", w: "Hằng tuần", m: "Hằng tháng", y: "Hằng năm", lm: "Hằng tháng âm lịch", ly: "Hằng năm âm lịch" };
+  var REP = { none: "Không lặp", n5: "Mỗi 5 phút", n10: "Mỗi 10 phút", n: "Tự chọn", d: "Hằng ngày", w: "Hằng tuần", m: "Hằng tháng", y: "Hằng năm", lm: "Hằng tháng âm lịch", ly: "Hằng năm âm lịch" };
   var REM = { "-1": "Không nhắc", "0": "Đúng giờ", "10": "Trước 10 phút", "30": "Trước 30 phút", "60": "Trước 1 giờ", "t": "Tự chọn giờ", "m7": "7 giờ sáng hôm đó", "e20": "20 giờ tối hôm trước" };
   function occurs(t, o) {
     var b = parse(t.d), jb = jdOf(b), jo = jdOf(o);
@@ -114,7 +114,7 @@
         fixed.push({ t: t, schedule: { on: on, allowWhileIdle: true }, body: (when ? when + ", " : "") + (t.rep === "d" ? "hằng ngày" : "hằng tuần") + (t.note ? ". " + t.note : "") });
         return;
       }
-      var yr = t.rep === "y" || t.rep === "ly", nag = t.rep === "n5" ? 5 : t.rep === "n10" ? 10 : 0, once = t.rep === "none" || nag > 0;
+      var yr = t.rep === "y" || t.rep === "ly", nag = t.rep === "n5" ? 5 : t.rep === "n10" ? 10 : t.rep === "n" ? Math.max(1, +t.rn || 15) : 0, once = t.rep === "none" || nag > 0;
       var horizon = yr || once ? 400 : t.rep === "d" || t.rep === "w" ? 21 : 120;
       for (var i = 0, n = 0; i < horizon && n < (yr || once ? 1 : 3); i++) {
         var o = add(t0, i);
@@ -299,7 +299,7 @@
     var bd = el("button", "so-ibody"); bd.type = "button";
     bd.appendChild(el("b", null, t.t));
     var meta = [], hi = hourInfo(o, t.s);
-    if (t.rep && t.rep !== "none") meta.push(REP[t.rep].toLowerCase());
+    if (t.rep && t.rep !== "none") meta.push(t.rep === "n" ? "mỗi " + (+t.rn || 15) + " phút" : REP[t.rep].toLowerCase());
     if (full && t.note) meta.push(t.note);
     if (meta.length) bd.appendChild(el("span", null, meta.join(", ")));
     if (t.rem != null && String(t.rem) !== "-1") { var bl = el("i", "so-bell"); bl.innerHTML = SVG.bell; bl.setAttribute("aria-label", REM[t.rem]); bd.appendChild(bl); }
@@ -328,8 +328,12 @@
       f.rem.addEventListener("change", updRa); updRa();
       os.textContent = "Nhắc lại, ghi chú"; opt.appendChild(os); opt.appendChild(ob); b.appendChild(opt);
       opt.open = (t.rep && t.rep !== "none") || !!t.note;
-      f.rep = field(ob, "Nhắc lại", sel(REP, t.rep || "none", ["none", "n5", "n10", "d", "w"]));
-      ob.appendChild(el("small", "so-hint", "Mỗi 5, 10 phút: nhắc thêm tối đa 5 lần, tới khi bạn đánh dấu xong."));
+      f.rep = field(ob, "Nhắc lại", sel(REP, t.rep || "none", ["none", "n5", "n10", "n", "d", "w", "y", "ly"]));
+      f.rn = field(ob, "Nhắc lại sau mỗi (phút)", inp("number", t.rn || 15, { min: "1", max: "720", inputmode: "numeric" }));
+      var rnBox = f.rn.parentNode;
+      function updRn() { rnBox.hidden = f.rep.value !== "n"; }
+      f.rep.addEventListener("change", updRn); updRn();
+      ob.appendChild(el("small", "so-hint", "Nhắc lại theo phút: thêm tối đa 5 lần, tới khi bạn đánh dấu xong. Hằng năm âm lịch hợp cho ngày giỗ."));
       f.note = field(ob, "Ghi chú", (function () { var x = el("textarea"); x.rows = 2; x.maxLength = 300; x.value = t.note || ""; return x; })());
       return { autofocus: isNew };
     }, function () {
@@ -340,13 +344,13 @@
       if (!s && /^(0|10|30|60)$/.test(rem)) rem = "m7";
       var ra = rem === "t" ? f.ra.value : "";
       if (rem === "t" && !ra) rem = "m7";
-      Object.assign(t, { t: name, d: f.d.value || t.d, s: s, e: "", rem: rem, ra: ra, rep: f.rep.value, note: f.note.value.trim() });
+      Object.assign(t, { t: name, d: f.d.value || t.d, s: s, e: "", rem: rem, ra: ra, rep: f.rep.value, rn: f.rep.value === "n" ? Math.min(720, Math.max(1, parseInt(f.rn.value, 10) || 15)) : 0, note: f.note.value.trim() });
       if (isNew) D.tasks.push(t);
       dayO = parse(t.d); weekStart = null;
       save("tasks");
       /* Nói rõ khi nào sẽ nhắc, để người dùng biết thông báo đã được hẹn hay chưa */
       var msg = isNew ? "Đã thêm việc." : "Đã lưu.";
-      if (String(rem) !== "-1" && /^(none|n5|n10)$/.test(t.rep)) {
+      if (String(rem) !== "-1" && /^(none|n\d*)$/.test(t.rep)) {
         var at = remAt(parse(t.d), t), dt = new Date(at);
         msg = at > Date.now() + 3000 ? "Sẽ nhắc lúc " + ("0" + dt.getHours()).slice(-2) + ":" + ("0" + dt.getMinutes()).slice(-2) + " ngày " + dt.getDate() + "/" + (dt.getMonth() + 1) + "." : "Giờ nhắc đã qua nên không nhắc được.";
       }

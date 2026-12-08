@@ -425,6 +425,29 @@
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshDay(); });
 
+  /* Quay lại một bước (đóng khung đang mở, hoặc về màn trước). Trả về true nếu có gì để quay lại. */
+  function goBack() {
+    if (window.SoTay && window.SoTay.closeSheet()) return true;
+    if (window.TLWx && window.TLWx.closeDialog()) return true;
+    if (guideOpen()) { closeGuide(); return true; }
+    if (!$("m-remind").hidden) { closeRemind(); return true; }
+    if (current === "v-tuoi" && tv && tv.back()) return true;
+    if (PARENT[current]) { show(PARENT[current]); return true; }
+    if (current !== "v-today") { show("v-today"); return true; }
+    return false;
+  }
+  /* Vuốt từ mép trái sang phải để quay lại, như thói quen trên iPhone */
+  (function () {
+    var x0 = -1, y0 = 0, t0 = 0;
+    document.addEventListener("touchstart", function (e) { var t = e.touches[0]; if (e.touches.length === 1 && t.clientX <= 28) { x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); } else x0 = -1; }, { passive: true });
+    document.addEventListener("touchend", function (e) {
+      if (x0 < 0) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0);
+      x0 = -1;
+      if (dx > 70 && dy < 60 && Date.now() - t0 < 700) goBack();
+    }, { passive: true });
+  })();
+
   if (AppP) {
     AppP.addListener("backButton", function () {
       if (window.SoTay && window.SoTay.closeSheet()) return;
