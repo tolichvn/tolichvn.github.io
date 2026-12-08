@@ -329,11 +329,11 @@
       var extra = { y: o.y, m: o.m, d: o.d };
       if (p.morning) {
         var at = vnTime(o.d, o.m, o.y, 6, 30);
-        if (at > nowMs + 60000) list.push({ id: base + 1, title: "Hôm nay " + lc(name), body: "Ngày " + I.day + ". Giờ hoàng đạo: " + hrs + ".", schedule: { at: new Date(at), allowWhileIdle: true }, channelId: CHANNEL, smallIcon: "ic_stat_tolich", iconColor: "#c8202c", isExactNotification: false, extra: extra });
+        if (at > nowMs + 60000) list.push({ id: base + 1, title: "Hôm nay " + lc(name), body: "Ngày " + I.day + ". Giờ hoàng đạo: " + hrs + ".", schedule: { at: new Date(at), allowWhileIdle: true }, channelId: CHANNEL, smallIcon: "ic_stat_tolich", iconColor: "#c8202c", isExactNotification: false, sound: "default", extra: extra });
       }
       if (p.evening) {
         var pv = fromJd(start + i - 1), at2 = vnTime(pv.d, pv.m, pv.y, 19, 0);
-        if (at2 > nowMs + 60000) list.push({ id: base + 2, title: "Mai là " + lc(name), body: "Ngày mai " + o.d + "/" + o.m + ". Nhớ chuẩn bị hoa quả, hương đèn.", schedule: { at: new Date(at2), allowWhileIdle: true }, channelId: CHANNEL, smallIcon: "ic_stat_tolich", iconColor: "#c8202c", isExactNotification: false, extra: extra });
+        if (at2 > nowMs + 60000) list.push({ id: base + 2, title: "Mai là " + lc(name), body: "Ngày mai " + o.d + "/" + o.m + ". Nhớ chuẩn bị hoa quả, hương đèn.", schedule: { at: new Date(at2), allowWhileIdle: true }, channelId: CHANNEL, smallIcon: "ic_stat_tolich", iconColor: "#c8202c", isExactNotification: false, sound: "default", extra: extra });
       }
     }
     return list;
@@ -342,17 +342,36 @@
   function reschedule() {
     if (!Notif) { if (window.TL) window.TL.lastError = native ? "thiếu phần thông báo của máy" : ""; return Promise.resolve(0); }
     var p = prefs();
+    /* iPhone chỉ giữ 64 thông báo hẹn trước: việc nhắc lấy trước, phần còn lại cho mùng 1, rằm */
+    var own = window.SoTay ? window.SoTay.notifs(40) : [];
+    var days = p.morning || p.evening ? buildNotifs(p).slice(0, Math.max(0, 60 - own.length)) : [];
+    var list = own.concat(days), keep = {};
+    list.forEach(function (n) { keep[n.id] = 1; });
     return Notif.getPending().then(function (r) {
-      return r.notifications && r.notifications.length ? Notif.cancel({ notifications: r.notifications.map(function (n) { return { id: n.id }; }) }) : null;
+      /* Chỉ hủy những hẹn không còn dùng. Hẹn trùng số thì máy tự thay; hủy rồi hẹn lại ngay cùng số dễ bị máy xóa mất cái mới. */
+      var old = (r.notifications || []).filter(function (n) { return !keep[n.id] && n.id !== 99; });
+      return old.length ? Notif.cancel({ notifications: old.map(function (n) { return { id: n.id }; }) }) : null;
     }).then(function () {
-      /* iPhone chỉ giữ 64 thông báo hẹn trước: việc trong sổ tay lấy trước, phần còn lại cho mùng 1, rằm */
-      var own = window.SoTay ? window.SoTay.notifs(40) : [];
-      var days = p.morning || p.evening ? buildNotifs(p).slice(0, Math.max(0, 60 - own.length)) : [];
-      var list = own.concat(days);
       if (!list.length) return 0;
-      return Notif.schedule({ notifications: list }).then(function () { return days.length; });
+      return Notif.schedule({ notifications: list })
+        .then(function () { return new Promise(function (ok) { setTimeout(ok, 500); }); })
+        .then(function () { return Notif.getPending(); })
+        .then(function (r) {
+          if (!(r.notifications || []).length) throw new Error("máy không giữ lịch hẹn nào");
+          return days.length;
+        });
     }).then(function (n) { if (window.TL) window.TL.lastError = ""; return n; })
       .catch(function (e) { if (window.TL) window.TL.lastError = String((e && e.message) || e || "lỗi không rõ").slice(0, 120); return 0; });
+  }
+
+  /* Thử ngay: hẹn một thông báo sau 5 giây để biết máy có kêu không */
+  function testNotif() {
+    if (!Notif) { status("Phần thông báo chỉ chạy trong app trên điện thoại."); return; }
+    ensurePermission().then(function (ok) {
+      if (!ok) { status("Máy chưa cho Tờ Lịch gửi thông báo. Mở Cài đặt, Tờ Lịch Vạn Niên, Thông báo, rồi bật lên."); return; }
+      return Notif.schedule({ notifications: [{ id: 99, title: "Tờ Lịch Vạn Niên", body: "Thông báo chạy tốt.", sound: "default", schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] })
+        .then(function () { status("Đã hẹn. Khóa màn hình ngay, 5 giây nữa máy sẽ báo."); });
+    }).catch(function (e) { status("Không hẹn được: " + String((e && e.message) || e).slice(0, 120)); });
   }
 
   function ensurePermission() {
@@ -388,6 +407,7 @@
   function closeRemind() { $("m-remind").hidden = true; }
   $("btn-remind").addEventListener("click", openRemind);
   $("r-close").addEventListener("click", closeRemind);
+  $("r-test").addEventListener("click", testNotif);
   $("m-remind").addEventListener("click", function (e) { if (e.target === $("m-remind")) closeRemind(); });
 
   /* ---------- Khi mở lại app: cập nhật ngày nếu đã qua nửa đêm ---------- */

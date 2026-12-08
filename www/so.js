@@ -123,7 +123,7 @@
     });
     dated.sort(function (a, b) { return a.at - b.at; });
     var out = [], id = 100000;
-    function common(t) { return { id: id++, title: t.t, channelId: "nhac-viec", smallIcon: "ic_stat_tolich", iconColor: "#c8202c" }; }
+    function common(t) { return { id: id++, title: t.t, channelId: "nhac-viec", smallIcon: "ic_stat_tolich", iconColor: "#c8202c", sound: "default" }; }
     fixed.forEach(function (x) { if (out.length < cap) out.push(Object.assign(common(x.t), { body: x.body, schedule: x.schedule, extra: { kind: "task" } })); });
     yearly.concat(dated).forEach(function (x) {
       if (out.length >= cap) return;
