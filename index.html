@@ -95,6 +95,6 @@
 <script src="assets/lunar.js?v=6a2a2379"></script>
 <script src="assets/app.js?v=c0eaac35"></script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-share]");if(!b)return;var u=location.href.split("#")[0],t=document.title.split(" | ")[0];if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}var o=b.textContent;function ok(){b.textContent="Đã chép đường dẫn, dán vào Zalo để gửi";setTimeout(function(){b.textContent=o},2200)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+"\n"+u).then(ok,function(){})}});</script>
-<script src="assets/plus.js?v=7fc0c598"></script>
+<script src="assets/plus.js?v=8c79a73d"></script>
 </body>
 </html>
