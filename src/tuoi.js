@@ -340,8 +340,15 @@
       var bar = el("div", "tz-date"), I = L.dayInfo(st.cur.d, st.cur.m, st.cur.y);
       bar.appendChild(btn("tz-arrow", "‹", function () { st.cur = shift(st.cur, -1); draw(); }));
       var mid = el("div", "tz-dmid");
-      mid.appendChild(el("b", null, (same(st.cur, st.today) ? "Hôm nay, " : "") + L.WD[I.dow].toLowerCase() + " " + st.cur.d + "/" + st.cur.m));
+      mid.appendChild(el("b", null, (same(st.cur, st.today) ? "Hôm nay, " : "") + L.WD[I.dow].toLowerCase() + " " + st.cur.d + "/" + st.cur.m + (st.cur.y !== st.today.y ? "/" + st.cur.y : "")));
       mid.appendChild(el("span", null, "Âm lịch " + I.lunar.d + "/" + I.lunar.m + ", ngày " + I.day));
+      /* Bấm vào ngày để mở bảng chọn ngày của máy, khỏi phải bấm mũi tên từng ngày */
+      var pk = el("input", "tz-pick"); pk.type = "date"; pk.min = "1920-01-01"; pk.max = "2099-12-31"; pk.setAttribute("aria-label", "Chọn ngày");
+      pk.value = st.cur.y + "-" + ("0" + st.cur.m).slice(-2) + "-" + ("0" + st.cur.d).slice(-2);
+      pk.addEventListener("change", function () { var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(pk.value); if (!p || +p[1] < 1920 || +p[1] > 2099) return; st.cur = { d: +p[3], m: +p[2], y: +p[1] }; draw(); });
+      pk.addEventListener("click", function () { try { if (pk.showPicker) pk.showPicker(); } catch (e) {} });
+      mid.appendChild(el("span", "tz-dhint", same(st.cur, st.today) ? "Bấm để chọn ngày khác" : "Bấm để đổi ngày"));
+      mid.appendChild(pk);
       bar.appendChild(mid);
       bar.appendChild(btn("tz-arrow", "›", function () { st.cur = shift(st.cur, 1); draw(); }));
       bar.firstChild.setAttribute("aria-label", "Ngày trước"); bar.lastChild.setAttribute("aria-label", "Ngày sau");
