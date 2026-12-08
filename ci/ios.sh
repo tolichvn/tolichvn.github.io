@@ -9,6 +9,7 @@ xcodebuild -version; node -v
 npm ci || exit 1
 npx cap sync ios || exit 1
 cd ios/App
+(ruby -e 'require "xcodeproj"' 2>/dev/null || sudo gem install xcodeproj --no-document) && ruby ../../ci/add_widget.rb || exit 1
 xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
   -destination 'generic/platform=iOS Simulator' -derivedDataPath ../../dd \
   CODE_SIGNING_ALLOWED=NO build 2>&1 | tail -60

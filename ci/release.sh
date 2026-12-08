@@ -14,6 +14,7 @@ printf '%s' "$ASC_KEY_P8" > "$KEY"; chmod 600 "$KEY"
 npm ci
 npx cap sync ios
 cd ios/App
+(ruby -e 'require "xcodeproj"' 2>/dev/null || sudo gem install xcodeproj --no-document) && ruby ../../ci/add_widget.rb || exit 1
 AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
 xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos \
   -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \

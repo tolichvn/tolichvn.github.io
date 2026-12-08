@@ -1,0 +1,36 @@
+# Thêm phần widget (LichWidget) vào dự án Xcode. Chạy sau "cap sync", trong thư mục ios/App.
+require 'xcodeproj'
+proj = Xcodeproj::Project.open('App.xcodeproj')
+app = proj.targets.find { |t| t.name == 'App' } or abort 'KHONG_THAY_TARGET_APP'
+if proj.targets.any? { |t| t.name == 'LichWidget' }
+  puts 'WIDGET_DA_CO'; exit 0
+end
+w = proj.new_target(:app_extension, 'LichWidget', :ios, '16.0')
+grp = proj.main_group.new_group('LichWidget', '../LichWidget')
+%w[LichWidget.swift LunarData.swift].each { |f| w.add_file_references([grp.new_file(f)]) }
+grp.new_file('Info.plist')
+app_ver = app.build_configurations.first.build_settings['MARKETING_VERSION'] || '1.0'
+w.build_configurations.each do |c|
+  s = c.build_settings
+  s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.tolichvannien.app.widget'
+  s['PRODUCT_NAME'] = '$(TARGET_NAME)'
+  s['INFOPLIST_FILE'] = '../LichWidget/Info.plist'
+  s['GENERATE_INFOPLIST_FILE'] = 'NO'
+  s['SWIFT_VERSION'] = '5.0'
+  s['MARKETING_VERSION'] = app_ver
+  s['CURRENT_PROJECT_VERSION'] = '1'
+  s['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+  s['TARGETED_DEVICE_FAMILY'] = '1'
+  s['CODE_SIGN_STYLE'] = 'Automatic'
+  s['SKIP_INSTALL'] = 'YES'
+  s['APPLICATION_EXTENSION_API_ONLY'] = 'YES'
+  s['LD_RUNPATH_SEARCH_PATHS'] = ['$(inherited)', '@executable_path/Frameworks', '@executable_path/../../Frameworks']
+  s['DEVELOPMENT_TEAM'] = ENV['APPLE_TEAM_ID'] if ENV['APPLE_TEAM_ID']
+end
+app.add_dependency(w)
+embed = app.new_copy_files_build_phase('Embed Foundation Extensions')
+embed.symbol_dst_subfolder_spec = :plug_ins
+bf = embed.add_file_reference(w.product_reference)
+bf.settings = { 'ATTRIBUTES' => ['RemoveHeadersOnCopy'] }
+proj.save
+puts 'WIDGET_DA_THEM'
