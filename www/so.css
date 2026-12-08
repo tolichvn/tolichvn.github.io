@@ -152,3 +152,8 @@ dialog.guide .btn.wide{min-height:46px}
 /* Bàn phím đang mở: khung nhập phủ kín phần màn còn thấy */
 .so-modal.kb .so-panel{height:100%;max-height:none;border-radius:0;padding-top:calc(var(--st) + 14px);padding-bottom:14px}
 .so-panel input:focus-visible,.so-panel select:focus-visible,.so-panel textarea:focus-visible{outline-offset:-2px}
+
+/* Dãy nút chọn một */
+.so-chips{display:flex;flex-wrap:wrap;gap:8px}
+.so-chip{min-height:40px;padding:8px 14px;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;font:inherit;font-size:.92rem;font-weight:600;color:var(--text);cursor:pointer}
+.so-chip.on{background:var(--text);border-color:var(--text);color:var(--paper)}

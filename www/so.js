@@ -193,11 +193,22 @@
   }
   function closeSheet() { if (sheetOpen) { sheetOpen.remove(); sheetOpen = null; } }
   function field(parent, label, input, hint) {
-    var l = el("label", "so-field"); l.appendChild(el("span", null, label)); l.appendChild(input);
+    var l = el(input.classList.contains("so-chips") ? "div" : "label", "so-field"); l.appendChild(el("span", null, label)); l.appendChild(input);
     if (hint) l.appendChild(hint); parent.appendChild(l); return input;
   }
   function inp(type, val, attrs) { var i = el("input"); i.type = type; if (val != null) i.value = val; for (var k in attrs || {}) i.setAttribute(k, attrs[k]); return i; }
-  function sel(map, val, keys) { var s = el("select"); (keys ? keys.concat(keys.indexOf(val) < 0 ? [val] : []) : Object.keys(map)).forEach(function (k) { var o = el("option", null, map[k]); o.value = k; s.appendChild(o); }); s.value = val; return s; }
+  /* Dãy nút chọn một (thay cho ô xổ xuống: bảng chọn của iPhone đè lên các ô khác) */
+  function sel(map, val, keys) {
+    var box = el("div", "so-chips"), cur = val; box.setAttribute("role", "radiogroup");
+    function paint() { [].forEach.call(box.children, function (b) { var on = b.getAttribute("data-v") === cur; b.setAttribute("aria-checked", on ? "true" : "false"); b.classList.toggle("on", on); }); }
+    (keys ? keys.concat(keys.indexOf(val) < 0 ? [val] : []) : Object.keys(map)).forEach(function (k) {
+      var b = el("button", "so-chip", map[k]); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("data-v", k);
+      b.addEventListener("click", function () { if (cur === k) return; cur = k; paint(); box.dispatchEvent(new Event("change", { bubbles: true })); });
+      box.appendChild(b);
+    });
+    Object.defineProperty(box, "value", { get: function () { return cur; }, set: function (v) { cur = String(v); paint(); } });
+    paint(); return box;
+  }
   /* ---------- Giao diện Sổ tay ---------- */
   var root = null, tab = store("tl_sotab") || "day", dayO = todayO(), weekStart = null;
   var TABS = [["day", "Lịch việc"], ["note", "Ghi chú"]];
