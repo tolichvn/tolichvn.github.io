@@ -6,6 +6,8 @@ if proj.targets.any? { |t| t.name == 'LichWidget' }
   puts 'WIDGET_DA_CO'; exit 0
 end
 w = proj.new_target(:app_extension, 'LichWidget', :ios, '16.0')
+# Bỏ Foundation.framework mà công cụ tự thêm (đường dẫn tới bộ SDK cũ, không cần vì Swift tự liên kết)
+w.frameworks_build_phase.files.to_a.each { |bf| ref = bf.file_ref; w.frameworks_build_phase.remove_build_file(bf); ref.remove_from_project if ref }
 grp = proj.main_group.new_group('LichWidget', '../LichWidget')
 %w[LichWidget.swift LunarData.swift].each { |f| w.add_file_references([grp.new_file(f)]) }
 grp.new_file('Info.plist')
