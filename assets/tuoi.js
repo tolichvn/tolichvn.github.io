@@ -311,6 +311,16 @@
     for (var i = 1; i <= 150 && out.length < n; i++) { d = shift(s, i); if (judge(d, x, v).lv === 2) out.push(d); }
     return out;
   }
+  /* Ngày đẹp sắp tới cho tuổi x: mỗi ngày kèm những việc được chấm Tốt. Tính từ hôm nay, tối đa `span` ngày, lấy `n` ngày đầu. */
+  function upcoming(from, x, n, span) {
+    var out = [], d, vs;
+    for (var i = 0; i < span && out.length < n; i++) {
+      d = shift(from, i);
+      vs = VIEC.filter(function (v) { return judge(d, x, v).lv === 2; });
+      if (vs.length) out.push({ d: d, viec: vs, today: i === 0 });
+    }
+    return out;
+  }
   function dayLabel(s) { var I = L.dayInfo(s.d, s.m, s.y); return WDS[I.dow] + " " + s.d + "/" + s.m + " (âm " + I.lunar.d + "/" + I.lunar.m + ")"; }
   function lunarText(s) { var I = L.dayInfo(s.d, s.m, s.y), Lu = I.lunar; return "ngày " + Lu.d + " tháng " + L.LM[Lu.m] + (Lu.leap ? " nhuận" : "") + " năm " + I.year; }
   /* Hạn của năm (Kim lâu, Hoang ốc, Tam tai) cho tuổi mụ trong năm âm của ngày đang xem */
@@ -438,6 +448,21 @@
         li.appendChild(b); ul.appendChild(li);
       });
       box.appendChild(ul);
+      var up = upcoming(st.today, x, 4, 45);
+      if (up.length) {
+        box.appendChild(el("h3", "tz-h3", "Ngày đẹp sắp tới cho tuổi " + xn));
+        var ru = el("ul", "tz-list");
+        up.forEach(function (u) {
+          var li = el("li"), b = btn("tz-row", null, function () { st.cur = u.d; st.v = u.viec.length === 1 ? u.viec[0] : null; draw(); try { box.scrollIntoView({ block: "start" }); } catch (e) {} });
+          var nm = el("span", "tz-name", (u.today ? "Hôm nay, " : "") + dayLabel(u.d));
+          var sub = el("span", null, u.viec.length === VIEC.length ? "Tốt cho mọi việc ở trên" : "Tốt cho " + u.viec.map(function (v) { return v.low; }).join(", "));
+          sub.style.cssText = "display:block;font-weight:400;font-size:.95rem;color:var(--muted);margin-top:2px";
+          nm.appendChild(sub);
+          b.appendChild(nm);
+          li.appendChild(b); ru.appendChild(li);
+        });
+        box.appendChild(ru);
+      }
       box.appendChild(el("p", "tz-note", "Theo lịch dân gian: 12 Trực, ngày hoàng đạo, ngày kỵ (Tam nương, Nguyệt kỵ, Dương công, Thụ tử, Sát chủ) và tuổi xung hợp. Chỉ để tham khảo."));
     }
 
@@ -503,7 +528,7 @@
     };
   }
 
-  root.TuoiView = { mount: mount, VIEC: VIEC, judge: judge };
+  root.TuoiView = { mount: mount, VIEC: VIEC, judge: judge, upcoming: upcoming };
 
   /* Trang web xem-theo-tuoi.html: tự gắn vào #tuoi-app, đọc ngày từ ?d=YYYY-M-D */
   if (typeof document !== "undefined") {
