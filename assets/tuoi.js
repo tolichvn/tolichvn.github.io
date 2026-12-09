@@ -455,7 +455,7 @@
         up.forEach(function (u) {
           var li = el("li"), b = btn("tz-row", null, function () { st.cur = u.d; st.v = u.viec.length === 1 ? u.viec[0] : null; draw(); try { box.scrollIntoView({ block: "start" }); } catch (e) {} });
           var nm = el("span", "tz-name", (u.today ? "Hôm nay, " : "") + dayLabel(u.d));
-          var sub = el("span", null, u.viec.length === VIEC.length ? "Tốt cho mọi việc ở trên" : "Tốt cho " + u.viec.map(function (v) { return v.low; }).join(", "));
+          var sub = el("span", null, "Tốt cho " + u.viec.map(function (v) { return v.low; }).join(", "));
           sub.style.cssText = "display:block;font-weight:400;font-size:.95rem;color:var(--muted);margin-top:2px";
           nm.appendChild(sub);
           b.appendChild(nm);
