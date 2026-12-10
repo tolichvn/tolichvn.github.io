@@ -1,0 +1,13 @@
+2026-12-10 01:51:24.214 Df App[14479:b60f] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-10 01:51:24.769 Df App[14479:b603] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-10 01:51:26.225 Df App[14479:b603] [com.apple.BoardServices:XPCErrors] [C:3] Alloc com.apple.inputservice.input-ui-host
+2026-12-10 01:51:26.227 Df App[14479:b603] [com.apple.xpc:connection] [0x1097512c0] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-10 01:51:26.784 Df App[14479:b612] [com.apple.xpc:connection] [0x1097535c0] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-10 01:51:27.542 Df App[14479:b603] [com.apple.xpc:connection] [0x109571b80] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-10 01:51:27.596 Df App[14479:b647] [com.apple.AppSSO:SOClient] configurationWithCompletion: success = YES, error = (null)
+2026-12-10 01:51:28.073 E  App[14479:b603] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2026-12-10 01:51:30.062 E  App[14479:b647] [com.apple.TextInputUI:CandidateGeneration] Attempted to update accumulator from source type: 0, after completion has already been called for token:[7AC40F12]. This is an error and will be ignored.
+2026-12-10 01:51:32.840 Df App[14479:b603] [com.apple.xpc:connection] [0x1096e8140] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-10 01:51:32.864 E  App[14479:b66d] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[14504] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-10 01:51:33.095 E  App[14479:b66d] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[14504] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-10 01:51:33.095 E  App[14479:b66d] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[14504] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
