@@ -11,6 +11,16 @@
   function dowOf(o) { return (jdOf(o) + 1) % 7; }
   function lunarOf(o) { return L.solar2lunar(o.d, o.m, o.y); }
   function toast(t) { if (window.SoTay) window.SoTay.toast(t); }
+  /* Plugin vị trí của máy (chỉ có khi chạy trong app iPhone) */
+  var GEO;
+  function nativeGeo() {
+    if (GEO !== undefined) return GEO;
+    var Cap = window.Capacitor; GEO = null;
+    if (Cap && Cap.isNativePlatform && Cap.isNativePlatform() && Cap.registerPlugin && (!Cap.isPluginAvailable || Cap.isPluginAvailable("Geolocation"))) {
+      try { GEO = Cap.registerPlugin("Geolocation"); } catch (e) { GEO = null; }
+    }
+    return GEO;
+  }
   var NOW = nowVN(), TODAY = { y: NOW.y, m: NOW.m, d: NOW.d }, sel = { y: TODAY.y, m: TODAY.m, d: TODAY.d };
   function isToday(o) { return o.y === TODAY.y && o.m === TODAY.m && o.d === TODAY.d; }
   /* ---------- thời tiết và tranh ---------- */
@@ -92,15 +102,30 @@
     }
     function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
     function geo() {
-      if (!navigator.geolocation) { toast("Máy không cho lấy vị trí, bạn chọn tỉnh nhé"); return; }
-      var b = $("[data-geo]", dlg); b.textContent = "Đang lấy vị trí…";
-      navigator.geolocation.getCurrentPosition(function (p) {
+      var b = $("[data-geo]", dlg), G = nativeGeo();
+      function ok(p) {
         b.textContent = "Dùng vị trí của tôi"; close();
         var la = +p.coords.latitude.toFixed(2), lo = +p.coords.longitude.toFixed(2), best = null, bd = 1e9;
         /* Gọi tên theo tỉnh gần nhất (trong khoảng ~150 km), xa hơn thì ghi "Nơi bạn ở" */
         PROV.forEach(function (v) { var d = (v[1] - la) * (v[1] - la) + (v[2] - lo) * (v[2] - lo); if (d < bd) { bd = d; best = v[0]; } });
         setPlace({ lat: la, lon: lo, name: bd < 1.9 ? best : "Nơi bạn ở" });
-      }, function () { b.textContent = "Dùng vị trí của tôi"; toast("Chưa có quyền vị trí, bạn chọn tỉnh nhé"); }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 3600000 });
+      }
+      function fail() { b.textContent = "Dùng vị trí của tôi"; toast("Chưa có quyền vị trí, bạn chọn tỉnh nhé"); }
+      var opt = { enableHighAccuracy: false, timeout: 9000, maximumAge: 3600000 };
+      if (G) {
+        /* Trong app: hỏi quyền bằng hộp của iPhone (có tên app), không dùng hộp của trình duyệt ghi "localhost" */
+        b.textContent = "Đang lấy vị trí…";
+        G.checkPermissions().then(function (s) {
+          return s && s.location === "granted" ? s : G.requestPermissions({ permissions: ["location"] });
+        }).then(function (s) {
+          if (!s || s.location !== "granted") throw new Error("denied");
+          return G.getCurrentPosition(opt);
+        }).then(ok, fail);
+        return;
+      }
+      if (!navigator.geolocation) { toast("Máy không cho lấy vị trí, bạn chọn tỉnh nhé"); return; }
+      b.textContent = "Đang lấy vị trí…";
+      navigator.geolocation.getCurrentPosition(ok, fail, opt);
     }
     $("[data-clear-wrap]", dlg).hidden = !PLACE;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
