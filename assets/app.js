@@ -60,7 +60,7 @@
     var K = L.ngayKy(Lu.d, Lu.m, I.dayChi); txt($("[data-f=kyday]", root), K.length ? "Ngày " + K.map(function (k) { return k.name; }).join(", ") : "");
     var H = L.huong(I.dayCan); txt($("[data-f=hx]", root), "Hướng xuất hành theo lịch truyền thống: " + H.hy + " (hướng vui), " + H.tai + " (hướng tài lộc).");
     var go = $("[data-f=tuoi-link]", root); if (go) go.setAttribute("href", "xem-theo-tuoi.html?d=" + s.y + "-" + s.m + "-" + s.d);
-    var dl = $("[data-f=day-link]", root); if (dl) { var dj = L.jdFromDate(s.d, s.m, s.y); dl.setAttribute("href", dj >= L.jdFromDate(1, 12, 2026) && dj <= L.jdFromDate(28, 2, 2027) ? "ngay-" + s.d + "-thang-" + s.m + "-nam-" + s.y + ".html" : "lich-am-thang-" + s.m + "-" + s.y + ".html"); }
+    var dl = $("[data-f=day-link]", root); if (dl) { var dj = L.jdFromDate(s.d, s.m, s.y); dl.setAttribute("href", dj >= L.jdFromDate(1, 12, 2026) && dj <= L.jdFromDate(31, 12, 2027) ? "ngay-" + s.d + "-thang-" + s.m + "-nam-" + s.y + ".html" : "lich-am-thang-" + s.m + "-" + s.y + ".html"); }
     txt($("[data-f=say]", root), "“" + SAYINGS[I.jd % SAYINGS.length] + "”");
     return I;
   }
