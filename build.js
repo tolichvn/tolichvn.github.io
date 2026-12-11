@@ -147,7 +147,7 @@ function sheetHtml(s) {
 <a class="btn solid tuoi-go" data-f="tuoi-link" href="xem-theo-tuoi.html">Xem theo tuổi của bạn</a>
 <a class="guide-link day-link" data-f="day-link" href="${hasDayPage(s.d, s.m, s.y) ? dayFile(s.d, s.m, s.y) : monthSlug(s.m, s.y)}">Xem chi tiết ngày này</a>
 <p class="saying" data-f="say"></p>
-<details class="more"><summary>Xem can chi, tiết khí</summary><ul class="ccl"><li>Ngày <b data-f="cday">${I.day}</b></li><li>Tháng <b data-f="cmonth">${I.month}</b></li><li>Năm <b data-f="cyear">${I.year}</b></li><li>Tiết <b data-f="term">${I.term}</b></li><li>Thần <b data-f="god">${G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)")}</b></li></ul></details>
+<details class="more"><summary>Xem can chi, giờ hoàng đạo, hướng xuất hành</summary><ul class="ccl"><li>Ngày <b data-f="cday">${I.day}</b></li><li>Tháng <b data-f="cmonth">${I.month}</b></li><li>Năm <b data-f="cyear">${I.year}</b></li><li>Tiết <b data-f="term">${I.term}</b></li><li>Thần <b data-f="god">${G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)")}</b></li></ul><p class="hd-sub">Sáu giờ hoàng đạo</p><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx"></p></details>
 <button class="guide-link" type="button" data-guide-open>Hướng dẫn cách xem lịch</button>
 </div></article>`;
 }
@@ -218,12 +218,11 @@ ${sheetHtml(BUILD)}
 <section class="card" id="mytasks"><h2>Việc của bạn <span data-tasks-day>hôm nay</span></h2><p class="sub">Ghi giỗ, sinh nhật, việc cần nhớ. Chỉ lưu trên máy bạn. Bấm "Thêm vào lịch điện thoại" để điện thoại nhắc lúc 7 giờ sáng.</p>
 <form class="task-form"><input type="text" data-text maxlength="120" placeholder="Ví dụ: giỗ ông nội" aria-label="Việc cần ghi"><select data-rep aria-label="Lặp lại"><option value="none">Một lần</option><option value="ly">Hằng năm theo âm</option><option value="lm">Hằng tháng theo âm</option><option value="sy">Hằng năm theo dương</option></select><button class="btn solid" type="submit">Ghi việc</button></form>
 <ul class="task-list" data-task-list></ul></section>
-<section class="card"><h2>Giờ tốt <span data-sel-label>hôm nay</span></h2><p class="sub">Sáu giờ hoàng đạo theo lịch truyền thống.</p><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx"></p></section>
 <section class="card" id="truc"><h2>Hôm nay hợp làm gì?</h2><p class="sub">Theo <span data-f="truc">Trực</span> trong lịch truyền thống, chỉ để tham khảo.</p><div class="do"><div class="good"><h3>Hợp làm</h3><div class="chips" data-f="good"></div></div><div class="bad"><h3>Nên tránh</h3><div class="chips" data-f="bad"></div></div></div></section>
 ${guideHtml(faq)}
 </div>
 <aside class="stack">
-<section class="card" id="upcoming"><h2>Sắp tới</h2><ul class="up-list" data-up-list></ul></section>
+<section class="card" id="upcoming"><h2>Sắp tới</h2><ul class="up-list short" data-up-list></ul><button type="button" class="btn ghost up-more" data-up-more hidden>Xem thêm</button></section>
 <section class="card"><h2>Đếm ngược Tết 2027</h2><p class="sub">Mùng 1 Tết Đinh Mùi: ${fmt(TET27)}.</p>${countHtml(true)}<p style="margin:10px 0 0"><a class="btn" href="dem-nguoc-tet-2027.html">Xem lịch Tết chi tiết</a></p></section>
 <section class="card"><div class="mhead"><h2>Tháng ${BUILD.m}/${BUILD.y}</h2><a href="${monthSlug(BUILD.m, BUILD.y)}">Xem cả tháng</a></div>${monthGrid(BUILD.m, BUILD.y)}</section>
 

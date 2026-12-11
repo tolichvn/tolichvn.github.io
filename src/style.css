@@ -366,3 +366,8 @@ select.prov{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1px s
 @media (min-width:901px){.day-tools,#mytasks{display:none}}
 .app-line a.app-store{display:inline-block;margin:4px 0 0 4px;padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
 .app-line a.app-store:hover,.app-line a.app-store:focus-visible{background:#15306f}
+.up-list.short li:nth-child(n+5){display:none}
+.up-more{margin-top:8px;width:100%}
+.hd-sub{margin:12px 0 6px;font-size:.92rem;color:var(--muted)}
+.more .chips{justify-content:center}
+.more .hx{margin:10px 0 0;font-size:.92rem}
