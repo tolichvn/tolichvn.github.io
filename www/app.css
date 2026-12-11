@@ -147,7 +147,7 @@ main{padding:14px 14px calc(var(--tabs) + var(--sb) + 18px);max-width:640px;marg
 .tbl td:last-child{font-weight:600;text-align:right;white-space:nowrap;padding-left:10px}
 
 /* Thanh chuyển mục */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(2,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--sb)}
 .tabs button{height:var(--tabs);border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.74rem;font-weight:600;color:var(--muted);cursor:pointer}
 .tabs svg{width:24px;height:24px;fill:currentColor}
 .tabs button[aria-current=page]{color:var(--red)}
@@ -267,3 +267,16 @@ html.lg-text .daynav .btn{padding:7px 10px;font-size:.82rem}
 .tz-dmid .tz-dhint{color:var(--ink);font-weight:600;text-decoration:underline;margin-top:2px}
 .tz-pick{display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font:inherit;color:var(--text)}
 .tz-dmid:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+/* Văn khấn */
+.vk-go{display:flex;width:100%;margin-top:12px;padding:10px 14px;font-size:.95rem;border-color:var(--red);color:var(--red)}
+.vk-list{list-style:none;margin:6px 0 0;padding:0}
+.vk-list li+li{border-top:1px solid var(--line)}
+.vk-row{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 2px;font:inherit;color:var(--text);cursor:pointer}
+.vk-row b{display:block;font-size:1rem}
+.vk-row .meta{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
+.vk-row:active{background:var(--paper-2,#f3f1e8)}
+.vk-tuoi{display:flex;width:100%;margin-top:10px}
+#vk-one .tz-copy{display:flex;width:100%;margin-top:12px}
+#vk-one .tz-h3{margin:18px 0 8px;font-size:1rem;font-weight:700}
+#vk-box .card+.card{margin-top:12px}
+.vk-intro{margin:0 4px 12px;font-size:.9rem;color:var(--muted)}

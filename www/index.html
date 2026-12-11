@@ -44,6 +44,7 @@
             <li class="q-gio"><span class="lab">Giờ tốt</span><b id="s-gio"></b></li>
           </ul>
         </div>
+        <button class="btn vk-go" id="go-vk" type="button" hidden></button>
         <button class="btn solid tuoi-go" id="go-tuoi" type="button">Xem theo tuổi của bạn</button>
         <button class="guide-link" type="button" id="go-detail">Chi tiết ngày này</button>
       </div>
@@ -163,6 +164,12 @@
   </section>
   <!-- Sổ tay -->
   <section class="view" id="v-so" aria-label="Sổ tay"><div id="so-box"></div></section>
+  <!-- Văn khấn -->
+  <section class="view" id="v-vk" aria-label="Văn khấn"><div id="vk-box"></div></section>
+  <section class="view" id="v-vk1" aria-label="Bài khấn">
+    <div class="sub-top"><button class="tz-back" type="button" data-back="v-vk">‹ Văn khấn</button></div>
+    <section class="card" id="vk-one"></section>
+  </section>
   <section class="view" id="v-tuoi" aria-label="Xem theo tuổi">
     <section class="card" id="tuoi-box"></section>
   </section>
@@ -175,6 +182,9 @@
   <button type="button" data-v="v-month">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 10h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 16h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4Z"/></svg>
     <span>Lịch</span></button>
+  <button type="button" data-v="v-vk">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h2v9H7Zm4-1h2v10h-2Zm4 1h2v9h-2ZM4 13h16a1 1 0 0 1 1 1 7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7 1 1 0 0 1 1-1Z"/></svg>
+    <span>Văn khấn</span></button>
 </nav>
 
 <!-- Hướng dẫn cách xem lịch -->
@@ -205,6 +215,7 @@
 <script src="keep.js"></script>
 <script src="lunar.js"></script>
 <script src="tuoi.js"></script>
+<script src="vankhan.js"></script>
 <script src="so.js"></script>
 <script src="wx.js"></script>
 <script src="main.js"></script>

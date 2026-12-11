@@ -77,6 +77,8 @@
     txt($("truc-title"), "Trực " + L.TRUC[I.truc]);
     chips($("truc-good"), TRUC_DO[I.truc]);
     chips($("truc-bad"), TRUC_AVOID[I.truc]);
+    var vkb = $("go-vk"), vk = window.VanKhan && window.VanKhan.forDay(sel);
+    vkb.hidden = !vk; if (vk) txt(vkb, vk.label);
     renderNext();
     renderSoToday(isToday);
     try { document.dispatchEvent(new CustomEvent("tl:day", { detail: { y: sel.y, m: sel.m, d: sel.d } })); } catch (e) {}
@@ -274,9 +276,9 @@
   }
 
   /* ---------- Chuyển mục ---------- */
-  var TITLES = { "v-today": "Hôm nay", "v-month": "Lịch tháng", "v-conv": "Đổi ngày", "v-tet": "Đếm ngược Tết", "v-tuoi": "Xem theo tuổi", "v-so": "Sổ tay", "v-detail": "Chi tiết ngày" };
+  var TITLES = { "v-today": "Hôm nay", "v-month": "Lịch tháng", "v-conv": "Đổi ngày", "v-tet": "Đếm ngược Tết", "v-tuoi": "Xem theo tuổi", "v-so": "Sổ tay", "v-detail": "Chi tiết ngày", "v-vk": "Văn khấn", "v-vk1": "Văn khấn" };
   /* Màn phụ thuộc mục nào ở thanh dưới */
-  var PARENT = { "v-detail": "v-today", "v-tuoi": "v-today", "v-tet": "v-today", "v-conv": "v-month" };
+  var PARENT = { "v-detail": "v-today", "v-tuoi": "v-today", "v-tet": "v-today", "v-conv": "v-month", "v-vk1": "v-vk" };
   var current = "v-today";
   function show(id) {
     current = id;
@@ -286,6 +288,7 @@
     if (id === "v-today") renderToday(); else txt($("title"), id === "v-detail" ? "Ngày " + sel.d + "/" + sel.m + "/" + sel.y : TITLES[id]);
     if (id === "v-month") renderMonth();
     if (id === "v-so" && window.SoTay) window.SoTay.render();
+    if (id === "v-vk" && window.VanKhan) window.VanKhan.renderList($("vk-box"), today, openVk);
     window.scrollTo(0, 0);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.addEventListener("click", function () { show(b.dataset.v); }); });
@@ -306,6 +309,16 @@
   function setFont(on) { document.documentElement.classList.toggle("lg-text", on); $("btn-font").setAttribute("aria-pressed", on ? "true" : "false"); store("tl_lgtext", on); }
   setFont(!!store("tl_lgtext"));
   $("btn-font").addEventListener("click", function () { setFont(!document.documentElement.classList.contains("lg-text")); });
+
+  /* ---------- Văn khấn (mục riêng ở thanh dưới) ---------- */
+  function openVk(id, date) {
+    var name = window.VanKhan.renderOne($("vk-one"), id, date, today, function () { $("go-tuoi").click(); });
+    show("v-vk1");
+    if (name) txt($("title"), name);
+  }
+  $("go-vk").addEventListener("click", function () {
+    var v = window.VanKhan && window.VanKhan.forDay(sel); if (v) openVk(v.id, v.date);
+  });
 
   /* ---------- Xem theo tuổi (màn riêng) ---------- */
   var tv = null;
