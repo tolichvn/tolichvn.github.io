@@ -33,21 +33,19 @@
           "lines": [
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
-            "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy Quan Đương niên Hành khiển Thái tuế chí đức Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng chư vị Đại vương.",
-            "Con kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Tài thần, Định phúc Táo quân cùng chư vị Tôn thần.",
-            "Con kính lạy các vị Thần linh cai quản trong khu vực này.",
-            "Tín chủ con là: [họ tên], ngụ tại: [địa chỉ].",
-            "Hôm nay là {ngay}, ngày lành tháng tốt, tín chủ con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, đốt nén tâm hương dâng lên trước án.",
-            "Nhân ngày khai trương [tên cửa hàng, công ty] tại [địa chỉ], chúng con kính cáo chư vị Tôn thần được biết.",
-            "Cúi xin các ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ cho việc buôn bán được hanh thông, khách hàng đông đúc, tài lộc dồi dào, mọi sự như ý.",
-            "Tín chủ con lại kính mời các vị Tiền chủ, Hậu chủ ngụ tại nơi đây cùng về hưởng lễ, phù hộ cho chúng con làm ăn thuận lợi.",
+            "Con kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Tài thần, Định phúc Táo quân, chư vị Tôn thần.",
+            "Con kính lạy các Thần linh cai quản trong khu vực này.",
+            "Tín chủ (chúng) con là: [họ tên].",
+            "Hôm nay là {ngay}, tín chủ con thành tâm sắm lễ, quả cau lá trầu, hương đăng hoa quả, thắp nén tâm hương dâng lên trước án, lòng thành tâu rằng: tín chủ con xây cất (hoặc thuê được) một [cửa hàng, văn phòng, nhà xưởng] tại: [địa chỉ].",
+            "Nay chúng con muốn khai trương khởi đầu việc kinh doanh (hoặc sản xuất) phục vụ nhân sinh. Do đó chúng con chọn được ngày lành tháng tốt, sắm sanh lễ vật, cáo yết Tôn thần, dâng cúng Bách linh, cúi xin soi xét.",
+            "Chúng con kính mời quan Đương niên, quan Đương cảnh, quan Thần linh Thổ địa, Định phúc Táo quân, các ngài Địa chúa Long mạch cùng tất cả các Thần linh cai quản khu vực này.",
+            "Tín chủ chúng con lại xin phổ cáo với các vị Tiền chủ, Hậu chủ cùng chư vị Hương linh, y thảo phụ mộc ngụ trong khu vực này, xin mời các vị tới đây thụ hưởng lễ vật, phù trì tín chủ làm ăn buôn bán gặp nhiều may mắn, trăm sự thuận lợi.",
             "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
             "Nam mô A Di Đà Phật! (3 lần)"
           ]
         }
-      ]
+      ],
+      "src": "sach"
     },
     {
       "id": "xuat-hanh",
@@ -77,9 +75,9 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng các vị Thần linh cai quản trong nhà.",
+            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.",
             "Con kính lạy các cụ Tổ tiên nội ngoại họ [họ] cùng hương linh gia tiên.",
-            "Tín chủ con là: [họ tên], ngụ tại: [địa chỉ].",
+            "Tín chủ (chúng) con là: [họ tên], ngụ tại: [địa chỉ].",
             "Hôm nay là {ngay}, tín chủ con thành tâm sắm lễ, hương hoa, trà quả, thắp nén tâm hương dâng lên trước án.",
             "Con sắp lên đường đi [nơi đến] để [học tập, làm ăn, công tác], kính cáo chư vị Tôn thần và Tổ tiên được biết.",
             "Cúi xin các ngài và Tổ tiên phù hộ cho con thượng lộ bình an, đi đến nơi về đến chốn, mọi việc hanh thông, cầu được ước thấy.",
@@ -118,7 +116,7 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân.",
+            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.",
             "Con kính lạy các cụ Tổ tiên nội ngoại họ [họ], các vị Tiên linh cùng hương linh gia tiên.",
             "Tín chủ con là: [họ tên người chủ hôn], ngụ tại: [địa chỉ].",
             "Hôm nay là {ngay}, ngày lành tháng tốt, nhân lễ [ăn hỏi, thành hôn] của con (cháu) chúng con là [tên] kết duyên cùng [tên], gia đình chúng con thành tâm sắm lễ trầu cau, hương hoa, trà quả, dâng lên trước án.",
@@ -162,19 +160,20 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy Quan Đương niên Hành khiển Thái tuế chí đức Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân, Long mạch Tôn thần.",
-            "Con kính lạy các ngài Ngũ phương, Ngũ thổ, Phúc đức chính thần cùng các vị Thần linh cai quản khu đất này.",
-            "Tín chủ con là: [họ tên], ngụ tại: [địa chỉ].",
-            "Hôm nay là {ngay}, ngày lành tháng tốt, tín chủ con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, đốt nén tâm hương dâng lên trước án.",
-            "Tín chủ con khởi công động thổ xây dựng [nhà ở, công trình] tại [địa chỉ khu đất], kính cáo chư vị Tôn thần, xin cho phép được động thổ.",
-            "Cúi xin các ngài chứng giám lòng thành, phù hộ cho việc xây dựng thuận buồm xuôi gió, thợ thuyền bình an, công trình vững bền, gia đạo hưng long.",
-            "Tín chủ con lại kính mời các vị Tiền chủ, Hậu chủ, các vong linh y thảo phụ mộc trong khu đất này cùng về hưởng lễ, chứng giám và phù hộ cho chúng con.",
+            "Con kính lạy Quan Đương niên.",
+            "Con kính lạy các Tôn thần bản xứ.",
+            "Tín chủ (chúng) con là: [họ tên].",
+            "Ngụ tại: [địa chỉ].",
+            "Hôm nay là {ngay}, tín chủ con thành tâm sắm lễ, quả cau lá trầu, hương hoa trà quả, thắp nén tâm hương dâng lên trước án, có lời thưa rằng: Hôm nay tín chủ con khởi tạo ngôi đương cơ trụ trạch để làm nơi cư ngụ cho gia đình con cháu. Nay chọn được ngày lành tháng tốt, kính cáo chư vị linh thần, cúi mong soi xét và cho phép được động thổ.",
+            "Tín chủ con lòng thành, lễ vật dâng lên trước án, thành tâm kính mời: ngài Kim niên Đương cai Thái tuế chí đức Tôn thần, ngài Bản cảnh Thành hoàng chư vị Đại vương, ngài Bản xứ Thần linh Thổ địa, ngài Định phúc Táo quân, các ngài Địa chúa Long mạch Tôn thần và tất cả các vị Thần linh cai quản trong khu vực này.",
+            "Cúi xin các Ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, độ cho chúng con được vạn sự tốt lành, công việc hanh thông, chủ thợ được bình an, ngày tháng hưởng phần lợi lạc, âm phù dương trợ, sở cầu như ý, sở nguyện tòng tâm.",
+            "Tín chủ lại xin phổ cáo với các vị Tiền chủ, Hậu chủ và các vị Hương linh, cô hồn y thảo phụ mộc phảng phất quanh khu vực này, xin mời các vị tới đây thụ hưởng lễ vật, phù trì tín chủ cũng như chủ thợ đôi bên, khiến cho an lạc, công việc chóng thành, muôn sự như ý.",
             "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
             "Nam mô A Di Đà Phật! (3 lần)"
           ]
         }
-      ]
+      ],
+      "src": "sach"
     },
     {
       "id": "nhap-trach",
@@ -205,12 +204,13 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, Long mạch Tôn thần và các vị Thần linh cai quản trong khu vực này.",
-            "Tín chủ con là: [họ tên], sinh năm [năm sinh].",
-            "Hôm nay là {ngay}, ngày lành tháng tốt, gia đình chúng con dọn về ở tại [địa chỉ nhà mới].",
-            "Chúng con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, đốt nén tâm hương dâng lên trước án, kính cáo chư vị Tôn thần.",
-            "Cúi xin các ngài cho phép gia đình chúng con được nhập trạch, cư ngụ lâu dài nơi đây; phù hộ cho cả nhà mạnh khỏe, bình an, công việc hanh thông, gia đạo hưng thịnh.",
+            "Con kính lạy các ngài Thần linh bản xứ cai quản trong khu vực này.",
+            "Tín chủ (chúng) con là: [họ tên].",
+            "Hôm nay là {ngay}, tín chủ con thành tâm sắm lễ, quả cau lá trầu, hương hoa trà quả, thắp nén tâm hương dâng lên trước án. Trước bản tọa chư vị Tôn thần, tín chủ con kính cẩn tâu trình:",
+            "Các vị Thần linh, thông minh chính trực, giữ ngôi tam thai, nắm quyền tạo hóa, thể đức hiếu sinh, phù hộ dân lành, bảo vệ sinh linh, nêu cao chính đạo.",
+            "Nay gia đình chúng con hoàn tất tân gia, chọn được ngày lành dọn đến cư ngụ, kê giường nhóm lửa, kính lễ khánh hạ. Cầu xin chư vị minh Thần cho chúng con được nhập vào nhà mới tại: [địa chỉ nhà mới] và lập bát nhang thờ chư vị Tôn thần. Chúng con xin phép chư vị Tôn thần cho rước vong linh gia tiên chúng con về ở nơi này để thờ phụng.",
+            "Chúng con cầu xin chư vị minh Thần gia ân tác phúc, độ cho gia quyến chúng con an ninh, khang thái, làm ăn tiến tới, tài lộc dồi dào, vạn sự như ý, vạn điều tốt lành.",
+            "Tín chủ lại mời các vong linh Tiền chủ, Hậu chủ ở trong nhà này, đất này xin cùng về đây chiêm ngưỡng Tôn thần, thụ hưởng lễ vật, phù hộ cho tín chủ con sức khỏe dồi dào, an khang, thịnh vượng.",
             "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
             "Nam mô A Di Đà Phật! (3 lần)"
           ]
@@ -219,16 +219,17 @@
           "t": "Bài 2: Khấn gia tiên",
           "lines": [
             "Nam mô A Di Đà Phật! (3 lần)",
-            "Con kính lạy các cụ Tổ tiên nội ngoại họ [họ] cùng hương linh gia tiên.",
-            "Tín chủ con là: [họ tên].",
-            "Hôm nay là {ngay}, gia đình con dọn về nhà mới tại [địa chỉ nhà mới], thành tâm sắm lễ, hương hoa, trà quả, kính dâng trước án.",
-            "Kính mời các cụ Tổ tiên về ngự nơi nhà mới, chứng giám lòng thành của con cháu.",
-            "Cúi xin Tổ tiên phù hộ cho con cháu bình an, mạnh khỏe, làm ăn thuận lợi, gia đình hòa thuận.",
-            "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin chứng giám.",
+            "Kính lạy Tổ tiên nội ngoại họ [họ].",
+            "Hôm nay là {ngay}.",
+            "Gia đình chúng con mới dọn đến đây là: [địa chỉ nhà mới].",
+            "Chúng con thành tâm sắm lễ, quả cau lá trầu, hương hoa trà quả, thắp nén tâm hương dâng lên trước ban thờ các cụ nội ngoại gia tiên. Nhờ hồng phúc tổ tiên, ông bà cha mẹ, chúng con đã tạo lập được ngôi nhà mới. Nhân chọn được ngày lành tháng tốt, thiết lập án thờ, kê giường nhóm lửa, kính lễ khánh hạ.",
+            "Cúi xin các cụ, ông bà cùng chư vị Hương linh nội ngoại họ [họ] thương xót con cháu, chứng giám lòng thành, giáng phó linh sàng thụ hưởng lễ vật, phù hộ độ trì cho chúng con lộc tài vượng tiến, gia đạo hưng long, cháu con được bình an mạnh khỏe.",
+            "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
             "Nam mô A Di Đà Phật! (3 lần)"
           ]
         }
-      ]
+      ],
+      "src": "sach"
     },
     {
       "id": "mua-xe",
@@ -256,9 +257,9 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân.",
+            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.",
             "Con kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Tài thần cùng các vị Thần linh cai quản đường sá trong khu vực này.",
-            "Tín chủ con là: [họ tên], ngụ tại: [địa chỉ].",
+            "Tín chủ (chúng) con là: [họ tên], ngụ tại: [địa chỉ].",
             "Hôm nay là {ngay}, ngày lành tháng tốt, tín chủ con vừa sắm được chiếc xe [loại xe], biển số [biển số], thành tâm sửa biện hương hoa, lễ vật, trà quả, dâng lên trước án.",
             "Cúi xin các ngài chứng giám lòng thành, phù hộ cho tín chủ con lái xe an toàn, thượng lộ bình an, đi đến nơi về đến chốn, xe cộ bền tốt, công việc hanh thông.",
             "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
@@ -513,7 +514,7 @@
       });
       var cb = btn("btn tz-copy", "Chép bài khấn", function () { copyText(all.join("\n\n"), cb); });
       box.appendChild(cb);
-      box.appendChild(el("p", "tz-note", "Bài khấn soạn theo lối văn khấn cổ truyền. Điền họ tên, địa chỉ vào chỗ trong ngoặc vuông. Nếu in ra giấy thì sau khi khấn đem hóa cùng vàng mã. Mỗi vùng, mỗi nhà có thể khấn khác đôi chút, quan trọng nhất là lòng thành."));
+      box.appendChild(el("p", "tz-note", (v.src ? "Bài khấn chép theo sách Văn khấn cổ truyền Việt Nam (NXB Văn hóa Thông tin)." : "Bài khấn soạn theo lối văn khấn cổ truyền.") + " Điền họ tên, địa chỉ vào chỗ trong ngoặc vuông. Nếu in ra giấy thì sau khi khấn đem hóa cùng vàng mã. Mỗi vùng, mỗi nhà có thể khấn khác đôi chút, quan trọng nhất là lòng thành."));
     }
 
     function draw() {
