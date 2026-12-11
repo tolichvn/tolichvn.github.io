@@ -118,7 +118,7 @@ ${body}
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-share]");if(!b)return;var u=location.href.split("#")[0],t=document.title.split(" | ")[0];if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}var o=b.textContent;function ok(){b.textContent="Đã chép đường dẫn, dán vào Zalo để gửi";setTimeout(function(){b.textContent=o},2200)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+"\\n"+u).then(ok,function(){})}});</script>${extraJs ? `\n<script src="${v(extraJs)}"></script>` : ""}
 </body>
 </html>`;
-  fs.writeFileSync(path.join(OUT, file), html);
+  fs.writeFileSync(path.join(OUT, file), html.replace(/href="index\.html/g, 'href="/'));
   return { file, url };
 }
 
@@ -229,7 +229,7 @@ ${guideHtml(faq)}
 
 ${shopHtml()}
 </aside></div>`;
-  pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch âm hôm nay – Âm lịch, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: "", body, extraJs: "plus.js", schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "vi" }] }));
+  pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch vạn niên – Lịch âm hôm nay, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Lịch vạn niên, xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: "", body, extraJs: "plus.js", schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "vi" }] }));
 }
 
 /* ---------- Xem theo tuổi ---------- */
@@ -360,14 +360,7 @@ ${faqHtml(faq)}
 ${shopHtml("tet")}
 ${appCta}
 </aside></div>`;
-  pages.push(page({ file: "dem-nguoc-tet-2027.html", nav: "dem-nguoc-tet-2027.html", title: "Còn bao nhiêu ngày nữa đến Tết 2027? Đếm ngược Tết Đinh Mùi | Tờ Lịch", desc: `Đếm ngược Tết Đinh Mùi 2027 từng giây. Mùng 1 Tết là ${fmt(TET27)}; giao thừa đêm ${GIAO.d}/${GIAO.m}/2027. Xem đủ các mốc ngày Tết.`, h1: "Đếm ngược Tết 2027", lead: `Tết Đinh Mùi rơi vào ${fmt(TET27)}. Đồng hồ dưới đây chạy theo giờ Việt Nam.`, crumbs: [["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]], body, schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "Event", name: "Tết Nguyên đán Đinh Mùi 2027",
-    description: `Mùng 1 Tết Nguyên đán năm Đinh Mùi rơi vào ${fmt(TET27)}; giao thừa đêm ${GIAO.d}/${GIAO.m}/2027. Tết cổ truyền của người Việt, kéo dài từ mùng 1 đến mùng 3 tháng Giêng âm lịch.`,
-    startDate: TET_ISO, endDate: "2027-02-08T23:59:00+07:00",
-    eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: { "@type": "Place", name: "Việt Nam", address: { "@type": "PostalAddress", addressCountry: "VN" } },
-    image: [`${BASE}/${ART}tet-2027.webp`, `${BASE}/${ART}og.jpg`],
-    organizer: { "@type": "Organization", name: "Tờ Lịch Vạn Niên", url: BASE + "/" },
-    offers: { "@type": "Offer", price: "0", priceCurrency: "VND", availability: "https://schema.org/InStock", url: `${BASE}/dem-nguoc-tet-2027.html`, validFrom: "2026-12-01T00:00:00+07:00" } }] }));
+  pages.push(page({ file: "dem-nguoc-tet-2027.html", nav: "dem-nguoc-tet-2027.html", title: "Còn bao nhiêu ngày nữa đến Tết 2027? Đếm ngược Tết Đinh Mùi | Tờ Lịch", desc: `Đếm ngược Tết Đinh Mùi 2027 từng giây. Mùng 1 Tết là ${fmt(TET27)}; giao thừa đêm ${GIAO.d}/${GIAO.m}/2027. Xem đủ các mốc ngày Tết.`, h1: "Đếm ngược Tết 2027", lead: `Tết Đinh Mùi rơi vào ${fmt(TET27)}. Đồng hồ dưới đây chạy theo giờ Việt Nam.`, crumbs: [["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"]], body, schema: [faqSchema(faq)] }));
 }
 
 /* ---------- Lịch âm theo tháng ---------- */

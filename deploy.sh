@@ -4,7 +4,7 @@ set -e
 MSG="${1:-Cập nhật web}"
 cd /home/claude/tolich-web && BASE=https://tolichvannien.com node build.js
 cd /home/claude/tolichvn.github.io
-find . -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md ! -name .nojekyll -exec rm -rf {} +
+find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name .nojekyll -exec rm -rf {} +
 cp -r /home/claude/tolich-web/dist/. .
 echo "tolichvannien.com" > CNAME
 # Bản dùng thử của app (không cho Google lập chỉ mục)

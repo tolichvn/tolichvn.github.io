@@ -1,0 +1,44 @@
+name: Trang chủ đổi sang ngày mới
+
+# Mỗi ngày lúc 0 giờ 7 phút giờ Việt Nam (17:07 giờ UTC hôm trước),
+# dựng sẵn tờ lịch hôm nay trong index.html để Google đọc thấy đúng ngày.
+on:
+  schedule:
+    - cron: "7 17 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/home-today.js"
+      - ".github/workflows/home-today.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: home-today
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cập nhật tờ lịch trang chủ
+        run: node .github/home-today.js
+      - name: Lưu và đẩy lên
+        run: |
+          if git diff --quiet; then
+            echo "Không có gì thay đổi"
+            exit 0
+          fi
+          git config user.name "tolichvn"
+          git config user.email "tolichvn@users.noreply.github.com"
+          git add index.html sitemap.xml
+          git commit -m "Trang chủ: tờ lịch ngày $(TZ=Asia/Ho_Chi_Minh date +%d/%m/%Y)"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin main && exit 0
+            sleep 5
+          done
+          exit 1
