@@ -1,0 +1,96 @@
+Xcode 26.3
+Build version 17C529
+
+added 105 packages, and audited 106 packages in 7s
+
+11 packages are looking for funding
+  run `npm fund` for details
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+✔ Copying web assets from www to ios/App/App/public in 65.70ms
+✔ Creating capacitor.config.json in ios/App/App in 1.55ms
+✔ copy ios in 97.16ms
+✔ Updating iOS plugins in 2.48ms
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 4 Capacitor plugins for ios:
+       @capacitor/app@9.0.2
+       @capacitor/geolocation@9.0.0
+       @capacitor/local-notifications@9.0.0
+       @capacitor/preferences@9.0.2
+✔ update ios in 184.97ms
+[info] Sync finished in 0.477s
+PRIVACY_DA_THEM
+WIDGET_DA_THEM
+2026-12-11 09:21:17.216 xcodebuild[1968:9056] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ValidateEmbeddedBinary /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/PlugIns/LichWidget.appex (in target 'App' from project 'App')
+    cd /Users/runner/work/tolichvn.github.io/tolichvn.github.io/ios/App
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/PlugIns/LichWidget.appex -info-plist-path /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/Info.plist
+
+GenerateDSYMFile /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/BuildProductsPath/Release-iphoneos/App.app.dSYM /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/App (in target 'App' from project 'App')
+    cd /Users/runner/work/tolichvn.github.io/tolichvn.github.io/ios/App
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/App -o /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/BuildProductsPath/Release-iphoneos/App.app.dSYM
+
+AppIntentsSSUTraining (in target 'App' from project 'App')
+    cd /Users/runner/work/tolichvn.github.io/tolichvn.github.io/ios/App
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/App.build/Release-iphoneos/App.build/ssu --bundle-id com.tolichvannien.app --product-path /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/Metadata.appintents --deployment-postprocessing --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/App.build/Release-iphoneos/App.build/App.DependencyMetadataFileList --archive-ssu-assets
+2026-12-11 09:23:26.374 appintentsnltrainingprocessor[6042:21007] Parsing options for appintentsnltrainingprocessor
+2026-12-11 09:23:26.375 appintentsnltrainingprocessor[6042:21007] No AppShortcuts found - Skipping.
+
+Strip /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/App (in target 'App' from project 'App')
+    cd /Users/runner/work/tolichvn.github.io/tolichvn.github.io/ios/App
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -D /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app/App
+
+SetOwnerAndGroup runner:staff /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/tolichvn.github.io/tolichvn.github.io/ios/App
+    /usr/sbin/chown -RH runner:staff /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app
+
+SetMode u+w,go-w,a+rX /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/tolichvn.github.io/tolichvn.github.io/ios/App
+    /bin/chmod -RH u+w,go-w,a+rX /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app
+
+RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/tolichvn.github.io/tolichvn.github.io/ios/App
+    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app
+
+Validate /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/tolichvn.github.io/tolichvn.github.io/ios/App
+    builtin-validationUtility /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/tolichvn.github.io/tolichvn.github.io/ios/App
+    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/App-amwhibcsjmemvvbqsefiohaacpro/Build/Intermediates.noindex/ArchiveIntermediates/App/InstallationBuildProductsLocation/Applications/App.app
+
+** ARCHIVE SUCCEEDED **
+
+2026-12-11 09:23:30.784 xcodebuild[6232:21464] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/App_2026-12-11_09-23-30.778.xcdistributionlogs".
+2026-12-11 09:23:48.693 xcodebuild[6232:21464] Starting upload
+2026-12-11 09:23:49.207 xcodebuild[6232:21515] Progress 0%: Making copy of ‘App.ipa’…
+2026-12-11 09:23:49.208 xcodebuild[6232:21515] Progress 0%: Making copy of ‘App.ipa’…
+2026-12-11 09:23:49.210 xcodebuild[6232:22435] Progress 0%: Preparing to upload ‘App.ipa’…
+2026-12-11 09:23:49.259 xcodebuild[6232:22435] Progress 0%: Analyzing package…
+2026-12-11 09:24:00.944 xcodebuild[6232:21518] Progress 0%: Sending analysis to App Store Connect…
+2026-12-11 09:24:01.806 xcodebuild[6232:21518] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-11 09:24:13.958 xcodebuild[6232:21466] Progress 0%: Sending SPI analysis to App Store Connect…
+2026-12-11 09:24:14.548 xcodebuild[6232:21466] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-11 09:24:28.490 xcodebuild[6232:21466] Progress 0%: Requesting upload instructions from App Store Connect…
+2026-12-11 09:24:28.991 xcodebuild[6232:21466] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-11 09:24:29.005 xcodebuild[6232:21466] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-11 09:24:29.006 xcodebuild[6232:21466] Progress 0%: Uploading to App Store Connect…
+2026-12-11 09:24:29.167 xcodebuild[6232:21466] Progress 53%: Uploading to App Store Connect…
+2026-12-11 09:24:29.169 xcodebuild[6232:21466] Progress 53%: Uploading to App Store Connect…
+2026-12-11 09:24:29.657 xcodebuild[6232:21466] Progress 53%: Completing upload…
+2026-12-11 09:24:31.291 xcodebuild[6232:21466] Progress 53%: Waiting for package to begin processing…
+2026-12-11 09:24:31.531 xcodebuild[6232:21466] Progress 53%: Uploaded package is processing.
+2026-12-11 09:24:31.538 xcodebuild[6232:21466] Progress 53%: Upload succeeded.
+warning: exportArchive App Store Connect Warning. SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
+
+Uploaded App
+** EXPORT SUCCEEDED **
+
+UPLOAD_DONE build=16
