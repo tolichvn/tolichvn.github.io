@@ -51,6 +51,7 @@ main{padding:14px 14px calc(var(--tabs) + var(--sb) + 18px);max-width:640px;marg
 .my{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--day)}
 .big{font-family:var(--display);font-weight:700;font-size:7.4rem;line-height:.98;color:var(--day);font-variant-numeric:lining-nums}
 .wd{font-family:var(--display);font-weight:700;font-size:1.7rem;color:var(--day);line-height:1.2}
+.clock{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--day);line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums lining-nums}
 .fest{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font-weight:600;font-size:.82rem;padding:3px 10px;border-radius:4px}
 .lunar{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding-top:12px;border-top:2px solid var(--day);text-align:left}
 .lunar>div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-right:12px;min-width:0}

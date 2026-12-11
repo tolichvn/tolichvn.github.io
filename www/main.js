@@ -69,6 +69,7 @@
 
     var isToday = same(sel, today);
     $("go-today").hidden = isToday;
+    clock();
     txt($("title"), isToday ? "Hôm nay" : sel.d + "/" + sel.m + "/" + sel.y);
 
     chips($("hd-chips"), L.goodHours(I.dayChi).map(function (h) { return L.hourName(I.dayCan, h) + " (" + L.hourRange(h).replace(/:00/g, "h") + ")"; }));
@@ -256,6 +257,12 @@
     var tl = $("tet-line-t"); tl.innerHTML = "";
     if (left > 0) { tl.appendChild(document.createTextNode("Còn ")); var lb = document.createElement("b"); lb.textContent = left; tl.appendChild(lb); tl.appendChild(document.createTextNode(" ngày nữa là " + ten)); }
     else tl.textContent = "Hôm nay là mùng 1 " + ten;
+  }
+  /* Đồng hồ trên tờ lịch: chỉ hiện khi đang xem tờ hôm nay */
+  function clock() {
+    var el = $("s-clock"); if (!el) return;
+    var on = same(sel, today); el.hidden = !on;
+    if (on) { var n = nowVN(), t = two(n.h) + ":" + two(n.mi); if (el.textContent !== t) el.textContent = t; }
   }
   function tick() {
     if (!tet) return;
@@ -474,6 +481,7 @@
   setBell();
   tick();
   setInterval(tick, 1000);
+  setInterval(clock, 1000);
   setInterval(refreshDay, 60000);
   reschedule();
 })();
