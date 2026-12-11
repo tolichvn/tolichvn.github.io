@@ -364,3 +364,5 @@ select.prov{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1px s
 @media (prefers-reduced-motion:reduce){.tl-toast,.art-box::after{transition:none}}
 /* Máy tính: bỏ nút gửi ảnh và ô ghi việc cho thoáng, chỉ giữ trên điện thoại */
 @media (min-width:901px){.day-tools,#mytasks{display:none}}
+.app-line a.app-store{display:inline-block;margin:4px 0 0 4px;padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.app-line a.app-store:hover,.app-line a.app-store:focus-visible{background:#15306f}
