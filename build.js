@@ -550,14 +550,16 @@ const gioNw = hs => hs.map(h => `<span class="nw">${gioNgan(h)}</span>`).join(",
 ${vanKhan("vk-tao", [
   "Nam mô A Di Đà Phật! (3 lần)",
   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
-  "Con kính lạy Đông trù Tư mệnh Táo phủ Thần quân.",
-  "Tín chủ con là: [họ tên], cùng toàn thể gia đình, ngụ tại: [địa chỉ].",
-  "Hôm nay là ngày 23 tháng Chạp năm Bính Ngọ, tín chủ con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, đốt nén tâm hương dâng lên trước án, kính tiễn Táo quân về chầu Ngọc Hoàng Thượng đế.",
-  "Trong năm qua, gia đình con có điều gì sơ suất, lỗi lầm, cúi xin Tôn thần lượng thứ, tâu với Thiên đình những điều tốt đẹp.",
-  "Cúi xin Tôn thần phù hộ cho cả nhà năm mới được bình an, mạnh khỏe, công việc hanh thông, gia đạo hưng long, vạn sự như ý.",
-  "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin chứng giám.",
+  "Con kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.",
+  "Tín chủ (chúng) con là: [họ tên].",
+  "Ngụ tại: [địa chỉ].",
+  "Hôm nay, ngày 23 tháng Chạp năm Bính Ngọ, tín chủ chúng con thành tâm sắm sửa hương hoa phẩm luật, xiêm hài áo mũ, kính dâng Tôn thần. Thắp nén tâm hương, tín chủ con thành tâm kính bái.",
+  "Chúng con kính mời ngài Đông trù Tư mệnh Táo phủ Thần quân hiển linh trước án, thụ hưởng lễ vật.",
+  "Cúi xin Tôn thần gia ân xá tội cho mọi lỗi lầm trong năm qua gia chủ chúng con sai phạm.",
+  "Xin Tôn thần ban phước lộc, phù hộ toàn gia chúng con, trai gái, già trẻ sức khỏe dồi dào, an khang thịnh vượng, vạn sự tốt lành.",
+  "Chúng con lễ bạc tâm thành, kính lễ cầu xin, mong Tôn thần phù hộ độ trì.",
   "Nam mô A Di Đà Phật! (3 lần)"])}
-<p class="note">Bài khấn soạn theo lối văn khấn cổ truyền, chỉ để tham khảo. Mỗi vùng, mỗi nhà có cách khấn riêng, quan trọng là lòng thành.</p>
+<p class="note">Bài khấn chép theo sách Văn khấn cổ truyền Việt Nam (NXB Văn hóa Thông tin). Mỗi vùng, mỗi nhà có cách khấn riêng, quan trọng là lòng thành.</p>
 </section>
 ${faqHtml(faq)}
 </div>${tetAside(file)}</div>${copyJs}`;
@@ -705,14 +707,17 @@ ${faqHtml(faq)}
 <h2>Văn khấn lễ Phật đầu năm</h2>
 ${vanKhan("vk-chua", [
   "Nam mô A Di Đà Phật! (3 lần)",
-  "Con kính lạy Đức Phật Thích Ca Mâu Ni, Đức Phật A Di Đà, chư Phật mười phương, chư vị Bồ Tát, chư vị Hiền Thánh Tăng.",
-  "Con kính lạy Đức Hộ pháp, chư vị Thiên Long Bát Bộ, Đức Ông, Đức Thánh Hiền cùng chư vị Thần linh cai quản trong chùa.",
-  "Đệ tử con là: [họ tên], ngụ tại: [địa chỉ].",
-  "Hôm nay là ngày [ngày] tháng Giêng năm Đinh Mùi, nhân dịp đầu xuân năm mới, con thành tâm đến chùa [tên chùa], kính dâng lễ mọn, hương hoa, phẩm vật lên trước Tam bảo.",
-  "Cúi xin chư Phật, chư Bồ Tát từ bi chứng giám, gia hộ cho con và gia đình năm mới thân tâm an lạc, mạnh khỏe, bình an, công việc hanh thông, mọi điều tốt lành.",
-  "Con xin nguyện sống thiện lành, làm nhiều điều tốt, giữ lòng hướng thiện.",
+  "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+  "Hôm nay là ngày [ngày] tháng Giêng năm Đinh Mùi.",
+  "Tín chủ con là: [họ tên]. Ngụ tại: [địa chỉ].",
+  "Cùng toàn thể gia đình thành tâm trước Đại hùng Bảo điện, nơi chùa [tên chùa].",
+  "Đức Phật Thích Ca, đức Phật Di Đà, mười phương chư Phật, vô thượng Phật pháp, Quan Âm Đại sỹ, cùng Hiền Thánh tăng.",
+  "Đệ tử lâu đời lâu kiếp, nghiệp chướng nặng nề. Nay đến trước Phật đài, thành tâm sám hối. Thề tránh điều dữ, nguyện làm việc lành. Ngửa trông ơn Phật, Quán Âm Đại sỹ, chư Thánh Hiền tăng, Thiên Long Bát Bộ, Hộ pháp Thiên thần, từ bi gia hộ.",
+  "Cúi xin các vị phù hộ cho chúng con và cả gia đình tâm không phiền não, thân không bệnh tật, hàng ngày an vui làm việc theo pháp Phật nhiệm màu, để cho vận đáo hanh thông, muôn thuở nhuần ơn Phật pháp.",
+  "Đặng xin cứu độ cho các bậc tôn trưởng cha mẹ, anh em, thân bằng quyến thuộc, cùng cả chúng sinh đều thành Phật đạo.",
+  "Chúng con lễ bạc tâm thành, cúi xin được phù hộ độ trì.",
   "Nam mô A Di Đà Phật! (3 lần)"])}
-<p class="note">Bài khấn soạn theo lối văn khấn cổ truyền, chỉ để tham khảo. Đến chùa, lòng thành quan trọng hơn câu chữ.</p>
+<p class="note">Bài khấn chép theo sách Văn khấn cổ truyền Việt Nam (NXB Văn hóa Thông tin). Đến chùa, lòng thành quan trọng hơn câu chữ.</p>
 </section>
 ${faqHtml(faq)}
 </div>${tetAside(file)}</div>${copyJs}`;
