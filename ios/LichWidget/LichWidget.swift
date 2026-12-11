@@ -16,6 +16,10 @@ struct DayInfo {
     var leap = false
     var canChiNgay = "", canChiNam = ""
     var hop = "", ky = "", gioTot = ""
+    // Ngày giao thừa (ngày cuối tháng Chạp): đầu và cuối ngày, để đếm ngược tới 0 giờ mùng 1 Tết
+    var eveStart: Date? = nil, eveEnd: Date? = nil
+
+    var isTet: Bool { lunarMonth == 1 && !leap && lunarDay >= 1 && lunarDay <= 3 }
 
     var amNgan: String { lunarDay > 0 ? "\(lunarDay)/\(lunarMonth)" + (leap ? " nhuận" : "") : "" }
     var amDai: String {
@@ -49,6 +53,15 @@ private func gioTotGon(_ dayChi: Int) -> String {
     return runs.map { "\(($0.0 * 2 + 23) % 24)h–\(($0.1 * 2 + 1) % 24)h" }.joined(separator: ", ")
 }
 
+private func lunarOf(_ jd: Int) -> (day: Int, month: Int, leap: Bool, year: Int)? {
+    var found: (Int, Int, Int, Int)? = nil
+    for row in lunarMonths {
+        if row.0 <= jd { found = row } else { break }
+    }
+    if let r = found, jd - r.0 < 31 { return (jd - r.0 + 1, r.1, r.2 == 1, r.3) }
+    return nil
+}
+
 func dayInfo(for date: Date) -> DayInfo {
     let c = Calendar.current.dateComponents([.day, .month, .year], from: date)
     var info = DayInfo()
@@ -64,16 +77,17 @@ func dayInfo(for date: Date) -> DayInfo {
     info.hop = hop.map { CHI[$0] }.joined(separator: ", ")
     info.ky = [(dayChi + 6) % 12, (19 - dayChi) % 12].map { CHI[$0] }.joined(separator: ", ")
     info.gioTot = gioTotGon(dayChi)
-    var found: (Int, Int, Int, Int)? = nil
-    for row in lunarMonths {
-        if row.0 <= jd { found = row } else { break }
+    if let r = lunarOf(jd) {
+        info.lunarDay = r.day
+        info.lunarMonth = r.month
+        info.leap = r.leap
+        info.lunarYear = r.year
+        info.canChiNam = CAN[(r.year + 6) % 10] + " " + CHI[(r.year + 8) % 12]
     }
-    if let r = found, jd - r.0 < 31 {
-        info.lunarDay = jd - r.0 + 1
-        info.lunarMonth = r.1
-        info.leap = r.2 == 1
-        info.lunarYear = r.3
-        info.canChiNam = CAN[(r.3 + 6) % 10] + " " + CHI[(r.3 + 8) % 12]
+    if let n = lunarOf(jd + 1), n.day == 1, n.month == 1, !n.leap {
+        let start = Calendar.current.startOfDay(for: date)
+        info.eveStart = start
+        info.eveEnd = Calendar.current.date(byAdding: .day, value: 1, to: start)
     }
     return info
 }
@@ -137,7 +151,15 @@ struct ToLich: View {
             Rectangle().fill(ink).frame(height: 1.5).padding(.vertical, 5)
             Text(info.amDai).font(.system(size: 12, weight: .semibold)).foregroundColor(textColor)
                 .minimumScaleFactor(0.7).lineLimit(1)
-            Text("Năm " + info.canChiNam).font(.system(size: 11)).foregroundColor(muted).lineLimit(1)
+            if let s = info.eveStart, let e = info.eveEnd {
+                (Text("Giao thừa ") + Text(timerInterval: s...e, countsDown: true))
+                    .font(.system(size: 11, weight: .bold)).foregroundColor(red)
+                    .monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+            } else if info.isTet {
+                Text("Xuân " + info.canChiNam).font(.system(size: 11, weight: .bold)).foregroundColor(red).lineLimit(1)
+            } else {
+                Text("Năm " + info.canChiNam).font(.system(size: 11)).foregroundColor(muted).lineLimit(1)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -177,7 +199,14 @@ struct LichWidgetView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(info.thu + ", " + "\(info.d)/\(info.m)").font(.system(size: 17, weight: .heavy))
                 Text("Âm lịch " + info.amNgan).font(.system(size: 16, weight: .bold))
-                Text("Hợp " + info.hop).font(.system(size: 14, weight: .semibold))
+                if let s = info.eveStart, let e = info.eveEnd {
+                    (Text("Giao thừa ") + Text(timerInterval: s...e, countsDown: true))
+                        .font(.system(size: 14, weight: .semibold)).monospacedDigit()
+                } else if info.isTet {
+                    Text("Chúc mừng năm mới").font(.system(size: 14, weight: .semibold))
+                } else {
+                    Text("Hợp " + info.hop).font(.system(size: 14, weight: .semibold))
+                }
             }
             .lineLimit(1).minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -267,6 +267,7 @@
     if (on) { var n = nowVN(), t = two(n.h) + ":" + two(n.mi); if (el.textContent !== t) el.textContent = t; }
   }
   function tick() {
+    if (window.GiaoThua) window.GiaoThua.check();
     if (!tet) return;
     var ms = vnTime(tet.o.d, tet.o.m, tet.o.y, 0) - Date.now();
     if (ms < 0) ms = 0;
@@ -296,6 +297,7 @@
   $("go-detail").addEventListener("click", function () { show("v-detail"); });
   $("go-conv").addEventListener("click", function () { show("v-conv"); });
   $("tet-line").addEventListener("click", function () { show("v-tet"); });
+  $("gt-preview").addEventListener("click", function () { if (window.GiaoThua) window.GiaoThua.play({ mark: false }); });
 
   /* ---------- Hướng dẫn cách xem lịch ---------- */
   var guide = $("guide");
