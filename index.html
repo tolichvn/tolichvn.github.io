@@ -45,20 +45,20 @@
 <button class="wx-line" id="wx-line" type="button" hidden><span class="wx-ic" aria-hidden="true"></span><span class="wx-val">Xem thời tiết nơi bạn ở</span></button>
 <div class="sheet-in">
 <div class="my" data-f="my">Tháng 12 năm 2026</div>
-<div class="big" data-f="day">10</div>
-<div class="wd" data-f="wd">Thứ năm</div>
-<div><span class="fest" data-f="fest"></span><span class="kyday" data-f="kyday"></span></div>
+<div class="big" data-f="day">11</div>
+<div class="wd" data-f="wd">Thứ sáu</div>
+<div><span class="fest" data-f="fest"></span><span class="kyday" data-f="kyday">Ngày Tam nương, Sát chủ</span></div>
 <div class="lunar">
-<div><div class="lab">Âm lịch</div><div class="lday" data-f="lday">2</div><div class="lmonth" data-f="lmonth">Tháng Mười một năm Bính Ngọ</div></div>
+<div><div class="lab">Âm lịch</div><div class="lday" data-f="lday">3</div><div class="lmonth" data-f="lmonth">Tháng Mười một năm Bính Ngọ</div></div>
 <div><ul class="qk">
-<li class="q-hop"><span class="lab">Hợp tuổi</span><b data-f="hop">Dần, Mùi, Tuất</b></li>
-<li class="q-ky"><span class="lab">Kỵ tuổi</span><b data-f="ky">Tý, Sửu</b></li>
-<li class="q-gio"><span class="lab">Giờ tốt</span><b data-f="gio">23h⁠–⁠3h, 5h⁠–⁠7h, 11h⁠–⁠13h, 15h⁠–⁠19h</b></li>
+<li class="q-hop"><span class="lab">Hợp tuổi</span><b data-f="hop">Mão, Ngọ, Hợi</b></li>
+<li class="q-ky"><span class="lab">Kỵ tuổi</span><b data-f="ky">Sửu, Tý</b></li>
+<li class="q-gio"><span class="lab">Giờ tốt</span><b data-f="gio">3h⁠–⁠7h, 9h⁠–⁠11h, 15h⁠–⁠17h, 19h⁠–⁠23h</b></li>
 </ul></div></div>
 <a class="btn solid tuoi-go" data-f="tuoi-link" href="xem-theo-tuoi.html">Xem theo tuổi của bạn</a>
-<a class="guide-link day-link" data-f="day-link" href="ngay-10-thang-12-nam-2026.html">Xem chi tiết ngày này</a>
-<p class="saying" data-f="say">“Máu chảy ruột mềm.”</p>
-<details class="more"><summary>Xem can chi, tiết khí</summary><ul class="ccl"><li>Ngày <b data-f="cday">Mậu Ngọ</b></li><li>Tháng <b data-f="cmonth">Canh Tý</b></li><li>Năm <b data-f="cyear">Bính Ngọ</b></li><li>Tiết <b data-f="term">Đại tuyết</b></li><li>Thần <b data-f="god">Tư Mệnh (hoàng đạo)</b></li></ul></details>
+<a class="guide-link day-link" data-f="day-link" href="ngay-11-thang-12-nam-2026.html">Xem chi tiết ngày này</a>
+<p class="saying" data-f="say">“Mưu sự tại nhân, thành sự tại thiên.”</p>
+<details class="more"><summary>Xem can chi, tiết khí</summary><ul class="ccl"><li>Ngày <b data-f="cday">Kỷ Mùi</b></li><li>Tháng <b data-f="cmonth">Canh Tý</b></li><li>Năm <b data-f="cyear">Bính Ngọ</b></li><li>Tiết <b data-f="term">Đại tuyết</b></li><li>Thần <b data-f="god">Câu Trận (hắc đạo)</b></li></ul></details>
 <button class="guide-link" type="button" data-guide-open>Hướng dẫn cách xem lịch</button>
 </div></article>
 <div class="daynav"><button class="btn" id="prev-day" type="button">‹ Ngày trước</button><button class="btn solid" id="btn-today" type="button" hidden>Về hôm nay</button><button class="btn" id="next-day" type="button">Ngày sau ›</button></div>
@@ -67,8 +67,8 @@
 <section class="card" id="mytasks"><h2>Việc của bạn <span data-tasks-day>hôm nay</span></h2><p class="sub">Ghi giỗ, sinh nhật, việc cần nhớ. Chỉ lưu trên máy bạn. Bấm "Thêm vào lịch điện thoại" để điện thoại nhắc lúc 7 giờ sáng.</p>
 <form class="task-form"><input type="text" data-text maxlength="120" placeholder="Ví dụ: giỗ ông nội" aria-label="Việc cần ghi"><select data-rep aria-label="Lặp lại"><option value="none">Một lần</option><option value="ly">Hằng năm theo âm</option><option value="lm">Hằng tháng theo âm</option><option value="sy">Hằng năm theo dương</option></select><button class="btn solid" type="submit">Ghi việc</button></form>
 <ul class="task-list" data-task-list></ul></section>
-<section class="card"><h2>Giờ tốt <span data-sel-label>hôm nay</span></h2><p class="sub">Sáu giờ hoàng đạo theo lịch truyền thống.</p><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx">Hướng xuất hành theo lịch truyền thống: Đông Nam (hướng vui), Chính Bắc (hướng tài lộc).</p></section>
-<section class="card" id="truc"><h2>Hôm nay hợp làm gì?</h2><p class="sub">Theo <span data-f="truc">Trực Phá</span> trong lịch truyền thống, chỉ để tham khảo.</p><div class="do"><div class="good"><h3>Hợp làm</h3><div class="chips" data-f="good"><span>Phá dỡ đồ cũ</span><span>Dọn bỏ đồ hỏng</span></div></div><div class="bad"><h3>Nên tránh</h3><div class="chips" data-f="bad"><span>Khai trương</span><span>Cưới hỏi</span><span>Ký kết</span></div></div></div></section>
+<section class="card"><h2>Giờ tốt <span data-sel-label>hôm nay</span></h2><p class="sub">Sáu giờ hoàng đạo theo lịch truyền thống.</p><div class="chips" id="hd-chips"></div><p class="hx" data-f="hx">Hướng xuất hành theo lịch truyền thống: Đông Bắc (hướng vui), Chính Nam (hướng tài lộc).</p></section>
+<section class="card" id="truc"><h2>Hôm nay hợp làm gì?</h2><p class="sub">Theo <span data-f="truc">Trực Nguy</span> trong lịch truyền thống, chỉ để tham khảo.</p><div class="do"><div class="good"><h3>Hợp làm</h3><div class="chips" data-f="good"><span>Cúng lễ</span><span>Nghỉ ngơi</span></div></div><div class="bad"><h3>Nên tránh</h3><div class="chips" data-f="bad"><span>Việc lớn</span><span>Đi xa</span><span>Leo cao, đi thuyền</span></div></div></div></section>
 <dialog class="guide" id="guide" aria-labelledby="guide-h"><div class="guide-in">
 <div class="guide-top"><h2 id="guide-h">Cách xem tờ lịch</h2><button class="guide-x" type="button" data-guide-close aria-label="Đóng">×</button></div>
 <dl class="guide-dl"><dt>Số to</dt><dd>Ngày dương lịch.</dd><dt>Âm lịch</dt><dd>Ngày theo tuần trăng, dùng để tính rằm, mùng một, ngày giỗ và Tết. Tính theo giờ Việt Nam.</dd><dt>Hợp tuổi, Kỵ tuổi</dt><dd>Theo địa chi của ngày. Hợp là ba con giáp tam hợp, lục hợp với ngày. Kỵ là con giáp xung và hại với ngày, nên tránh làm việc lớn.</dd><dt>Giờ tốt</dt><dd>Sáu giờ hoàng đạo trong ngày, các giờ liền nhau được gộp lại cho dễ nhìn.</dd><dt>Ngày kỵ</dt><dd>Tam nương (mùng 3, 7, 13, 18, 22, 27), Nguyệt kỵ (mùng 5, 14, 23), Dương công kỵ, Thụ tử, Sát chủ. Dân gian kiêng làm việc lớn vào những ngày này.</dd><dt>Can chi</dt><dd>Tên gọi ghép 10 Thiên can với 12 Địa chi, quay vòng 60. Năm 2026 là Bính Ngọ, năm 2027 là Đinh Mùi.</dd><dt>Tiết khí</dt><dd>24 mốc theo vị trí Mặt Trời như Lập xuân, Hạ chí, Đông chí. Nhà nông dựa vào tiết khí để biết mùa vụ.</dd><dt>Trực, Thần</dt><dd>12 Trực và 12 vị thần luân phiên coi từng ngày. Ngày có thần hoàng đạo là ngày tốt.</dd><dt>Hướng xuất hành</dt><dd>Hỷ thần mang niềm vui, Tài thần mang tài lộc. Ra khỏi nhà hoặc mở hàng thì đi về hướng đó trước.</dd></dl>
