@@ -38,7 +38,9 @@
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Tờ Lịch dùng vị trí gần đúng để xem thời tiết nơi bạn ở.</string>
+	<string>Tờ Lịch chỉ dùng vị trí gần đúng để hiện thời tiết nơi bạn ở, và không lưu vị trí của bạn. Không muốn cho phép thì bạn chọn tỉnh, thành phố trong app.</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleLocalizations</key>

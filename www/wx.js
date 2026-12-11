@@ -87,10 +87,11 @@
     if (!dlg) {
       dlg = document.createElement("dialog"); dlg.className = "guide"; dlg.id = "wx-dlg"; dlg.setAttribute("aria-labelledby", "wx-h");
       dlg.innerHTML = '<div class="guide-in"><div class="guide-top"><h2 id="wx-h">Thời tiết nơi bạn ở</h2><button class="guide-x" type="button" data-x aria-label="Đóng">×</button></div>' +
+        '<p class="note">Chỉ cần vị trí gần đúng để lấy dự báo thời tiết, Tờ Lịch không lưu lại. Không muốn cho phép thì chọn tỉnh bên dưới.</p>' +
         '<p><button class="btn solid wide" type="button" data-geo>Dùng vị trí của tôi</button></p>' +
         '<p class="lab">Hoặc chọn tỉnh, thành phố</p><select class="prov" data-prov aria-label="Chọn tỉnh, thành phố"><option value="">Chọn tỉnh, thành phố</option>' +
         PROV.map(function (p, i) { return '<option value="' + i + '">' + p[0] + "</option>"; }).join("") + "</select>" +
-        '<p class="note">Vị trí gần đúng chỉ được gửi tới dịch vụ thời tiết Open-Meteo để lấy dự báo. Tờ Lịch không nhận và không lưu vị trí của bạn.</p>' +
+        '<p class="note">Vị trí chỉ được gửi tới dịch vụ thời tiết Open-Meteo. Muốn tắt: Cài đặt iPhone › Tờ Lịch › Vị trí.</p>' +
         '<p data-clear-wrap hidden><button class="lnk" type="button" data-clear>Tắt thời tiết</button></p></div>';
       document.body.appendChild(dlg);
       dlg.addEventListener("click", function (e) {
@@ -110,15 +111,17 @@
         PROV.forEach(function (v) { var d = (v[1] - la) * (v[1] - la) + (v[2] - lo) * (v[2] - lo); if (d < bd) { bd = d; best = v[0]; } });
         setPlace({ lat: la, lon: lo, name: bd < 1.9 ? best : "Nơi bạn ở" });
       }
-      function fail() { b.textContent = "Dùng vị trí của tôi"; toast("Chưa có quyền vị trí, bạn chọn tỉnh nhé"); }
+      var denied = false;
+      function fail() { b.textContent = "Dùng vị trí của tôi"; toast(denied ? "Bạn đã tắt quyền vị trí cho Tờ Lịch. Bạn chọn tỉnh bên dưới, hoặc bật lại trong Cài đặt của iPhone" : "Chưa lấy được vị trí, bạn chọn tỉnh bên dưới nhé"); }
       var opt = { enableHighAccuracy: false, timeout: 9000, maximumAge: 3600000 };
       if (G) {
         /* Trong app: hỏi quyền bằng hộp của iPhone (có tên app), không dùng hộp của trình duyệt ghi "localhost" */
         b.textContent = "Đang lấy vị trí…";
         G.checkPermissions().then(function (s) {
+          if (s && s.location === "denied") { denied = true; throw new Error("denied"); }
           return s && s.location === "granted" ? s : G.requestPermissions({ permissions: ["location"] });
         }).then(function (s) {
-          if (!s || s.location !== "granted") throw new Error("denied");
+          if (!s || s.location !== "granted") { denied = !!s && s.location === "denied"; throw new Error("denied"); }
           return G.getCurrentPosition(opt);
         }).then(ok, fail);
         return;
