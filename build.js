@@ -55,7 +55,7 @@ function faqSchema(items) {
   return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) };
 }
 /* App chưa có trên kho nào: chỉ nói "đang làm", không nút tải, không hẹn ngày. Khi app lên Google Play thì đổi APP_LIVE và thêm nút tải. */
-const appCta = `<p class="app-line">App Tờ Lịch cho điện thoại đang hoàn thiện. <a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage để biết khi có</a></p>`;
+const appCta = `<p class="app-line">App Tờ Lịch đã có trên iPhone. <a class="app-store" href="https://apps.apple.com/vn/app/id6844301737" rel="noopener" target="_blank">Tải trên App Store</a></p>`;
 const shareBar = `<p class="share-bar"><button class="btn solid" type="button" data-share>Gửi trang này cho người nhà</button></p>`;
 const TET_LINKS = [["xong-dat-2027.html", "Tuổi xông đất 2027"], ["ngay-dep-di-le-chua-2027.html", "Ngày đẹp đi lễ chùa 2027"], ["cung-ong-cong-ong-tao-2027.html", "Cúng ông Công ông Táo 2027"], ["giao-thua-2027.html", "Giao thừa 2027: không có 30 Tết"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành Tết"], ["ngay-tot-khai-truong-2027.html", "Ngày tốt khai trương 2027"], ["ngay-tot-dong-tho-2027.html", "Ngày tốt động thổ 2027"], ["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"], ["ram-thang-chap-2026.html", "Rằm tháng Chạp"], ["ngay-tot-thang-chap-2026.html", "Ngày tốt tháng Chạp"], ["cung-tat-nien-2027.html", "Cúng tất niên 2027"], ["via-than-tai-2027.html", "Vía Thần Tài 2027"], ["ram-thang-gieng-2027.html", "Rằm tháng Giêng 2027"]];
 function tetChips(self) { return `<section class="card"><h2>Chuẩn bị Tết 2027</h2><div class="chips">${TET_LINKS.filter(x => x[0] !== self).map(x => `<a${x[0] === "xong-dat-2027.html" ? ' class="hot"' : ""} href="${x[0]}">${x[1]}</a>`).join("")}</div></section>`; }
@@ -76,6 +76,7 @@ function page({ file, title, desc, h1, lead, crumbs = [], body, schema = [], nav
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6844301737">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">${robots ? `\n<meta name="robots" content="${robots}">` : ""}
 <link rel="canonical" href="${url}">
@@ -213,7 +214,7 @@ function shopHtml(focus, n = 3) {
 ${sheetHtml(BUILD)}
 <div class="daynav"><button class="btn" id="prev-day" type="button">‹ Ngày trước</button><button class="btn solid" id="btn-today" type="button" hidden>Về hôm nay</button><button class="btn" id="next-day" type="button">Ngày sau ›</button></div>
 <p class="day-tools"><button class="btn solid" type="button" data-card>Gửi ảnh tờ lịch cho bạn bè</button></p>
-<p class="app-line">App Tờ Lịch cho điện thoại đang hoàn thiện. <a href="https://www.facebook.com/profile.php?id=61597022376738" rel="noopener" target="_blank">Theo dõi fanpage để biết khi có</a></p>
+<p class="app-line">App Tờ Lịch đã có trên iPhone. <a class="app-store" href="https://apps.apple.com/vn/app/id6844301737" rel="noopener" target="_blank">Tải trên App Store</a></p>
 <section class="card" id="mytasks"><h2>Việc của bạn <span data-tasks-day>hôm nay</span></h2><p class="sub">Ghi giỗ, sinh nhật, việc cần nhớ. Chỉ lưu trên máy bạn. Bấm "Thêm vào lịch điện thoại" để điện thoại nhắc lúc 7 giờ sáng.</p>
 <form class="task-form"><input type="text" data-text maxlength="120" placeholder="Ví dụ: giỗ ông nội" aria-label="Việc cần ghi"><select data-rep aria-label="Lặp lại"><option value="none">Một lần</option><option value="ly">Hằng năm theo âm</option><option value="lm">Hằng tháng theo âm</option><option value="sy">Hằng năm theo dương</option></select><button class="btn solid" type="submit">Ghi việc</button></form>
 <ul class="task-list" data-task-list></ul></section>
