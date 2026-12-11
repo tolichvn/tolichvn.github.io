@@ -2,7 +2,7 @@
 const fs = require("fs"), path = require("path");
 const L = require("./src/lunar.js");
 const BASE = (process.env.BASE || "https://ten-mien-cua-ban.vn").replace(/\/$/, "");
-const SITE = "Tờ Lịch";
+const SITE = "Tờ Lịch", SITE_FULL = "Tờ Lịch Vạn Niên"; /* SITE_FULL: tên web khai báo cho Google, khớp tên miền */
 const FLAT = !!process.env.FLAT; // FLAT=1: mọi file nằm ở thư mục gốc (để tải lên GitHub qua trình duyệt)
 const OUT = path.join(__dirname, FLAT ? "dist-flat" : "dist");
 const A = FLAT ? "" : "assets/", ART = FLAT ? "" : "assets/art/";
@@ -25,8 +25,8 @@ const dow = (d, m, y) => (L.jdFromDate(d, m, y) + 1) % 7;
 const fmt = r => `${WD[dow(r.d, r.m, r.y)]}, ${r.d}/${r.m}/${r.y}`;
 const daysIn = (m, y) => new Date(y, m, 0).getDate();
 const monthSlug = (m, y) => `lich-am-thang-${m}-${y}.html`;
-/* Trang từng ngày: 1/12/2026 → 28/2/2027 */
-const DAY_FROM = L.jdFromDate(1, 12, 2026), DAY_TO = L.jdFromDate(28, 2, 2027);
+/* Trang từng ngày: 1/12/2026 → 31/12/2027 */
+const DAY_FROM = L.jdFromDate(1, 12, 2026), DAY_TO = L.jdFromDate(31, 12, 2027);
 const dayFile = (d, m, y) => `ngay-${d}-thang-${m}-nam-${y}.html`;
 const hasDayPage = (d, m, y) => { const j = L.jdFromDate(d, m, y); return j >= DAY_FROM && j <= DAY_TO; };
 const MONTHS = []; for (let i = 0; i < 13; i++) { const m = ((11 + i) % 12) + 1, y = 2026 + Math.floor((11 + i) / 12); MONTHS.push({ m, y }); }
@@ -57,7 +57,7 @@ function faqSchema(items) {
 /* App chưa có trên kho nào: chỉ nói "đang làm", không nút tải, không hẹn ngày. Khi app lên Google Play thì đổi APP_LIVE và thêm nút tải. */
 const appCta = `<p class="app-line">App Tờ Lịch đã có trên iPhone. <a class="app-store" href="https://apps.apple.com/vn/app/id6844301737" rel="noopener" target="_blank">Tải trên App Store</a></p>`;
 const shareBar = `<p class="share-bar"><button class="btn solid" type="button" data-share>Gửi trang này cho người nhà</button></p>`;
-const TET_LINKS = [["xong-dat-2027.html", "Tuổi xông đất 2027"], ["ngay-dep-di-le-chua-2027.html", "Ngày đẹp đi lễ chùa 2027"], ["cung-ong-cong-ong-tao-2027.html", "Cúng ông Công ông Táo 2027"], ["giao-thua-2027.html", "Giao thừa 2027: không có 30 Tết"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành Tết"], ["ngay-tot-khai-truong-2027.html", "Ngày tốt khai trương 2027"], ["ngay-tot-dong-tho-2027.html", "Ngày tốt động thổ 2027"], ["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"], ["ram-thang-chap-2026.html", "Rằm tháng Chạp"], ["ngay-tot-thang-chap-2026.html", "Ngày tốt tháng Chạp"], ["cung-tat-nien-2027.html", "Cúng tất niên 2027"], ["via-than-tai-2027.html", "Vía Thần Tài 2027"], ["ram-thang-gieng-2027.html", "Rằm tháng Giêng 2027"]];
+const TET_LINKS = [["xong-dat-2027.html", "Tuổi xông đất 2027"], ["ngay-dep-di-le-chua-2027.html", "Ngày đẹp đi lễ chùa 2027"], ["cung-ong-cong-ong-tao-2027.html", "Cúng ông Công ông Táo 2027"], ["giao-thua-2027.html", "Giao thừa 2027: không có 30 Tết"], ["lich-nghi-tet-2027.html", "Lịch nghỉ Tết 2027"], ["gio-xuat-hanh-tet-2027.html", "Giờ xuất hành Tết"], ["ngay-tot-khai-truong-2027.html", "Ngày tốt khai trương 2027"], ["ngay-tot-dong-tho-2027.html", "Ngày tốt động thổ 2027"], ["dem-nguoc-tet-2027.html", "Đếm ngược Tết 2027"], ["ram-thang-chap-2026.html", "Rằm tháng Chạp"], ["ngay-tot-thang-chap-2026.html", "Ngày tốt tháng Chạp"], ["ngay-tot-thang-gieng-2027.html", "Ngày tốt tháng Giêng"], ["ngay-tot-thang-hai-2027.html", "Ngày tốt tháng Hai"], ["cung-tat-nien-2027.html", "Cúng tất niên 2027"], ["via-than-tai-2027.html", "Vía Thần Tài 2027"], ["ram-thang-gieng-2027.html", "Rằm tháng Giêng 2027"]];
 function tetChips(self) { return `<section class="card"><h2>Chuẩn bị Tết 2027</h2><div class="chips">${TET_LINKS.filter(x => x[0] !== self).map(x => `<a${x[0] === "xong-dat-2027.html" ? ' class="hot"' : ""} href="${x[0]}">${x[1]}</a>`).join("")}</div></section>`; }
 
 function page({ file, title, desc, h1, lead, crumbs = [], body, schema = [], nav, robots, extraJs }) {
@@ -81,7 +81,7 @@ function page({ file, title, desc, h1, lead, crumbs = [], body, schema = [], nav
 <meta name="description" content="${esc(desc)}">${robots ? `\n<meta name="robots" content="${robots}">` : ""}
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${SITE}">
+<meta property="og:site_name" content="${SITE_FULL}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
@@ -229,7 +229,7 @@ ${guideHtml(faq)}
 
 ${shopHtml()}
 </aside></div>`;
-  pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch vạn niên – Lịch âm hôm nay, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Lịch vạn niên, xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: "", body, extraJs: "plus.js", schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "vi" }] }));
+  pages.push(page({ file: "index.html", nav: "index.html", title: "Lịch vạn niên – Lịch âm hôm nay, giờ hoàng đạo, ngày tốt xấu | Tờ Lịch", desc: "Lịch vạn niên, xem lịch âm hôm nay: ngày âm lịch, can chi, tiết khí, giờ hoàng đạo và việc nên làm. Tính theo giờ Việt Nam, có đếm ngược Tết Đinh Mùi 2027.", h1: "Lịch âm hôm nay", lead: "", body, extraJs: "plus.js", schema: [faqSchema(faq), { "@context": "https://schema.org", "@type": "WebSite", name: SITE_FULL, alternateName: SITE, url: BASE + "/", inLanguage: "vi" }] }));
 }
 
 /* ---------- Xem theo tuổi ---------- */
@@ -921,7 +921,7 @@ for (let jd = DAY_FROM; jd <= DAY_TO; jd++) {
     ...(f.length ? [["Ngày lễ", f.join(", ")]] : []),
   ];
   const body = `<div class="cols"><div class="stack">
-<section class="card"><div class="mhead"><a class="btn" href="${hasDayPage(prev.d, prev.m, prev.y) ? dayFile(prev.d, prev.m, prev.y) : MONTHS.some(x => x.m === prev.m && x.y === prev.y) ? monthSlug(prev.m, prev.y) : monthSlug(r.m, r.y)}">‹ ${prev.d}/${prev.m}</a><h2>${V.tag}</h2><a class="btn" href="${hasDayPage(next.d, next.m, next.y) ? dayFile(next.d, next.m, next.y) : monthSlug(next.m, next.y)}">${next.d}/${next.m} ›</a></div>
+<section class="card"><div class="mhead"><a class="btn" href="${hasDayPage(prev.d, prev.m, prev.y) ? dayFile(prev.d, prev.m, prev.y) : MONTHS.some(x => x.m === prev.m && x.y === prev.y) ? monthSlug(prev.m, prev.y) : monthSlug(r.m, r.y)}">‹ ${prev.d}/${prev.m}</a><h2>${V.tag}</h2><a class="btn" href="${hasDayPage(next.d, next.m, next.y) ? dayFile(next.d, next.m, next.y) : MONTHS.some(x => x.m === next.m && x.y === next.y) ? monthSlug(next.m, next.y) : "lich-am-2027.html"}">${next.d}/${next.m} ›</a></div>
 <p>${V.text}</p>${extras.map(x => `<p>${x}</p>`).join("")}
 <div class="tbl-wrap"><table class="tbl"><tbody>${rows.map(([a, b]) => `<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join("")}</tbody></table></div></section>
 <section class="card"><h2>Giờ hoàng đạo ngày ${ds}</h2><p class="sub">Sáu giờ tốt trong ngày theo lịch truyền thống.</p><div class="chips">${hrs.map(h => `<span>${hrName(I, h)}</span>`).join("")}</div>
@@ -1061,6 +1061,40 @@ ${faqHtml(faq)}
     from: c1, to: GIAO,
     intro: "Tháng Chạp là lúc nhiều nhà cưới hỏi, dọn về nhà mới, sửa sang và sắm Tết. Tờ Lịch lọc các ngày tốt chung trong cả tháng Chạp năm Bính Ngọ.",
     extraFaq: [["Tháng Chạp năm nay có bao nhiêu ngày?", "Tháng Chạp năm Bính Ngọ chỉ có 29 ngày, nên năm nay không có ngày 30 Tết."]],
+  });
+}
+
+{
+  /* Ngày tốt tháng Giêng năm Đinh Mùi */
+  const g1 = L.lunar2solar(1, 1, 2027, 0), n2 = L.lunar2solar(1, 2, 2027, 0), g2 = L.jdToDate(L.jdFromDate(n2.d, n2.m, n2.y) - 1);
+  const len = L.monthLength(1, 2027, 0);
+  goodDaysPage({
+    file: "ngay-tot-thang-gieng-2027.html", crumbName: "Ngày tốt tháng Giêng 2027",
+    h1: "Ngày tốt tháng Giêng 2027",
+    title: "Ngày tốt tháng Giêng 2027 (tháng 1 âm lịch): ngày đẹp khai trương, xuất hành, đi lễ đầu năm | Tờ Lịch",
+    desc: n => `${n} ngày tốt trong tháng Giêng năm Đinh Mùi (${g1.d}/${g1.m} đến ${g2.d}/${g2.m}/2027): ngày hoàng đạo, trực tốt, không phạm ngày kỵ, kèm giờ tốt ban ngày.`,
+    lead: n => `${n} ngày đẹp trong tháng Giêng, từ ${fmt(g1)} đến ${fmt(g2)}.`,
+    trucs: [0, 2, 4, 8, 10], trucNote: "trực Kiến, Mãn, Định, Thành hoặc Khai (các trực được xem là tốt cho việc lớn)",
+    from: g1, to: g2,
+    intro: "Tháng Giêng là tháng của xuất hành, mở hàng, khai trương và đi lễ đầu năm. Tờ Lịch lọc các ngày tốt chung trong cả tháng Giêng năm Đinh Mùi. Tháng này ít ngày đạt đủ cả ba điều kiện. Cần thêm ngày thì xem giờ hoàng đạo từng ngày ở trang <a href=\"lich-am-thang-2-2027.html\">lịch âm tháng 2/2027</a> và <a href=\"lich-am-thang-3-2027.html\">tháng 3/2027</a>.",
+    extraFaq: [[`Tháng Giêng năm Đinh Mùi có bao nhiêu ngày?`, `Tháng Giêng năm Đinh Mùi có ${len} ngày, từ ${fmt(g1)} (mùng 1 Tết) đến ${fmt(g2)}.`],
+      ["Mùng mấy Tết thì nên mở hàng, khai trương?", `Xem bảng ở trên hoặc trang <a href="ngay-tot-khai-truong-2027.html">ngày tốt khai trương 2027</a>, trang này lọc riêng các ngày từ mùng 4 Tết đến hết tháng 3 âm lịch.`]],
+  });
+}
+{
+  /* Ngày tốt tháng Hai năm Đinh Mùi */
+  const h1d = L.lunar2solar(1, 2, 2027, 0), n3 = L.lunar2solar(1, 3, 2027, 0), h2 = L.jdToDate(L.jdFromDate(n3.d, n3.m, n3.y) - 1);
+  const len = L.monthLength(2, 2027, 0);
+  goodDaysPage({
+    file: "ngay-tot-thang-hai-2027.html", crumbName: "Ngày tốt tháng Hai 2027",
+    h1: "Ngày tốt tháng Hai 2027",
+    title: "Ngày tốt tháng Hai 2027 (tháng 2 âm lịch): ngày đẹp cưới hỏi, động thổ, khai trương | Tờ Lịch",
+    desc: n => `${n} ngày tốt trong tháng Hai âm lịch năm Đinh Mùi (${h1d.d}/${h1d.m} đến ${h2.d}/${h2.m}/2027): ngày hoàng đạo, trực tốt, không phạm ngày kỵ, kèm giờ tốt ban ngày.`,
+    lead: n => `${n} ngày đẹp trong tháng Hai âm lịch, từ ${fmt(h1d)} đến ${fmt(h2)}.`,
+    trucs: [0, 2, 4, 8, 10], trucNote: "trực Kiến, Mãn, Định, Thành hoặc Khai (các trực được xem là tốt cho việc lớn)",
+    from: h1d, to: h2,
+    intro: "Qua Tết, tháng Hai âm lịch là lúc nhiều nhà bắt đầu cưới hỏi, động thổ, sửa nhà và làm ăn trở lại. Tờ Lịch lọc các ngày tốt chung trong cả tháng Hai năm Đinh Mùi. Tháng này ít ngày đạt đủ cả ba điều kiện. Cần thêm ngày thì xem giờ hoàng đạo từng ngày ở trang <a href=\"lich-am-thang-3-2027.html\">lịch âm tháng 3/2027</a> và <a href=\"lich-am-thang-4-2027.html\">tháng 4/2027</a>.",
+    extraFaq: [[`Tháng Hai âm lịch năm Đinh Mùi có bao nhiêu ngày?`, `Tháng Hai âm lịch năm Đinh Mùi có ${len} ngày, từ ${fmt(h1d)} đến ${fmt(h2)}.`]],
   });
 }
 

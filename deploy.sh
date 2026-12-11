@@ -4,6 +4,13 @@ set -e
 MSG="${1:-Cập nhật web}"
 cd /home/claude/tolich-web && BASE=https://tolichvannien.com node build.js
 cd /home/claude/tolichvn.github.io
+git pull -q --ff-only
+# Chặn: web đang chạy có trang mà bản build này không có (mã nguồn ở đây cũ hơn) thì dừng, không xóa
+MISSING=$(for f in *.html; do [ -e "/home/claude/tolich-web/dist/$f" ] || echo "$f"; done)
+if [ -n "$MISSING" ]; then
+  echo "DỪNG: bản build thiếu $(echo "$MISSING" | wc -l) trang đang có trên web, ví dụ: $(echo "$MISSING" | head -3 | tr '\n' ' ')"
+  exit 1
+fi
 find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name .nojekyll -exec rm -rf {} +
 cp -r /home/claude/tolich-web/dist/. .
 echo "tolichvannien.com" > CNAME
