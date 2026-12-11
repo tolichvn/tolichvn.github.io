@@ -64,6 +64,46 @@ for (const [key, val] of Object.entries(fields)) {
   html = html.replace(re, (_, open, tag, close) => open + val + close);
 }
 
+// Sáu giờ hoàng đạo trong ô gấp "Xem can chi…" (giống goodHoursText trong assets/app.js)
+const hours = L.goodHours(I.dayChi).map((h) => L.hourName(I.dayCan, h) + " (" + L.hourRange(h) + ")");
+html = html.replace(/(<div class="chips" id="hd-chips">)[\s\S]*?(<\/div>)/, "$1" + chips(hours) + "$2");
+
+// Mục "Sắp tới" (giống upcoming/renderUpcoming trong assets/plus.js, không có việc riêng của người xem)
+const jdOf = (o) => L.jdFromDate(o.d, o.m, o.y);
+const addDays = (o, n) => L.jdToDate(jdOf(o) + n);
+function offName(o) { // ngày nghỉ lễ của công chức, chép từ assets/plus.js
+  if (o.y === 2027 && o.m === 1 && o.d <= 3) return "Nghỉ Tết Dương lịch";
+  if (o.y === 2027 && o.m === 2 && o.d >= 4 && o.d <= 10) return "Nghỉ Tết Nguyên đán";
+  if (o.y === 2027 && o.m === 9 && o.d >= 2 && o.d <= 5) return "Nghỉ lễ Quốc khánh";
+  if (o.d === 1 && o.m === 1) return "Nghỉ Tết Dương lịch";
+  if ((o.d === 30 && o.m === 4) || (o.d === 1 && o.m === 5)) return "Nghỉ lễ 30/4 và 1/5";
+  if (o.d === 2 && o.m === 9) return "Nghỉ lễ Quốc khánh";
+  const Lu = L.solar2lunar(o.d, o.m, o.y); if (!Lu.leap && Lu.d === 10 && Lu.m === 3) return "Nghỉ Giỗ Tổ Hùng Vương";
+  return "";
+}
+const up = [];
+for (let i = 0, o = { d: s.d, m: s.m, y: s.y }; i < 75 && up.length < 7; i++, o = addDays(o, 1)) {
+  const Lu = L.solar2lunar(o.d, o.m, o.y), fe = L.festivals(o.d, o.m, o.y, Lu);
+  let extra = [];
+  if (Lu.d === 1 && !(Lu.m === 1 && !Lu.leap)) extra.push("Mùng 1 tháng " + L.LM[Lu.m] + (Lu.leap ? " nhuận" : ""));
+  if (Lu.d === 15) extra.push("Rằm tháng " + L.LM[Lu.m] + (Lu.leap ? " nhuận" : ""));
+  fe.forEach((x) => { if (extra.indexOf(x) < 0 && !/^Rằm|^Mùng 1 tháng/.test(x)) extra.push(x); });
+  const off = offName(o);
+  if (off && (i === 0 || !offName(addDays(o, -1)))) { extra = extra.filter((x) => off.indexOf(x) < 0); extra.push(off); }
+  extra.forEach((x) => up.push({ o, i, name: x }));
+}
+const upHtml = up.slice(0, 7).map((u) => {
+  const Lu = L.solar2lunar(u.o.d, u.o.m, u.o.y), when = u.i === 0 ? "Hôm nay" : u.i === 1 ? "Ngày mai" : "Còn " + u.i + " ngày";
+  return '<li class=""><span class="t"><b>' + esc(u.name) + '</b><span class="meta">' + L.WD[(jdOf(u.o) + 1) % 7] + " " + u.o.d + "/" + u.o.m + ", âm " + Lu.d + "/" + Lu.m + '</span></span><span class="when">' + when + "</span></li>";
+}).join("");
+html = html.replace(/(<ul class="up-list[^"]*" data-up-list>)[\s\S]*?(<\/ul>)/, "$1" + upHtml + "$2");
+
+// Đồng hồ đếm ngược Tết: điền số ngày (giờ, phút, giây để trình duyệt tự chạy)
+html = html.replace(/(<div class="count[^"]*" data-countdown="(\d{4})-(\d{2})-(\d{2})T[^"]*"[^>]*><div><b>)[^<]*(<\/b>)/, (m, open, ty, tm, td, close) => {
+  const days = Math.max(0, L.jdFromDate(+td, +tm, +ty) - jdOf(s) - 1);
+  return open + days + close;
+});
+
 // Link "Xem chi tiết ngày này": trang theo ngày nếu có, không thì trang lịch tháng
 const dayPage = "ngay-" + s.d + "-thang-" + s.m + "-nam-" + s.y + ".html";
 const link = fs.existsSync(path.join(ROOT, dayPage)) ? dayPage : "lich-am-thang-" + s.m + "-" + s.y + ".html";

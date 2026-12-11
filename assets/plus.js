@@ -293,6 +293,12 @@
       var Lu = lunarOf(u.o), when = u.i === 0 ? "Hôm nay" : u.i === 1 ? "Ngày mai" : "Còn " + u.i + " ngày";
       return '<li class="' + (u.mine ? "mine" : "") + '"><span class="t"><b>' + esc(u.name) + '</b><span class="meta">' + L.WD[dowOf(u.o)] + " " + u.o.d + "/" + u.o.m + ", âm " + Lu.d + "/" + Lu.m + '</span></span><span class="when">' + when + "</span></li>";
     }).join("");
+    /* chỉ hiện 4 mốc gần nhất, còn lại bấm Xem thêm */
+    var more = $("#upcoming [data-up-more]");
+    if (more) {
+      more.hidden = !ul.classList.contains("short") || up.length <= 4;
+      more.onclick = function () { ul.classList.remove("short"); more.hidden = true; };
+    }
   }
 
   /* ---------- nối với tờ lịch của app.js ---------- */
