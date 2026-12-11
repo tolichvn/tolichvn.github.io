@@ -275,8 +275,6 @@ html.lg-text .daynav .btn{padding:7px 10px;font-size:.82rem}
 .vk-row b{display:block;font-size:1rem}
 .vk-row .meta{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
 .vk-row:active{background:var(--paper-2,#f3f1e8)}
-.vk-tuoi{display:flex;width:100%;margin-top:10px}
 #vk-one .tz-copy{display:flex;width:100%;margin-top:12px}
 #vk-one .tz-h3{margin:18px 0 8px;font-size:1rem;font-weight:700}
 #vk-box .card+.card{margin-top:12px}
-.vk-intro{margin:0 4px 12px;font-size:.9rem;color:var(--muted)}

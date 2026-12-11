@@ -42,13 +42,13 @@
   var LE_THANG = "Hương, hoa tươi, đèn nến, nước sạch, trầu cau, hoa quả; cỗ chay hoặc mặn tùy nhà. Thường cúng buổi sáng hôm đó, có nhà cúng từ tối hôm trước. Khấn thần linh trước, gia tiên sau.";
 
   var LIST = [
-    { id: "mung1", group: "Hằng tháng", name: "Văn khấn mùng 1", short: "Mùng 1 hằng tháng",
+    { id: "mung1", group: "Hằng tháng", name: "Văn khấn mùng 1", label: "Mùng 1",
       when: function (from) { return nextDay(from, function (o, Lu) { return Lu.d === 1; }); },
       prep: LE_THANG, vk: [THAN_LINH, GIA_TIEN] },
-    { id: "ram", group: "Hằng tháng", name: "Văn khấn ngày rằm", short: "Rằm hằng tháng",
+    { id: "ram", group: "Hằng tháng", name: "Văn khấn ngày rằm", label: "Ngày rằm",
       when: function (from) { return nextDay(from, function (o, Lu) { return Lu.d === 15; }); },
       prep: LE_THANG, vk: [THAN_LINH, GIA_TIEN] },
-    { id: "ong-tao", group: "Dịp Tết", name: "Văn khấn ông Công ông Táo", short: "23 tháng Chạp",
+    { id: "ong-tao", group: "Dịp Tết", name: "Văn khấn ông Công ông Táo", label: "Ông Công ông Táo",
       when: function (from) { return nextDay(from, function (o, Lu) { return Lu.d === 23 && Lu.m === 12 && !Lu.leap; }); },
       prep: "Mâm lễ mặn hoặc chay tùy nhà, ba bộ mũ áo (hai mũ ông, một mũ bà), cá chép sống hoặc cá giấy, hương hoa, trà quả, vàng mã. Cúng trước 12 giờ trưa ngày 23 tháng Chạp.",
       vk: [{ lines: [KHAN_DAU, LAY_PHAT,
@@ -57,7 +57,7 @@
         "Hôm nay là {ngay}, tín chủ con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, đốt nén tâm hương dâng lên trước án, kính tiễn Táo quân về chầu Ngọc Hoàng Thượng đế.",
         "Trong năm qua, gia đình con có điều gì sơ suất, lỗi lầm, cúi xin Tôn thần lượng thứ, tâu với Thiên đình những điều tốt đẹp.",
         "Cúi xin Tôn thần phù hộ cho cả nhà năm mới được bình an, mạnh khỏe, công việc hanh thông, gia đạo hưng long, vạn sự như ý."].concat(KET) }] },
-    { id: "tat-nien", group: "Dịp Tết", name: "Văn khấn tất niên", short: "Chiều cuối năm",
+    { id: "tat-nien", group: "Dịp Tết", name: "Văn khấn tất niên", label: "Tất niên",
       when: function (from) { return nextDay(from, function (o) { return isLastOfChap(o); }); },
       prep: "Mâm cỗ tất niên tùy vùng (bánh chưng, giò, xôi, gà luộc, canh), hương hoa, trà quả, rượu. Cúng chiều ngày cuối năm, có nhà cúng sớm hơn một, hai hôm.",
       vk: [{ lines: [KHAN_DAU, LAY_PHAT,
@@ -67,7 +67,7 @@
         "Hôm nay là {ngay}, năm cũ sắp qua, gia đình con thành tâm sắm lễ tất niên, hương hoa, trà quả, kính dâng trước án.",
         "Tạ ơn chư vị Tôn thần và các cụ Tổ tiên đã che chở cho cả nhà trong năm {nam}.",
         "Kính mời các cụ Tổ tiên về đón Tết cùng con cháu, cúi xin phù hộ cho cả nhà sang năm {nam_sau} bình an, mạnh khỏe, làm ăn thuận lợi."].concat(KET) }] },
-    { id: "giao-thua", group: "Dịp Tết", name: "Văn khấn giao thừa", short: "Đêm giao thừa",
+    { id: "giao-thua", group: "Dịp Tết", name: "Văn khấn giao thừa", label: "Giao thừa",
       when: function (from) { return nextDay(from, function (o) { return isLastOfChap(o); }); },
       prep: "Hai mâm lễ: một mâm ngoài trời (gà luộc, xôi, hoa quả, hương nến, vàng mã) và một mâm trên bàn thờ gia tiên. Cúng đúng lúc chuyển sang năm mới, khoảng 23 giờ đến 0 giờ. Khấn ngoài trời trước, trong nhà sau.",
       vk: [{ t: "Bài 1: Cúng ngoài trời", lines: [KHAN_DAU, LAY_PHAT,
@@ -84,7 +84,7 @@
         "Nay phút giao thừa đêm {ngay_ngan}, năm {nam} đã hết, năm {nam_sau} đến. Con cháu thành tâm sắm lễ, hương hoa, trà quả, kính dâng trước án.",
         "Kính mời các cụ Tổ tiên về ăn Tết cùng con cháu, chứng giám lòng thành.",
         "Cúi xin Tổ tiên phù hộ cho con cháu năm mới bình an, mạnh khỏe, làm ăn thuận lợi, gia đình hòa thuận."].concat(KET) }] },
-    { id: "mung1-tet", group: "Dịp Tết", name: "Văn khấn mùng 1 Tết", short: "Sáng mùng 1 Tết",
+    { id: "mung1-tet", group: "Dịp Tết", name: "Văn khấn mùng 1 Tết", label: "Mùng 1 Tết",
       when: function (from) { return nextDay(from, function (o, Lu) { return Lu.d === 1 && Lu.m === 1 && !Lu.leap; }); },
       prep: "Mâm cỗ hoặc lễ chay tùy nhà, bánh chưng, hương hoa, trà quả, rượu. Cúng buổi sáng mùng 1 Tết.",
       vk: [{ lines: [KHAN_DAU, LAY_PHAT,
@@ -94,7 +94,7 @@
         "Hôm nay là {ngay}, ngày đầu năm mới {nam}. Con cháu thành tâm sắm lễ, hương hoa, trà quả, kính dâng trước án.",
         "Kính mời chư vị Tôn thần và các cụ Tổ tiên về chứng giám lòng thành, thụ hưởng lễ vật.",
         "Cúi xin phù hộ cho cả nhà năm mới bình an, mạnh khỏe, công việc hanh thông, gia đạo hưng long, vạn sự như ý."].concat(KET) }] },
-    { id: "hoa-vang", group: "Dịp Tết", name: "Văn khấn lễ tạ, hóa vàng", short: "Mùng 3 hoặc mùng 4 Tết",
+    { id: "hoa-vang", group: "Dịp Tết", name: "Văn khấn lễ tạ, hóa vàng", label: "Lễ tạ, hóa vàng",
       when: function (from) { return nextDay(from, function (o, Lu) { return Lu.d === 3 && Lu.m === 1 && !Lu.leap; }); },
       prep: "Mâm cỗ tạ, hương hoa, trà quả và vàng mã để hóa. Thường làm vào mùng 3 hoặc mùng 4 Tết, tùy nhà. Khấn xong, chờ hết một tuần hương rồi đem vàng mã đi hóa.",
       vk: [{ lines: [KHAN_DAU, LAY_PHAT,
@@ -108,7 +108,7 @@
   function viecList() {
     var V = (root.TuoiView && root.TuoiView.VIEC) || [];
     return V.filter(function (v) { return v.vk && v.vk.length; }).map(function (v) {
-      return { id: "viec-" + v.id, group: "Việc lớn", name: "Văn khấn " + v.low, short: v.name, prep: v.prep, vk: v.vk, viec: true };
+      return { id: "viec-" + v.id, group: "Việc lớn", name: "Văn khấn " + v.low, label: v.name, prep: v.prep, vk: v.vk, viec: true };
     });
   }
   function all() { return LIST.concat(viecList()); }
@@ -118,6 +118,10 @@
     if (!o) return s.replace("{ngay}", "[ngày, tháng âm lịch]");
     var Lu = lun(o);
     return s.replace("{ngay_ngan}", "ngày " + dayWord(Lu.d) + " " + monthName(Lu)).replace("{ngay}", lunarText(o)).replace("{nam_sau}", L.yearCanChi(Lu.y + 1)).replace("{nam}", L.yearCanChi(Lu.y));
+  }
+  function shortLine(o, today) {
+    var n = jdOf(o) - jdOf(today);
+    return L.WD[(jdOf(o) + 1) % 7] + " " + o.d + "/" + o.m + " · " + (n === 0 ? "hôm nay" : n === 1 ? "ngày mai" : "còn " + n + " ngày");
   }
   function dateLine(o, today) {
     var Lu = lun(o), n = jdOf(o) - jdOf(today);
@@ -135,7 +139,6 @@
   /* Danh sách các bài, chia nhóm */
   function renderList(box, today, onOpen) {
     box.innerHTML = "";
-    box.appendChild(el("p", "vk-intro", "Chọn bài để xem. Ngày âm lịch trong bài tự điền theo ngày cúng gần nhất, có nút chép bài."));
     var groups = {};
     all().forEach(function (b) { (groups[b.group] = groups[b.group] || []).push(b); });
     ["Hằng tháng", "Dịp Tết", "Việc lớn"].forEach(function (g) {
@@ -145,9 +148,9 @@
       var ul = el("ul", "vk-list");
       groups[g].forEach(function (b) {
         var li = el("li"), bt = el("button", "vk-row"); bt.type = "button";
-        bt.appendChild(el("b", null, b.name));
+        bt.appendChild(el("b", null, b.label));
         var o = b.when ? b.when(today) : null;
-        bt.appendChild(el("span", "meta", o ? b.short + " · " + dateLine(o, today) : b.short));
+        if (o) bt.appendChild(el("span", "meta", shortLine(o, today)));
         bt.addEventListener("click", function () { onOpen(b.id, o); });
         li.appendChild(bt); ul.appendChild(li);
       });
@@ -157,12 +160,14 @@
   }
 
   /* Một bài khấn. date: ngày cúng (null thì để trống chỗ ngày) */
-  function renderOne(box, id, date, today, onTuoi) {
+  function renderOne(box, id, date, today) {
     var b = find(id); if (!b) return "";
     if (date === undefined) date = b.when ? b.when(today) : null;
     box.innerHTML = "";
     box.appendChild(el("h2", null, b.name));
     if (date) box.appendChild(el("p", "sub", "Ngày cúng: " + dateLine(date, today)));
+    var cb = el("button", "btn solid tz-copy", "Chép bài khấn"); cb.type = "button";
+    box.appendChild(cb);
     box.appendChild(el("h3", "tz-h3", "Chuẩn bị"));
     box.appendChild(el("p", "tz-prep", b.prep));
     var all = [];
@@ -173,13 +178,7 @@
       lines.forEach(function (s, i) { if (i) q.appendChild(el("br")); q.appendChild(document.createTextNode(s)); });
       box.appendChild(q); all.push(lines.join("\n"));
     });
-    var cb = el("button", "btn solid tz-copy", "Chép bài khấn"); cb.type = "button";
     cb.addEventListener("click", function () { copyText(all.join("\n\n"), cb); });
-    box.appendChild(cb);
-    if (b.viec && onTuoi) {
-      var tb = el("button", "btn vk-tuoi", "Chọn ngày đẹp cho việc này theo tuổi"); tb.type = "button";
-      tb.addEventListener("click", onTuoi); box.appendChild(tb);
-    }
     box.appendChild(el("p", "tz-note", "Bài khấn soạn theo lối văn khấn cổ truyền. Điền họ tên, địa chỉ vào chỗ trong ngoặc vuông. Mỗi vùng, mỗi nhà có thể khấn khác, bạn đọc theo thói quen của gia đình."));
     return b.name;
   }

@@ -312,7 +312,7 @@
 
   /* ---------- Văn khấn (mục riêng ở thanh dưới) ---------- */
   function openVk(id, date) {
-    var name = window.VanKhan.renderOne($("vk-one"), id, date, today, function () { $("go-tuoi").click(); });
+    var name = window.VanKhan.renderOne($("vk-one"), id, date, today);
     show("v-vk1");
     if (name) txt($("title"), name);
   }
