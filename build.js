@@ -363,7 +363,10 @@ ${appCta}
 }
 
 /* ---------- Lịch âm theo tháng ---------- */
+/* Mục "Ngày tốt" soạn sẵn cho từng tháng (giữ nguyên số liệu, không tính lại) */
+const NGAYTOT_THANG = JSON.parse(fs.readFileSync(path.join(__dirname, "src", "ngaytot-thang.json"), "utf8"));
 MONTHS.forEach(({ m, y }, idx) => {
+  const NT = NGAYTOT_THANG[`${y}-${m}`];
   const n = daysIn(m, y), first = L.solar2lunar(1, m, y), last = L.solar2lunar(n, m, y);
   const rows = [], fests = [], terms = [], firsts = [];
   let prevTerm = L.dayInfo(1, m, y).term;
@@ -381,6 +384,7 @@ MONTHS.forEach(({ m, y }, idx) => {
   const intro = `Tháng ${m}/${y} dương lịch bắt đầu từ ngày ${first.d} tháng ${LM[first.m]} và kết thúc vào ngày ${last.d} tháng ${LM[last.m]} âm lịch, thuộc ${yearsTxt}.`;
   const prev = MONTHS[idx - 1], next = MONTHS[idx + 1];
   const faq = [
+    ...(NT ? NT.faq : []),
     [`Mùng 1 và rằm tháng ${m}/${y} vào ngày nào?`, firsts.length ? `Trong tháng ${m}/${y}: ${firsts.join("; ")}.` : "Tháng này không có ngày mùng 1 hay rằm."],
     [`Tháng ${m}/${y} có ngày lễ nào?`, fests.length ? fests.join(", ") + "." : "Tháng này không có ngày lễ, Tết lớn."],
   ];
@@ -390,14 +394,14 @@ MONTHS.forEach(({ m, y }, idx) => {
 ${firsts.length ? `<p>Các ngày cúng lễ trong tháng: ${firsts.join("; ")}.</p>` : ""}
 ${terms.length ? `<p>Tiết khí đổi trong tháng: ${terms.join(", ")}.</p>` : ""}
 ${fests.length ? `<p>Ngày lễ, Tết: ${fests.join(", ")}.</p>` : ""}</section>
-<section class="card"><h2>Chi tiết từng ngày</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Dương</th><th>Âm</th><th>Ngày</th><th>Ghi chú</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>
+${NT ? NT.section + "\n" : ""}<section class="card"><h2>Chi tiết từng ngày</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Dương</th><th>Âm</th><th>Ngày</th><th>Ghi chú</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>
 ${faqHtml(faq)}
 </div><aside class="stack">
 <section class="card"><h2>Đếm ngược Tết 2027</h2>${countHtml(true)}<p style="margin:10px 0 0"><a href="dem-nguoc-tet-2027.html">Các mốc ngày Tết</a></p></section>
 <section class="card"><h2>Tra ngày khác</h2><div class="chips"><a href="doi-lich-am-duong.html">Đổi ngày âm dương</a><a href="gio-hoang-dao-hom-nay.html">Giờ hoàng đạo</a><a href="lich-am-2027.html">Lịch âm 2027</a></div></section>
 ${appCta}
 </aside></div>`;
-  pages.push(page({ file: monthSlug(m, y), nav: "lich-am-2027.html", title: `Lịch âm tháng ${m} năm ${y} – Lịch vạn niên tháng ${m}/${y} | Tờ Lịch`, desc: `Lịch âm tháng ${m}/${y}: ngày âm từng ngày, can chi, mùng 1, rằm, tiết khí và ngày lễ. ${intro}`, h1: `Lịch âm tháng ${m}/${y}`, lead: intro, crumbs: [["lich-am-2027.html", "Lịch âm 2027"], [monthSlug(m, y), `Tháng ${m}/${y}`]], body, schema: [faqSchema(faq)] }));
+  pages.push(page({ file: monthSlug(m, y), nav: "lich-am-2027.html", title: NT ? NT.title : `Lịch âm tháng ${m} năm ${y} – Lịch vạn niên tháng ${m}/${y} | Tờ Lịch`, desc: NT ? NT.desc : `Lịch âm tháng ${m}/${y}: ngày âm từng ngày, can chi, mùng 1, rằm, tiết khí và ngày lễ. ${intro}`, h1: `Lịch âm tháng ${m}/${y}`, lead: intro, crumbs: [["lich-am-2027.html", "Lịch âm 2027"], [monthSlug(m, y), `Tháng ${m}/${y}`]], body, schema: [faqSchema(faq)] }));
 });
 
 /* ---------- Lịch âm 2027 (trang tổng) ---------- */
