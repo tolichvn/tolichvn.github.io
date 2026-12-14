@@ -350,11 +350,11 @@
       var base = (o.y * 10000 + o.m * 100 + o.d) * 10;
       var extra = { y: o.y, m: o.m, d: o.d };
       if (p.morning) {
-        var at = vnTime(o.d, o.m, o.y, 6, 30);
+        var at = vnTime(o.d, o.m, o.y, 6, 0);
         if (at > nowMs + 60000) list.push({ id: base + 1, title: "Hôm nay " + lc(name), body: "Ngày " + I.day + ". Giờ hoàng đạo: " + hrs + ".", schedule: { at: new Date(at), allowWhileIdle: true }, channelId: CHANNEL, smallIcon: "ic_stat_tolich", iconColor: "#c8202c", isExactNotification: false, sound: "default", extra: extra });
       }
       if (p.evening) {
-        var pv = fromJd(start + i - 1), at2 = vnTime(pv.d, pv.m, pv.y, 19, 0);
+        var pv = fromJd(start + i - 1), at2 = vnTime(pv.d, pv.m, pv.y, 18, 0);
         if (at2 > nowMs + 60000) list.push({ id: base + 2, title: "Mai là " + lc(name), body: "Ngày mai " + o.d + "/" + o.m + ". Nhớ chuẩn bị hương hoa, mâm cúng.", schedule: { at: new Date(at2), allowWhileIdle: true }, channelId: CHANNEL, smallIcon: "ic_stat_tolich", iconColor: "#c8202c", isExactNotification: false, sound: "default", extra: extra });
       }
     }
@@ -500,13 +500,13 @@
   setInterval(refreshDay, 60000);
   reschedule();
 
-  /* Lần đầu mở app: hỏi quyền gửi thông báo rồi tự bật nhắc tối hôm trước (19 giờ) cho mùng 1, rằm.
+  /* Lần đầu mở app: hỏi quyền gửi thông báo rồi tự bật cả hai lần nhắc mùng 1, rằm: 18 giờ tối hôm trước và 6 giờ sáng hôm đó.
      Chỉ hỏi khi người dùng chưa từng chọn gì; tắt lại ở nút chuông. */
   if (Notif && !store("tl_remind")) {
     setTimeout(function () {
       ensurePermission().then(function (ok) {
         if (store("tl_remind")) return;
-        store("tl_remind", { morning: false, evening: !!ok });
+        store("tl_remind", { morning: !!ok, evening: !!ok });
         setBell();
         if (ok) reschedule();
       });
