@@ -98,6 +98,43 @@ const upHtml = up.slice(0, 7).map((u) => {
 }).join("");
 html = html.replace(/(<ul class="up-list[^"]*" data-up-list>)[\s\S]*?(<\/ul>)/, "$1" + upHtml + "$2");
 
+// Mục "Chi tiết lịch âm hôm nay": chữ nằm sẵn trong HTML để Google đọc được, ghi rõ ngày nên không sợ lệch
+const allHours = [];
+for (let j = 0; j < 12; j++) allHours.push({ good: I.hd[j] === "1", text: L.hourName(I.dayCan, j) + " (" + L.hourRange(j) + ")" });
+const hoursOf = (good) => allHours.filter((h) => h.good === good).map((h) => h.text).join(", ");
+const tuoiText = (arr) => arr.map((x) => x.chi + " (" + x.con + ")").join(", ");
+const dmy = s.d + "/" + s.m + "/" + s.y;
+const detailHtml =
+  "<p>" + esc(L.WD[I.dow] + ", ngày " + dmy + " dương lịch là ngày " + Lu.d + " tháng " + L.LM[Lu.m] + (Lu.leap ? " (nhuận)" : "") + " năm " + I.year + " âm lịch. Ngày " + I.day + ", tháng " + I.month + ", năm " + I.year + ", tiết " + I.term + ". Ngũ hành nạp âm của ngày: " + L.napAm(I.dayCan, I.dayChi) + ".") + "</p>" +
+  "<p>" + esc("Thần coi ngày: " + G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)") + ". Trực " + L.TRUC[I.truc] + "." + (K.length ? " Ngày " + K.map((k) => k.name).join(", ") + "." : "") + " Tuổi hợp: " + tuoiText(T.hop) + ". Tuổi kỵ: " + tuoiText(T.ky) + ".") + "</p>" +
+  "<p>" + esc("Giờ hoàng đạo ngày " + dmy + ": " + hoursOf(true) + ".") + "</p>" +
+  "<p>" + esc("Giờ hắc đạo: " + hoursOf(false) + ".") + "</p>" +
+  "<p>" + esc("Hướng xuất hành: Hỷ thần hướng " + H.hy + ", Tài thần hướng " + H.tai + ".") + "</p>" +
+  '<p class="sub">Theo lịch truyền thống, chỉ để tham khảo. Xem thêm <a href="gio-hoang-dao-hom-nay.html">giờ hoàng đạo hôm nay</a> và <a href="xem-theo-tuoi.html">xem ngày theo tuổi</a>.</p>';
+const fillHome = (key, inner) => {
+  const re = new RegExp('(<div data-home="' + key + '">)[\\s\\S]*?(</div>)');
+  if (!re.test(html)) throw new Error("Không tìm thấy ô data-home=" + key + " trong index.html");
+  html = html.replace(re, (_, open, close) => open + inner + close);
+};
+fillHome("detail", detailHtml);
+
+// Mục "Lịch âm từng ngày": link thẳng tới trang của từng ngày trong tháng này và tháng sau (chỉ những trang có thật)
+function monthLinks(m, y) {
+  const out = [];
+  for (let k = 0, o = { d: 1, m, y }; o.m === m; k++, o = L.jdToDate(L.jdFromDate(1, m, y) + k)) {
+    const page = "ngay-" + o.d + "-thang-" + o.m + "-nam-" + o.y + ".html";
+    if (fs.existsSync(path.join(ROOT, page))) out.push('<a href="' + page + '">' + o.d + "/" + o.m + "</a>");
+    if (k > 40) break;
+  }
+  return out;
+}
+const nextM = s.m === 12 ? { m: 1, y: s.y + 1 } : { m: s.m + 1, y: s.y };
+const daysHtml = [{ m: s.m, y: s.y }, nextM].map((mm) => {
+  const links = monthLinks(mm.m, mm.y);
+  return links.length ? "<h2>" + esc("Lịch âm từng ngày tháng " + mm.m + "/" + mm.y) + '</h2><p class="chips">' + links.join("") + "</p>" : "";
+}).join("");
+fillHome("days", daysHtml);
+
 // Đồng hồ đếm ngược Tết: điền số ngày (giờ, phút, giây để trình duyệt tự chạy)
 html = html.replace(/(<div class="count[^"]*" data-countdown="(\d{4})-(\d{2})-(\d{2})T[^"]*"[^>]*><div><b>)[^<]*(<\/b>)/, (m, open, ty, tm, td, close) => {
   const days = Math.max(0, L.jdFromDate(+td, +tm, +ty) - jdOf(s) - 1);
