@@ -44,10 +44,17 @@ await ev("window.scrollTo(0, 900)"); await sleep(500); shot("02-hom-nay-duoi");
 await ev("window.scrollTo(0, 0)"); await sleep(300);
 
 // Chạm thật vào màn hình (adb input tap) để chắc các tab và nút nhận được ngón tay, không chỉ nhận lệnh click bằng mã
+// WebView có thể nằm lệch so với màn hình (thanh trạng thái): chạm thử một điểm giữa màn để đo độ lệch
+await ev("window.__cy=null;document.addEventListener('click',e=>{window.__cy=[e.clientX,e.clientY]},{capture:true,once:true})");
+sh("adb shell input tap 540 1100"); await sleep(800);
+const cal = JSON.parse(await ev("JSON.stringify([window.__cy, devicePixelRatio])"));
+const off = cal[0] ? [540 - cal[0][0] * cal[1], 1100 - cal[0][1] * cal[1]] : [0, 0];
+log("do-lech-cham", { cal, off });
 const tapOn = async (sel) => {
-  const p = JSON.parse(await ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return 'null';e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return JSON.stringify([Math.round((r.left+r.width/2)*devicePixelRatio),Math.round((r.top+r.height/2)*devicePixelRatio)])})()`));
-  if (!p) return false;
-  sh(`adb shell input tap ${p[0]} ${p[1]}`); await sleep(900); return true;
+  if ((await ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return 'null';e.scrollIntoView({block:'center'});return 'ok'})()`)) !== "ok") return false;
+  await sleep(400);
+  const p = JSON.parse(await ev(`(()=>{const r=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect();return JSON.stringify([(r.left+r.width/2)*devicePixelRatio,(r.top+r.height/2)*devicePixelRatio])})()`));
+  sh(`adb shell input tap ${Math.round(p[0] + off[0])} ${Math.round(p[1] + off[1])}`); await sleep(900); return true;
 };
 const view = () => ev("[...document.querySelectorAll('.view.on')].map(v=>v.id).join(',')");
 await tapOn(".tabs button[data-v=v-month]"); log("tap-lich", await view()); shot("03-lich-thang");
@@ -78,7 +85,7 @@ shot("08-nhac-ngay");
 log("pending", await ev("capacitorLocalNotifications.LocalNotifications.getPending().then(r=>r.notifications.length+' | first: '+JSON.stringify(r.notifications[0]&&{t:r.notifications[0].title,at:r.notifications[0].schedule&&r.notifications[0].schedule.at}))"));
 await ev("document.getElementById('r-close').click()");
 log("plugins-moi", await ev("['Geolocation','Preferences','Share','Filesystem'].map(n=>n+':'+Capacitor.isPluginAvailable(n))"));
-log("test-notif", await ev("capacitorLocalNotifications.LocalNotifications.schedule({notifications:[{id:7,title:'Hôm nay rằm tháng Mười một',body:'Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.',channelId:'nhac-ngay'}]}).then(()=>'ok',e=>String(e))"));
+log("test-notif", await ev("Promise.race([new Promise(r=>setTimeout(()=>r('qua 8 giay'),8000)),capacitorLocalNotifications.LocalNotifications.schedule({notifications:[{id:7,title:'Hôm nay rằm tháng Mười một',body:'Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.',channelId:'nhac-ngay'}]}).then(()=>'ok',e=>String(e))])")); // nếu máy ảo không trả lời thì bỏ qua sau 8 giây
 await sleep(2500);
 sh("adb shell cmd statusbar expand-notifications"); await sleep(2000); shot("09-thong-bao");
 sh("adb shell cmd statusbar collapse"); await sleep(800);
