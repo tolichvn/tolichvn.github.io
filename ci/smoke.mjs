@@ -85,7 +85,7 @@ shot("08-nhac-ngay");
 log("pending", await ev("capacitorLocalNotifications.LocalNotifications.getPending().then(r=>r.notifications.length+' | first: '+JSON.stringify(r.notifications[0]&&{t:r.notifications[0].title,at:r.notifications[0].schedule&&r.notifications[0].schedule.at}))"));
 await ev("document.getElementById('r-close').click()");
 log("plugins-moi", await ev("['Geolocation','Preferences','Share','Filesystem'].map(n=>n+':'+Capacitor.isPluginAvailable(n))"));
-log("test-notif", await ev("Promise.race([new Promise(r=>setTimeout(()=>r('qua 8 giay'),8000)),capacitorLocalNotifications.LocalNotifications.schedule({notifications:[{id:7,title:'Hôm nay rằm tháng Mười một',body:'Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.',channelId:'nhac-ngay'}]}).then(()=>'ok',e=>String(e))])")); // nếu máy ảo không trả lời thì bỏ qua sau 8 giây
+log("test-notif", await ev("Promise.race([new Promise(r=>setTimeout(()=>r('qua 8 giay'),8000)),capacitorLocalNotifications.LocalNotifications.schedule({notifications:[{id:7,title:'Hôm nay rằm tháng Mười một',body:'Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.',channelId:'nhac-ngay',isExactNotification:false}]}).then(()=>'ok',e=>String(e))])")); // nếu máy ảo không trả lời thì bỏ qua sau 8 giây
 await sleep(2500);
 sh("adb shell cmd statusbar expand-notifications"); await sleep(2000); shot("09-thong-bao");
 sh("adb shell cmd statusbar collapse"); await sleep(800);
