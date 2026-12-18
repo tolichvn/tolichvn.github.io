@@ -18,8 +18,8 @@ img{display:block;max-width:100%}
 [hidden]{display:none!important}
 
 /* Đầu trang */
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(var(--st) + 8px) 14px 8px;background:var(--paper);border-bottom:3px solid var(--red)}
-.mark{width:30px;height:34px;flex:none;border-radius:4px 4px 7px 7px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1rem;box-shadow:inset 0 6px 0 rgba(0,0,0,.18)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(var(--st) + 8px) 14px 8px;background:var(--paper);border-bottom:3px solid var(--ink)}
+.mark{width:36px;height:36px;border-radius:9px;display:block;flex:none}
 .top h1{margin:0;flex:1;font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.2}
 .icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;cursor:pointer}
 .icon-btn svg{width:22px;height:22px;fill:var(--text)}
@@ -51,6 +51,7 @@ main{padding:14px 14px calc(var(--tabs) + var(--sb) + 18px);max-width:640px;marg
 .my{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--day)}
 .big{font-family:var(--display);font-weight:700;font-size:7.4rem;line-height:.98;color:var(--day);font-variant-numeric:lining-nums}
 .wd{font-family:var(--display);font-weight:700;font-size:1.7rem;color:var(--day);line-height:1.2}
+.clock{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--day);line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums lining-nums}
 .fest{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font-weight:600;font-size:.82rem;padding:3px 10px;border-radius:4px}
 .lunar{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding-top:12px;border-top:2px solid var(--day);text-align:left}
 .lunar>div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-right:12px;min-width:0}
@@ -140,13 +141,14 @@ main{padding:14px 14px calc(var(--tabs) + var(--sb) + 18px);max-width:640px;marg
 .count b{display:block;font-family:var(--display);font-weight:700;font-size:2.8rem;line-height:1;font-variant-numeric:lining-nums tabular-nums}
 .count small{font-size:.84rem;color:var(--muted)}
 .sheets-left{margin:8px 0 0}
+.gt-preview{display:flex;width:100%;margin-top:12px;border-color:var(--red);color:var(--red)}
 .tbl{width:100%;border-collapse:collapse;font-size:.92rem}
 .tbl td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
 .tbl tr:first-child td{border-top:0}
 .tbl td:last-child{font-weight:600;text-align:right;white-space:nowrap;padding-left:10px}
 
 /* Thanh chuyển mục */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--sb)}
 .tabs button{height:var(--tabs);border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.74rem;font-weight:600;color:var(--muted);cursor:pointer}
 .tabs svg{width:24px;height:24px;fill:currentColor}
 .tabs button[aria-current=page]{color:var(--red)}
@@ -162,7 +164,7 @@ main{padding:14px 14px calc(var(--tabs) + var(--sb) + 18px);max-width:640px;marg
 .switch input:checked{background:var(--green)}
 .switch input:checked::after{transform:translateX(18px)}
 .panel .result{margin:8px 0 0}
-.panel-foot{display:flex;justify-content:flex-end;margin-top:14px}
+.panel-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 .about{color:var(--muted);font-size:.78rem;margin:16px 0 0}
 
 @media (prefers-reduced-motion:reduce){.sheet,.switch input,.switch input::after{transition:none}}
@@ -248,3 +250,33 @@ html.lg-text .icon-btn.txt{background:var(--gold-soft)}
 .daynav .btn{white-space:nowrap}
 html.lg-text .daynav .btn{padding:7px 10px;font-size:.82rem}
 .tz-vkt{margin:12px 0 0;font-weight:700;color:var(--ink)}
+
+/* Xem theo tuổi: chọn Nam/Nữ, lật năm, bấm đổi ngày (giống bản web) */
+.tz-yhead{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.tz-yhead .tz-ytitle{margin:0;flex:1;text-align:center}
+.tz-arrow.sm{width:32px;height:32px;min-width:32px;font-size:1.1rem}
+.tz-arrow:disabled{opacity:.3;cursor:default}
+.tz-ynow{display:block;margin:0 auto 8px;border:0;background:none;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px 8px}
+.tz-ylist.two{grid-template-columns:repeat(2,1fr);margin-top:8px}
+.tz-gioi{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.tz-gioi .lab{font-size:.82rem;color:var(--muted);margin-right:auto}
+.tz-gbtn{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.85rem;font-weight:600;padding:5px 14px;border-radius:999px;cursor:pointer;min-height:32px}
+.tz-gbtn.on{background:var(--ink);color:var(--paper,#fff);border-color:var(--ink)}
+.tz-gbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tz-gnote{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
+.tz-dmid{position:relative;cursor:pointer;border-radius:8px}
+.tz-dmid .tz-dhint{color:var(--ink);font-weight:600;text-decoration:underline;margin-top:2px}
+.tz-pick{display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font:inherit;color:var(--text)}
+.tz-dmid:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+/* Văn khấn */
+.vk-go{display:flex;width:100%;margin-top:12px;padding:10px 14px;font-size:.95rem;border-color:var(--red);color:var(--red)}
+.vk-list{list-style:none;margin:6px 0 0;padding:0}
+.vk-list li+li{border-top:1px solid var(--line)}
+.vk-row{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 2px;font:inherit;color:var(--text);cursor:pointer}
+.vk-row b{display:block;font-size:1rem}
+.vk-row .meta{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
+.vk-row:active{background:var(--paper-2,#f3f1e8)}
+#vk-one .tz-copy{display:flex;width:100%;margin-top:12px}
+#vk-one .tz-h3{margin:18px 0 8px;font-size:1rem;font-weight:700}
+#vk-box .card+.card{margin-top:12px}
+.tz-hk{margin:0 0 12px}.tz-do{margin:12px 0 0}

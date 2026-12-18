@@ -13,6 +13,6 @@ sleep 15
 timeout 300 node ci/smoke.mjs || echo "SMOKE FAILED" > out/smoke-failed.txt
 adb shell am start -W -n com.tolichvannien.app/.WidgetPreviewActivity
 sleep 5
-adb exec-out screencap -p > out/08-widget.png
+adb exec-out screencap -p > out/10-widget.png
 adb logcat -d > out/logcat-full.txt
 grep -E "AndroidRuntime|Capacitor|chromium|FATAL|TolichWidget" out/logcat-full.txt | tail -400 > out/logcat.txt || true

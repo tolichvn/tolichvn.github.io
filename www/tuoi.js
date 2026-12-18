@@ -33,21 +33,19 @@
           "lines": [
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
-            "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy Quan Đương niên Hành khiển Thái tuế chí đức Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng chư vị Đại vương.",
-            "Con kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Tài thần, Định phúc Táo quân cùng chư vị Tôn thần.",
-            "Con kính lạy các vị Thần linh cai quản trong khu vực này.",
-            "Tín chủ con là: [họ tên], ngụ tại: [địa chỉ].",
-            "Hôm nay là {ngay}, ngày lành tháng tốt, tín chủ con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, đốt nén tâm hương dâng lên trước án.",
-            "Nhân ngày khai trương [tên cửa hàng, công ty] tại [địa chỉ], chúng con kính cáo chư vị Tôn thần được biết.",
-            "Cúi xin các ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ cho việc buôn bán được hanh thông, khách hàng đông đúc, tài lộc dồi dào, mọi sự như ý.",
-            "Tín chủ con lại kính mời các vị Tiền chủ, Hậu chủ ngụ tại nơi đây cùng về hưởng lễ, phù hộ cho chúng con làm ăn thuận lợi.",
+            "Con kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Tài thần, Định phúc Táo quân, chư vị Tôn thần.",
+            "Con kính lạy các Thần linh cai quản trong khu vực này.",
+            "Tín chủ (chúng) con là: [họ tên].",
+            "Hôm nay là {ngay}, tín chủ con thành tâm sắm lễ, quả cau lá trầu, hương đăng hoa quả, thắp nén tâm hương dâng lên trước án, lòng thành tâu rằng: tín chủ con xây cất (hoặc thuê được) một [cửa hàng, văn phòng, nhà xưởng] tại: [địa chỉ].",
+            "Nay chúng con muốn khai trương khởi đầu việc kinh doanh (hoặc sản xuất) phục vụ nhân sinh. Do đó chúng con chọn được ngày lành tháng tốt, sắm sanh lễ vật, cáo yết Tôn thần, dâng cúng Bách linh, cúi xin soi xét.",
+            "Chúng con kính mời quan Đương niên, quan Đương cảnh, quan Thần linh Thổ địa, Định phúc Táo quân, các ngài Địa chúa Long mạch cùng tất cả các Thần linh cai quản khu vực này.",
+            "Tín chủ chúng con lại xin phổ cáo với các vị Tiền chủ, Hậu chủ cùng chư vị Hương linh, y thảo phụ mộc ngụ trong khu vực này, xin mời các vị tới đây thụ hưởng lễ vật, phù trì tín chủ làm ăn buôn bán gặp nhiều may mắn, trăm sự thuận lợi.",
             "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
             "Nam mô A Di Đà Phật! (3 lần)"
           ]
         }
-      ]
+      ],
+      "src": "sach"
     },
     {
       "id": "xuat-hanh",
@@ -77,9 +75,9 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng các vị Thần linh cai quản trong nhà.",
+            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.",
             "Con kính lạy các cụ Tổ tiên nội ngoại họ [họ] cùng hương linh gia tiên.",
-            "Tín chủ con là: [họ tên], ngụ tại: [địa chỉ].",
+            "Tín chủ (chúng) con là: [họ tên], ngụ tại: [địa chỉ].",
             "Hôm nay là {ngay}, tín chủ con thành tâm sắm lễ, hương hoa, trà quả, thắp nén tâm hương dâng lên trước án.",
             "Con sắp lên đường đi [nơi đến] để [học tập, làm ăn, công tác], kính cáo chư vị Tôn thần và Tổ tiên được biết.",
             "Cúi xin các ngài và Tổ tiên phù hộ cho con thượng lộ bình an, đi đến nơi về đến chốn, mọi việc hanh thông, cầu được ước thấy.",
@@ -118,7 +116,7 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân.",
+            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.",
             "Con kính lạy các cụ Tổ tiên nội ngoại họ [họ], các vị Tiên linh cùng hương linh gia tiên.",
             "Tín chủ con là: [họ tên người chủ hôn], ngụ tại: [địa chỉ].",
             "Hôm nay là {ngay}, ngày lành tháng tốt, nhân lễ [ăn hỏi, thành hôn] của con (cháu) chúng con là [tên] kết duyên cùng [tên], gia đình chúng con thành tâm sắm lễ trầu cau, hương hoa, trà quả, dâng lên trước án.",
@@ -162,19 +160,20 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy Quan Đương niên Hành khiển Thái tuế chí đức Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân, Long mạch Tôn thần.",
-            "Con kính lạy các ngài Ngũ phương, Ngũ thổ, Phúc đức chính thần cùng các vị Thần linh cai quản khu đất này.",
-            "Tín chủ con là: [họ tên], ngụ tại: [địa chỉ].",
-            "Hôm nay là {ngay}, ngày lành tháng tốt, tín chủ con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, đốt nén tâm hương dâng lên trước án.",
-            "Tín chủ con khởi công động thổ xây dựng [nhà ở, công trình] tại [địa chỉ khu đất], kính cáo chư vị Tôn thần, xin cho phép được động thổ.",
-            "Cúi xin các ngài chứng giám lòng thành, phù hộ cho việc xây dựng thuận buồm xuôi gió, thợ thuyền bình an, công trình vững bền, gia đạo hưng long.",
-            "Tín chủ con lại kính mời các vị Tiền chủ, Hậu chủ, các vong linh y thảo phụ mộc trong khu đất này cùng về hưởng lễ, chứng giám và phù hộ cho chúng con.",
+            "Con kính lạy Quan Đương niên.",
+            "Con kính lạy các Tôn thần bản xứ.",
+            "Tín chủ (chúng) con là: [họ tên].",
+            "Ngụ tại: [địa chỉ].",
+            "Hôm nay là {ngay}, tín chủ con thành tâm sắm lễ, quả cau lá trầu, hương hoa trà quả, thắp nén tâm hương dâng lên trước án, có lời thưa rằng: Hôm nay tín chủ con khởi tạo ngôi đương cơ trụ trạch để làm nơi cư ngụ cho gia đình con cháu. Nay chọn được ngày lành tháng tốt, kính cáo chư vị linh thần, cúi mong soi xét và cho phép được động thổ.",
+            "Tín chủ con lòng thành, lễ vật dâng lên trước án, thành tâm kính mời: ngài Kim niên Đương cai Thái tuế chí đức Tôn thần, ngài Bản cảnh Thành hoàng chư vị Đại vương, ngài Bản xứ Thần linh Thổ địa, ngài Định phúc Táo quân, các ngài Địa chúa Long mạch Tôn thần và tất cả các vị Thần linh cai quản trong khu vực này.",
+            "Cúi xin các Ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, độ cho chúng con được vạn sự tốt lành, công việc hanh thông, chủ thợ được bình an, ngày tháng hưởng phần lợi lạc, âm phù dương trợ, sở cầu như ý, sở nguyện tòng tâm.",
+            "Tín chủ lại xin phổ cáo với các vị Tiền chủ, Hậu chủ và các vị Hương linh, cô hồn y thảo phụ mộc phảng phất quanh khu vực này, xin mời các vị tới đây thụ hưởng lễ vật, phù trì tín chủ cũng như chủ thợ đôi bên, khiến cho an lạc, công việc chóng thành, muôn sự như ý.",
             "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
             "Nam mô A Di Đà Phật! (3 lần)"
           ]
         }
-      ]
+      ],
+      "src": "sach"
     },
     {
       "id": "nhap-trach",
@@ -205,12 +204,13 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, Long mạch Tôn thần và các vị Thần linh cai quản trong khu vực này.",
-            "Tín chủ con là: [họ tên], sinh năm [năm sinh].",
-            "Hôm nay là {ngay}, ngày lành tháng tốt, gia đình chúng con dọn về ở tại [địa chỉ nhà mới].",
-            "Chúng con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, đốt nén tâm hương dâng lên trước án, kính cáo chư vị Tôn thần.",
-            "Cúi xin các ngài cho phép gia đình chúng con được nhập trạch, cư ngụ lâu dài nơi đây; phù hộ cho cả nhà mạnh khỏe, bình an, công việc hanh thông, gia đạo hưng thịnh.",
+            "Con kính lạy các ngài Thần linh bản xứ cai quản trong khu vực này.",
+            "Tín chủ (chúng) con là: [họ tên].",
+            "Hôm nay là {ngay}, tín chủ con thành tâm sắm lễ, quả cau lá trầu, hương hoa trà quả, thắp nén tâm hương dâng lên trước án. Trước bản tọa chư vị Tôn thần, tín chủ con kính cẩn tâu trình:",
+            "Các vị Thần linh, thông minh chính trực, giữ ngôi tam thai, nắm quyền tạo hóa, thể đức hiếu sinh, phù hộ dân lành, bảo vệ sinh linh, nêu cao chính đạo.",
+            "Nay gia đình chúng con hoàn tất tân gia, chọn được ngày lành dọn đến cư ngụ, kê giường nhóm lửa, kính lễ khánh hạ. Cầu xin chư vị minh Thần cho chúng con được nhập vào nhà mới tại: [địa chỉ nhà mới] và lập bát nhang thờ chư vị Tôn thần. Chúng con xin phép chư vị Tôn thần cho rước vong linh gia tiên chúng con về ở nơi này để thờ phụng.",
+            "Chúng con cầu xin chư vị minh Thần gia ân tác phúc, độ cho gia quyến chúng con an ninh, khang thái, làm ăn tiến tới, tài lộc dồi dào, vạn sự như ý, vạn điều tốt lành.",
+            "Tín chủ lại mời các vong linh Tiền chủ, Hậu chủ ở trong nhà này, đất này xin cùng về đây chiêm ngưỡng Tôn thần, thụ hưởng lễ vật, phù hộ cho tín chủ con sức khỏe dồi dào, an khang, thịnh vượng.",
             "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
             "Nam mô A Di Đà Phật! (3 lần)"
           ]
@@ -219,16 +219,17 @@
           "t": "Bài 2: Khấn gia tiên",
           "lines": [
             "Nam mô A Di Đà Phật! (3 lần)",
-            "Con kính lạy các cụ Tổ tiên nội ngoại họ [họ] cùng hương linh gia tiên.",
-            "Tín chủ con là: [họ tên].",
-            "Hôm nay là {ngay}, gia đình con dọn về nhà mới tại [địa chỉ nhà mới], thành tâm sắm lễ, hương hoa, trà quả, kính dâng trước án.",
-            "Kính mời các cụ Tổ tiên về ngự nơi nhà mới, chứng giám lòng thành của con cháu.",
-            "Cúi xin Tổ tiên phù hộ cho con cháu bình an, mạnh khỏe, làm ăn thuận lợi, gia đình hòa thuận.",
-            "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin chứng giám.",
+            "Kính lạy Tổ tiên nội ngoại họ [họ].",
+            "Hôm nay là {ngay}.",
+            "Gia đình chúng con mới dọn đến đây là: [địa chỉ nhà mới].",
+            "Chúng con thành tâm sắm lễ, quả cau lá trầu, hương hoa trà quả, thắp nén tâm hương dâng lên trước ban thờ các cụ nội ngoại gia tiên. Nhờ hồng phúc tổ tiên, ông bà cha mẹ, chúng con đã tạo lập được ngôi nhà mới. Nhân chọn được ngày lành tháng tốt, thiết lập án thờ, kê giường nhóm lửa, kính lễ khánh hạ.",
+            "Cúi xin các cụ, ông bà cùng chư vị Hương linh nội ngoại họ [họ] thương xót con cháu, chứng giám lòng thành, giáng phó linh sàng thụ hưởng lễ vật, phù hộ độ trì cho chúng con lộc tài vượng tiến, gia đạo hưng long, cháu con được bình an mạnh khỏe.",
+            "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
             "Nam mô A Di Đà Phật! (3 lần)"
           ]
         }
-      ]
+      ],
+      "src": "sach"
     },
     {
       "id": "mua-xe",
@@ -256,9 +257,9 @@
             "Nam mô A Di Đà Phật! (3 lần)",
             "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
             "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
-            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân.",
+            "Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.",
             "Con kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Tài thần cùng các vị Thần linh cai quản đường sá trong khu vực này.",
-            "Tín chủ con là: [họ tên], ngụ tại: [địa chỉ].",
+            "Tín chủ (chúng) con là: [họ tên], ngụ tại: [địa chỉ].",
             "Hôm nay là {ngay}, ngày lành tháng tốt, tín chủ con vừa sắm được chiếc xe [loại xe], biển số [biển số], thành tâm sửa biện hương hoa, lễ vật, trà quả, dâng lên trước án.",
             "Cúi xin các ngài chứng giám lòng thành, phù hộ cho tín chủ con lái xe an toàn, thượng lộ bình an, đi đến nơi về đến chốn, xe cộ bền tốt, công việc hanh thông.",
             "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.",
@@ -274,6 +275,9 @@
   var KEY_Y = "tl_namsinh";
   function store(v) { try { if (v == null) localStorage.removeItem(KEY_Y); else localStorage.setItem(KEY_Y, String(v)); } catch (e) {} }
   function load() { try { var v = +localStorage.getItem(KEY_Y); return v >= 1900 && v <= 2100 ? v : null; } catch (e) { return null; } }
+  var KEY_G = "tl_gioi";
+  function storeG(v) { try { localStorage.setItem(KEY_G, v); } catch (e) {} }
+  function loadG() { try { var v = localStorage.getItem(KEY_G); return v === "nam" || v === "nu" ? v : null; } catch (e) { return null; } }
   function shift(s, n) { return L.jdToDate(L.jdFromDate(s.d, s.m, s.y) + n); }
   function same(a, b) { return a.y === b.y && a.m === b.m && a.d === b.d; }
   function chiOf(by) { return (by + 8) % 12; }
@@ -308,6 +312,17 @@
     for (var i = 1; i <= 150 && out.length < n; i++) { d = shift(s, i); if (judge(d, x, v).lv === 2) out.push(d); }
     return out;
   }
+  /* Ngày đẹp sắp tới cho tuổi x: mỗi ngày kèm những việc được chấm Tốt. Tính từ hôm nay, tối đa `span` ngày, lấy `n` ngày đầu. */
+  function upcoming(from, x, n, span) {
+    var out = [], d, vs;
+    for (var i = 0; i < span && out.length < n; i++) {
+      d = shift(from, i);
+      vs = VIEC.filter(function (v) { return judge(d, x, v).lv === 2; });
+      if (vs.length) out.push({ d: d, viec: vs, i: i });
+    }
+    return out;
+  }
+  function untilText(i) { return i === 0 ? "Hôm nay" : i === 1 ? "Ngày mai" : "Còn " + i + " ngày"; }
   function dayLabel(s) { var I = L.dayInfo(s.d, s.m, s.y); return WDS[I.dow] + " " + s.d + "/" + s.m + " (âm " + I.lunar.d + "/" + I.lunar.m + ")"; }
   function lunarText(s) { var I = L.dayInfo(s.d, s.m, s.y), Lu = I.lunar; return "ngày " + Lu.d + " tháng " + L.LM[Lu.m] + (Lu.leap ? " nhuận" : "") + " năm " + I.year; }
   /* Hạn của năm (Kim lâu, Hoang ốc, Tam tai) cho tuổi mụ trong năm âm của ngày đang xem */
@@ -337,8 +352,15 @@
       var bar = el("div", "tz-date"), I = L.dayInfo(st.cur.d, st.cur.m, st.cur.y);
       bar.appendChild(btn("tz-arrow", "‹", function () { st.cur = shift(st.cur, -1); draw(); }));
       var mid = el("div", "tz-dmid");
-      mid.appendChild(el("b", null, (same(st.cur, st.today) ? "Hôm nay, " : "") + L.WD[I.dow].toLowerCase() + " " + st.cur.d + "/" + st.cur.m));
+      mid.appendChild(el("b", null, (same(st.cur, st.today) ? "Hôm nay, " : "") + L.WD[I.dow].toLowerCase() + " " + st.cur.d + "/" + st.cur.m + (st.cur.y !== st.today.y ? "/" + st.cur.y : "")));
       mid.appendChild(el("span", null, "Âm lịch " + I.lunar.d + "/" + I.lunar.m + ", ngày " + I.day));
+      /* Bấm vào ngày để mở bảng chọn ngày của máy, khỏi phải bấm mũi tên từng ngày */
+      var pk = el("input", "tz-pick"); pk.type = "date"; pk.min = "1920-01-01"; pk.max = "2099-12-31"; pk.setAttribute("aria-label", "Chọn ngày");
+      pk.value = st.cur.y + "-" + ("0" + st.cur.m).slice(-2) + "-" + ("0" + st.cur.d).slice(-2);
+      pk.addEventListener("change", function () { var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(pk.value); if (!p || +p[1] < 1920 || +p[1] > 2099) return; st.cur = { d: +p[3], m: +p[2], y: +p[1] }; draw(); });
+      pk.addEventListener("click", function () { try { if (pk.showPicker) pk.showPicker(); } catch (e) {} });
+      mid.appendChild(el("span", "tz-dhint", same(st.cur, st.today) ? "Bấm để chọn ngày khác" : "Bấm để đổi ngày"));
+      mid.appendChild(pk);
       bar.appendChild(mid);
       bar.appendChild(btn("tz-arrow", "›", function () { st.cur = shift(st.cur, 1); draw(); }));
       bar.firstChild.setAttribute("aria-label", "Ngày trước"); bar.lastChild.setAttribute("aria-label", "Ngày sau");
@@ -362,21 +384,53 @@
     }
 
     function drawYear(N) {
+      /* Xem được cả các năm khác: st.yo là số năm lệch so với năm âm của ngày đang xem */
+      var base = N.lunarYear; st.yo = st.yo || 0;
+      if (N.age + st.yo < 15) st.yo = 0;
+      if (st.yo) N = L.namSinh(N.year, base + st.yo);
       var ys = yearChecks(N); if (!ys.length) return;
-      var w = el("div", "tz-year");
-      w.appendChild(el("p", "tz-ytitle", "Năm " + N.yearName + ", bạn " + N.age + " tuổi mụ"));
+      var w = el("div", "tz-year"), hd = el("div", "tz-yhead");
+      var pb = btn("tz-arrow sm", "‹", function () { st.yo -= 1; draw(); }), nb = btn("tz-arrow sm", "›", function () { st.yo += 1; draw(); });
+      pb.setAttribute("aria-label", "Năm trước"); nb.setAttribute("aria-label", "Năm sau");
+      if (N.age - 1 < 15 || st.yo <= -10) pb.disabled = true;
+      if (st.yo >= 20) nb.disabled = true;
+      hd.appendChild(pb);
+      hd.appendChild(el("p", "tz-ytitle", "Năm " + N.yearName + " " + N.lunarYear + ", bạn " + N.age + " tuổi mụ"));
+      hd.appendChild(nb); w.appendChild(hd);
+      if (st.yo) { var bk = btn("tz-ynow", "Về năm " + base, function () { st.yo = 0; draw(); }); w.appendChild(bk); }
       var ul = el("ul", "tz-ylist");
       ys.forEach(function (c) { var li = el("li", c.bad ? "bad" : "good"); li.appendChild(el("span", null, c.label)); li.appendChild(el("b", null, c.text)); ul.appendChild(li); });
-      w.appendChild(ul); box.appendChild(w);
+      w.appendChild(ul);
+      /* Sao hạn, cung mệnh: nam nữ khác nhau nên hỏi ngay tại đây, không bắt nhập từ đầu */
+      var g = loadG(), row = el("div", "tz-gioi");
+      row.appendChild(el("span", "lab", "Sao hạn, cung mệnh"));
+      [["nam", "Nam"], ["nu", "Nữ"]].forEach(function (o) {
+        var b = btn("tz-gbtn" + (g === o[0] ? " on" : ""), o[1], function () { storeG(o[0]); draw(); });
+        b.setAttribute("aria-pressed", g === o[0] ? "true" : "false"); row.appendChild(b);
+      });
+      w.appendChild(row);
+      if (g) {
+        var G = L.theoGioi(N.year, N.age, g === "nu"), u2 = el("ul", "tz-ylist two");
+        var l1 = el("li", G.saoLv === 0 ? "bad" : G.saoLv === 2 ? "good" : ""); l1.appendChild(el("span", null, "Sao chiếu mệnh")); l1.appendChild(el("b", null, G.sao + (G.saoLv === 0 ? ", xấu" : G.saoLv === 2 ? ", tốt" : ", trung bình"))); u2.appendChild(l1);
+        var l2 = el("li"); l2.appendChild(el("span", null, "Cung mệnh")); l2.appendChild(el("b", null, G.cung + ", " + (G.dong ? "Đông" : "Tây") + " tứ mệnh")); u2.appendChild(l2);
+        w.appendChild(u2);
+      } else w.appendChild(el("p", "tz-gnote", "Chọn Nam hoặc Nữ để xem."));
+      box.appendChild(w);
     }
 
     function drawViec() {
       var I = L.dayInfo(st.cur.d, st.cur.m, st.cur.y), x = chiOf(st.by), N = L.namSinh(st.by, I.lunar.y), r = rel(I, x), dc = L.CHI[I.dayChi], xn = L.CHI[x], ks = kyOf(I);
       var t = top(opts.closeText || null, opts.onClose);
-      t.appendChild(btn("tz-link", "Đổi năm sinh", function () { st.by = null; store(null); draw(); }));
+      t.appendChild(btn("tz-link", "Đổi năm sinh", function () { st.by = null; st.yo = 0; store(null); draw(); }));
       box.appendChild(t);
       box.appendChild(el("h2", "tz-h", N.name + " " + st.by));
       box.appendChild(el("p", "tz-sub", "Tuổi " + xn + " (" + N.con + "), mệnh " + N.napAm));
+      /* Tuổi hợp, tuổi kỵ của chính người xem: tam hợp, lục hợp; lục xung, lục hại */
+      var hk = el("ul", "tz-ylist two tz-hk");
+      [["good", "Hợp tuổi", [(x + 4) % 12, (x + 8) % 12, (13 - x) % 12]], ["bad", "Kỵ tuổi", [(x + 6) % 12, (19 - x) % 12]]].forEach(function (g) {
+        var li = el("li", g[0]); li.appendChild(el("span", null, g[1])); li.appendChild(el("b", null, g[2].map(function (c) { return L.CHI[c]; }).join(", "))); hk.appendChild(li);
+      });
+      box.appendChild(hk);
       box.appendChild(dateBar());
       var cls = ks.length ? "bad" : r === "hop" ? "good" : r === "thuong" ? "ok" : "bad";
       var sum = el("div", "tz-sum " + cls);
@@ -391,17 +445,41 @@
       var hrs = hoursFor(I, x), all = L.goodHours(I.dayChi);
       var gh = el("p", "tz-hours"); gh.appendChild(el("span", "lab", "Giờ tốt cho bạn")); gh.appendChild(el("b", null, L.hoursShort(hrs))); box.appendChild(gh);
       if (hrs.length < all.length) box.appendChild(el("p", "tz-note", "Đã bỏ giờ " + L.CHI[(x + 6) % 12] + " vì xung tuổi bạn."));
+      /* Hợp làm, Nên tránh trong ngày đang xem, tính theo tuổi người xem */
+      var js = VIEC.map(function (v) { return judge(st.cur, x, v); });
+      function names(lv) { var a = []; VIEC.forEach(function (v, i) { if (js[i].lv === lv) a.push(v.name); }); return a; }
+      var gd = names(2), bd = names(0), dl = el("ul", "tz-ylist two tz-do");
+      [["good", "Hợp làm", gd.length ? gd.join(", ") : "Chưa có việc lớn nào thật đẹp"], ["bad", "Nên tránh", bd.length ? bd.join(", ") : "Không có việc nào phải tránh"]].forEach(function (g) {
+        var li = el("li", g[0]); li.appendChild(el("span", null, g[1])); li.appendChild(el("b", null, g[2])); dl.appendChild(li);
+      });
+      box.appendChild(dl);
       drawYear(N);
       box.appendChild(el("h3", "tz-h3", "Bạn định làm gì?"));
       var ul = el("ul", "tz-list");
-      VIEC.forEach(function (v) {
-        var j = judge(st.cur, x, v), li = el("li");
+      VIEC.forEach(function (v, vi) {
+        var j = js[vi], li = el("li");
         var b = btn("tz-row", null, function () { st.v = v; draw(); });
         b.appendChild(el("span", "tz-name", v.name));
         b.appendChild(el("span", "tz-pill " + LVC[j.lv], LV[j.lv]));
         li.appendChild(b); ul.appendChild(li);
       });
       box.appendChild(ul);
+      var up = upcoming(st.today, x, 4, 45);
+      if (up.length) {
+        box.appendChild(el("h3", "tz-h3", "Ngày đẹp sắp tới cho tuổi " + xn));
+        var ru = el("ul", "tz-list");
+        up.forEach(function (u) {
+          var li = el("li"), b = btn("tz-row", null, function () { st.cur = u.d; st.v = u.viec.length === 1 ? u.viec[0] : null; draw(); try { box.scrollIntoView({ block: "start" }); } catch (e) {} });
+          var nm = el("span", "tz-name", dayLabel(u.d));
+          var sub = el("span", null, "Tốt cho " + u.viec.map(function (v) { return v.low; }).join(", "));
+          sub.style.cssText = "display:block;font-weight:400;font-size:.95rem;color:var(--muted);margin-top:2px";
+          nm.appendChild(sub);
+          b.appendChild(nm);
+          b.appendChild(el("span", "tz-pill good", untilText(u.i)));
+          li.appendChild(b); ru.appendChild(li);
+        });
+        box.appendChild(ru);
+      }
       box.appendChild(el("p", "tz-note", "Theo lịch dân gian: 12 Trực, ngày hoàng đạo, ngày kỵ (Tam nương, Nguyệt kỵ, Dương công, Thụ tử, Sát chủ) và tuổi xung hợp. Chỉ để tham khảo."));
     }
 
@@ -450,7 +528,7 @@
       });
       var cb = btn("btn tz-copy", "Chép bài khấn", function () { copyText(all.join("\n\n"), cb); });
       box.appendChild(cb);
-      box.appendChild(el("p", "tz-note", "Bài khấn soạn theo lối văn khấn cổ truyền. Điền họ tên, địa chỉ vào chỗ trong ngoặc vuông. Nếu in ra giấy thì sau khi khấn đem hóa cùng vàng mã. Mỗi vùng, mỗi nhà có thể khấn khác đôi chút, quan trọng nhất là lòng thành."));
+      box.appendChild(el("p", "tz-note", (v.src ? "Bài khấn chép theo sách Văn khấn cổ truyền Việt Nam (NXB Văn hóa Thông tin)." : "Bài khấn soạn theo lối văn khấn cổ truyền.") + " Điền họ tên, địa chỉ vào chỗ trong ngoặc vuông. Nếu in ra giấy thì sau khi khấn đem hóa cùng vàng mã. Mỗi vùng, mỗi nhà có thể khấn khác đôi chút, quan trọng nhất là lòng thành."));
     }
 
     function draw() {
@@ -467,7 +545,13 @@
     };
   }
 
-  root.TuoiView = { mount: mount, VIEC: VIEC, judge: judge };
+  /* Tuổi đã lưu gặp ngày s ra sao (cho nút trên tờ lịch); chưa nhập năm sinh thì trả null */
+  function status(s) {
+    var by = load(); if (by == null) return null;
+    var I = L.dayInfo(s.d, s.m, s.y), x = chiOf(by), r = rel(I, x), ks = kyOf(I);
+    return { chi: L.CHI[x], text: ks.length ? "ngày kỵ" : r === "hop" ? "hợp tuổi" : r === "thuong" ? "bình thường" : "kỵ tuổi" };
+  }
+  root.TuoiView = { mount: mount, VIEC: VIEC, judge: judge, upcoming: upcoming, status: status };
 
   /* Trang web xem-theo-tuoi.html: tự gắn vào #tuoi-app, đọc ngày từ ?d=YYYY-M-D */
   if (typeof document !== "undefined") {

@@ -41,29 +41,47 @@ log("fonts", await ev("document.fonts.ready.then(()=>[...document.fonts].filter(
 log("insets", await ev("getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')+' / '+getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-bottom')"));
 shot("01-hom-nay");
 await ev("window.scrollTo(0, 900)"); await sleep(500); shot("02-hom-nay-duoi");
-await ev("window.scrollTo(0, 0)");
-for (const [v, name] of [["v-month", "03-lich-thang"], ["v-conv", "04-doi-ngay"], ["v-tet", "05-tet"]]) {
-  await ev(`document.querySelector('.tabs button[data-v=${v}]').click()`); await sleep(800); shot(name);
-}
-await ev("document.querySelector('.tabs button[data-v=v-today]').click()"); await sleep(300);
+await ev("window.scrollTo(0, 0)"); await sleep(300);
+
+// Chạm thật vào màn hình (adb input tap) để chắc các tab và nút nhận được ngón tay, không chỉ nhận lệnh click bằng mã
+const tapOn = async (sel) => {
+  const p = JSON.parse(await ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return 'null';e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return JSON.stringify([Math.round((r.left+r.width/2)*devicePixelRatio),Math.round((r.top+r.height/2)*devicePixelRatio)])})()`));
+  if (!p) return false;
+  sh(`adb shell input tap ${p[0]} ${p[1]}`); await sleep(900); return true;
+};
+const view = () => ev("[...document.querySelectorAll('.view.on')].map(v=>v.id).join(',')");
+await tapOn(".tabs button[data-v=v-month]"); log("tap-lich", await view()); shot("03-lich-thang");
+await tapOn(".tabs button[data-v=v-vk]"); log("tap-van-khan", await view()); shot("04-van-khan");
+await tapOn(".tabs button[data-v=v-today]"); log("tap-hom-nay", await view());
+await tapOn("#go-detail"); log("tap-chi-tiet", await view()); shot("05-chi-tiet-ngay");
+sh("adb shell input keyevent KEYCODE_BACK"); await sleep(800); log("back-chi-tiet", await view());
+
+// Xem theo tuổi: nhập 1996, phải có Hợp tuổi, Kỵ tuổi, Hợp làm, Nên tránh, Ngày đẹp sắp tới; chạm Xuất hành phải mở chi tiết
+await tapOn("#go-tuoi"); log("tap-xem-tuoi", await view());
+await ev("(()=>{const i=document.querySelector('#v-tuoi input');if(i){i.value='1996';i.form.requestSubmit?i.form.requestSubmit():i.form.dispatchEvent(new Event('submit',{cancelable:true}))}})()"); await sleep(800);
+const tt = await ev("document.querySelector('#v-tuoi').innerText");
+log("tuoi-co-muc", ["Hợp tuổi", "Kỵ tuổi", "Hợp làm", "Nên tránh", "Ngày đẹp sắp tới"].map((k) => k + ":" + String(tt).includes(k)));
+shot("06-xem-tuoi");
+await ev("window.scrollTo(0, 700)"); await sleep(400); shot("06b-xem-tuoi-duoi");
+await ev("[...document.querySelectorAll('#v-tuoi button.tz-row')].find(b=>b.innerText.includes('Xuất hành')).setAttribute('data-t','xh')");
+await tapOn("#v-tuoi button[data-t=xh]"); log("tap-xuat-hanh", await ev("(document.querySelector('#v-tuoi h2')||{}).innerText"));
+shot("07-xuat-hanh");
+await ev("document.querySelector('.tabs button[data-v=v-today]').click()"); await sleep(400);
+log("nut-tuoi-hom-nay", await ev("document.getElementById('go-tuoi').textContent"));
 
 // Thông báo: bật nhắc buổi sáng, đếm số lịch nhắc đã hẹn
 await ev("document.getElementById('btn-remind').click()"); await sleep(500);
-await ev("document.getElementById('r-morning').click()"); await sleep(4000);
+log("remind-truoc", await ev("[document.getElementById('r-morning').checked, document.getElementById('r-evening').checked]"));
+await ev("if(!document.getElementById('r-morning').checked)document.getElementById('r-morning').click()"); await sleep(4000);
 log("remind-status", await ev("document.getElementById('r-status').textContent"));
-shot("06-nhac-ngay");
+shot("08-nhac-ngay");
 log("pending", await ev("capacitorLocalNotifications.LocalNotifications.getPending().then(r=>r.notifications.length+' | first: '+JSON.stringify(r.notifications[0]&&{t:r.notifications[0].title,at:r.notifications[0].schedule&&r.notifications[0].schedule.at}))"));
 await ev("document.getElementById('r-close').click()");
-// Hiện ngay một thông báo mẫu để xem biểu tượng, chữ
-log("test-notif", await ev("capacitorLocalNotifications.LocalNotifications.schedule({notifications:[{id:7,title:'Hôm nay rằm tháng Mười một',body:'Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.',channelId:'nhac-ngay',smallIcon:'ic_stat_tolich',iconColor:'#c8202c',isExactNotification:false}]}).then(r=>JSON.stringify(r))"));
+log("plugins-moi", await ev("['Geolocation','Preferences','Share','Filesystem'].map(n=>n+':'+Capacitor.isPluginAvailable(n))"));
+log("test-notif", await ev("capacitorLocalNotifications.LocalNotifications.schedule({notifications:[{id:7,title:'Hôm nay rằm tháng Mười một',body:'Ngày Tân Mùi. Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi.',channelId:'nhac-ngay'}]}).then(()=>'ok',e=>String(e))"));
 await sleep(2500);
-sh("adb shell cmd statusbar expand-notifications"); await sleep(2000); shot("07-thong-bao");
+sh("adb shell cmd statusbar expand-notifications"); await sleep(2000); shot("09-thong-bao");
 sh("adb shell cmd statusbar collapse"); await sleep(800);
-
-// Nút quay lại của Android: từ mục Tết về Hôm nay
-await ev("document.querySelector('.tabs button[data-v=v-tet]').click()"); await sleep(400);
-sh("adb shell input keyevent KEYCODE_BACK"); await sleep(800);
-log("after-back", await ev("document.getElementById('title').textContent"));
 
 log("console", consoleLines.slice(-40));
 writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 2));

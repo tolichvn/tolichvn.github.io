@@ -149,6 +149,18 @@
   var HOANG_OC = ["Nhất Cát", "Nhì Nghi", "Tam Địa sát", "Tứ Tấn tài", "Ngũ Thọ tử", "Lục Hoang ốc"];
   var KIM_LAU = { 1: "Kim lâu thân", 3: "Kim lâu thê", 6: "Kim lâu tử", 8: "Kim lâu lục súc" };
   function napAm(can, chi) { return NAP_AM[Math.floor((((6 * can - 5 * chi) % 60) + 60) % 60 / 2)]; }
+  /* Phần phụ thuộc nam nữ: sao chiếu mệnh của năm (Cửu diệu, theo tuổi mụ) và cung mệnh bát trạch (theo năm sinh âm) */
+  var SAO_NAM = ["Mộc Đức", "La Hầu", "Thổ Tú", "Thủy Diệu", "Thái Bạch", "Thái Dương", "Vân Hán", "Kế Đô", "Thái Âm"];
+  var SAO_NU = ["Thủy Diệu", "Kế Đô", "Vân Hán", "Mộc Đức", "Thái Âm", "Thổ Tú", "La Hầu", "Thái Dương", "Thái Bạch"];
+  var SAO_LV = { "Thái Dương": 2, "Thái Âm": 2, "Mộc Đức": 2, "Thổ Tú": 1, "Thủy Diệu": 1, "Vân Hán": 1, "La Hầu": 0, "Kế Đô": 0, "Thái Bạch": 0 };
+  var CUNG = [null, "Khảm", "Khôn", "Chấn", "Tốn", null, "Càn", "Đoài", "Cấn", "Ly"];
+  function theoGioi(by, age, nu) {
+    var a = by; while (a > 9) a = String(a).split("").reduce(function (x, y) { return x + +y; }, 0);
+    var n = nu ? (4 + a) : (11 - a); while (n > 9) n -= 9;
+    var cung = n === 5 ? (nu ? "Cấn" : "Khôn") : CUNG[n];
+    var sao = age >= 10 ? (nu ? SAO_NU : SAO_NAM)[age % 9] : null;
+    return { sao: sao, saoLv: sao ? SAO_LV[sao] : null, cung: cung, dong: "Khảm Ly Chấn Tốn".indexOf(cung) >= 0 };
+  }
   function namSinh(by, ly) {
     var can = (by + 6) % 10, chi = (by + 8) % 12, age = ly - by + 1, r = { year: by, can: can, chi: chi, name: CAN[can] + " " + CHI[chi], con: GIAP_VN[chi], napAm: napAm(can, chi), age: age, lunarYear: ly, yearName: yearCanChi(ly) };
     r.kimLau = KIM_LAU[age % 9] || null;
@@ -192,7 +204,7 @@
     TZ: TZ, jdFromDate: jdFromDate, jdToDate: jdToDate, solar2lunar: solar2lunar, lunar2solar: lunar2solar,
     leapMonthOf: leapMonthOf, monthLength: monthLength, dayInfo: dayInfo, yearCanChi: yearCanChi,
     hourIndex: hourIndex, hourName: hourName, hourRange: hourRange, goodHours: goodHours,
-    festivals: festivals, tetOf: tetOf, dayGod: dayGod, THAN: THAN, tuoi: tuoi, GIAP_VN: GIAP_VN, goodHoursShort: goodHoursShort, hoursShort: hoursShort, ngayKy: ngayKy, huong: huong, napAm: napAm, namSinh: namSinh,
+    festivals: festivals, tetOf: tetOf, dayGod: dayGod, THAN: THAN, tuoi: tuoi, GIAP_VN: GIAP_VN, goodHoursShort: goodHoursShort, hoursShort: hoursShort, ngayKy: ngayKy, huong: huong, napAm: napAm, theoGioi: theoGioi, namSinh: namSinh,
     CAN: CAN, CHI: CHI, GIAP: GIAP, TERMS: TERMS, TRUC: TRUC, HD: HD, WD: WD, LM: LM
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Lunar = api;

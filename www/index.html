@@ -7,10 +7,11 @@
 <title>Tờ Lịch Vạn Niên</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="so.css">
 </head>
 <body>
 <header class="top">
-  <span class="mark" aria-hidden="true">TL</span>
+  <img class="mark" src="icon-108.png" alt="" width="36" height="36">
   <h1 id="title">Hôm nay</h1>
   <button class="icon-btn txt" id="btn-font" type="button" aria-label="Chữ to hơn" aria-pressed="false">Aa</button>
   <button class="icon-btn" id="btn-remind" type="button" aria-label="Nhắc mùng 1, rằm">
@@ -23,13 +24,18 @@
   <section class="view on" id="v-today" aria-label="Tờ lịch">
     <article class="sheet" id="sheet">
       <div class="binding"><i></i><i></i></div>
-      <img class="sheet-art" id="art" alt="" width="820" height="352">
+      <div class="art-box" id="art-box"><img class="sheet-art" id="art" alt="" width="820" height="352"><button class="art-share" id="btn-share" type="button" aria-label="Gửi ảnh tờ lịch cho bạn bè">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 7.2 7.4l1.4 1.4L11 6.4V15h2V6.4l2.4 2.4 1.4-1.4ZM5 11h3v2H6v6h12v-6h-2v-2h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z"/></svg>
+  </button></div>
+      <button class="wx-line" id="wx-line" type="button" hidden><span class="wx-ic"></span><span class="wx-val"></span></button>
       <div class="sheet-in">
         <div class="my" id="s-my"></div>
         <div class="big" id="s-day"></div>
         <div class="wd" id="s-wd"></div>
+        <div class="clock" id="s-clock" hidden></div>
         <div class="fest" id="s-fest" hidden></div>
         <span class="kyday" id="s-kyday"></span>
+        <p class="saying up" id="s-say"></p>
         <div class="lunar">
           <div><div class="lab">Âm lịch</div><div class="lday" id="s-lday"></div><div class="lmonth" id="s-lmonth"></div></div>
           <ul class="qk">
@@ -38,10 +44,9 @@
             <li class="q-gio"><span class="lab">Giờ tốt</span><b id="s-gio"></b></li>
           </ul>
         </div>
+        <button class="btn vk-go" id="go-vk" type="button" hidden></button>
         <button class="btn solid tuoi-go" id="go-tuoi" type="button">Xem theo tuổi của bạn</button>
-        <p class="saying" id="s-say"></p>
-        <ul class="ccl"><li>Ngày <b id="s-cday"></b></li><li>Tháng <b id="s-cmonth"></b></li><li>Năm <b id="s-cyear"></b></li><li>Tiết <b id="s-term"></b></li><li>Thần <b id="s-god"></b></li></ul>
-        <button class="guide-link" type="button" id="open-guide">Hướng dẫn cách xem lịch</button>
+        <button class="guide-link" type="button" id="go-detail">Chi tiết ngày này</button>
       </div>
     </article>
     <div class="daynav">
@@ -50,7 +55,18 @@
       <button class="btn" id="next-day" type="button">Hôm sau ›</button>
     </div>
     <p class="hint" id="swipe-hint">Vuốt tờ lịch sang trái, phải để lật ngày.</p>
+    <section class="card so-today" id="so-today" aria-label="Việc trong ngày"></section>
 
+    <button class="tet-line" id="tet-line" type="button"><span id="tet-line-t"></span></button>
+  </section>
+
+  <!-- Chi tiết ngày (mở từ tờ lịch) -->
+  <section class="view" id="v-detail" aria-label="Chi tiết ngày">
+    <div class="sub-top"><button class="tz-back" type="button" data-back="v-today">‹ Tờ lịch</button></div>
+    <section class="card">
+      <h2>Can chi</h2>
+        <ul class="ccl in-card"><li>Ngày <b id="s-cday"></b></li><li>Tháng <b id="s-cmonth"></b></li><li>Năm <b id="s-cyear"></b></li><li>Tiết <b id="s-term"></b></li><li>Thần <b id="s-god"></b></li></ul>
+    </section>
     <section class="card">
       <h2>Giờ hoàng đạo</h2>
       <div class="chips" id="hd-chips"></div>
@@ -72,6 +88,7 @@
       <h2>Sắp tới</h2>
       <ul class="next" id="next-list"></ul>
     </section>
+    <button class="guide-link" type="button" id="open-guide">Hướng dẫn cách xem lịch</button>
   </section>
 
   <!-- Lịch tháng -->
@@ -83,8 +100,9 @@
         <button class="btn" id="m-next" type="button" aria-label="Tháng sau">›</button>
       </div>
       <div class="mgrid" id="m-grid"></div>
-      <p class="note">Số nhỏ là ngày âm lịch, số nhỏ màu đỏ là mùng 1. Ngày lễ và chủ nhật in số đỏ. Chạm vào một ngày để xem tờ lịch.</p>
+      <p class="note">Số nhỏ là ngày âm. Chấm đỏ là ngày có việc.</p>
     </section>
+    <button class="btn wide" id="go-conv" type="button">Đổi ngày âm, dương</button>
     <section class="card">
       <h2>Ngày lễ trong tháng</h2>
       <ul class="next" id="m-fest"></ul>
@@ -93,6 +111,7 @@
 
   <!-- Đổi ngày -->
   <section class="view" id="v-conv" aria-label="Đổi ngày">
+    <div class="sub-top"><button class="tz-back" type="button" data-back="v-month">‹ Lịch</button></div>
     <section class="card">
       <h2>Dương lịch sang âm lịch</h2>
       <form class="conv" id="f-duong">
@@ -123,6 +142,7 @@
 
   <!-- Tết -->
   <section class="view" id="v-tet" aria-label="Tết">
+    <div class="sub-top"><button class="tz-back" type="button" data-back="v-today">‹ Tờ lịch</button></div>
     <img class="tet-art" src="art/tet-2027.webp" alt="" width="820" height="352">
     <section class="card">
       <h2 id="tet-title">Còn bao lâu nữa đến Tết?</h2>
@@ -131,6 +151,7 @@
         <div><b>–</b><small>ngày</small></div><div><b>–</b><small>giờ</small></div><div><b>–</b><small>phút</small></div><div><b>–</b><small>giây</small></div>
       </div>
       <p class="sheets-left" id="sheets-left"></p>
+      <button class="btn gt-preview" id="gt-preview" type="button">Xem thử pháo hoa giao thừa</button>
     </section>
     <section class="card">
       <h2>Các mốc ngày Tết</h2>
@@ -141,6 +162,14 @@
       <p>Công chức, viên chức nghỉ <b>7 ngày liền</b>, từ thứ năm 4/2 đến hết thứ tư 10/2/2027 (28 tháng Chạp đến hết mùng 5 Tết), theo Thông báo 11483/TB-BNV.</p>
       <p class="sub">Doanh nghiệp chọn một trong ba phương án nghỉ và báo cho người lao động trước ít nhất 30 ngày.</p>
     </section>
+  </section>
+  <!-- Sổ tay -->
+  <section class="view" id="v-so" aria-label="Sổ tay"><div id="so-box"></div></section>
+  <!-- Văn khấn -->
+  <section class="view" id="v-vk" aria-label="Văn khấn"><div id="vk-box"></div></section>
+  <section class="view" id="v-vk1" aria-label="Bài khấn">
+    <div class="sub-top"><button class="tz-back" type="button" data-back="v-vk">‹ Văn khấn</button></div>
+    <section class="card" id="vk-one"></section>
   </section>
   <section class="view" id="v-tuoi" aria-label="Xem theo tuổi">
     <section class="card" id="tuoi-box"></section>
@@ -153,13 +182,10 @@
     <span>Hôm nay</span></button>
   <button type="button" data-v="v-month">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 10h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4ZM4 16h4v4H4Zm6 0h4v4h-4Zm6 0h4v4h-4Z"/></svg>
-    <span>Lịch tháng</span></button>
-  <button type="button" data-v="v-conv">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4V8H5V6h11Zm-8 10v3h11v2H8v3l-4-4Z"/></svg>
-    <span>Đổi ngày</span></button>
-  <button type="button" data-v="v-tet">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 2.5 2.6 3.4 2.6 6a2.6 2.6 0 0 1-5.2 0C9.4 5.4 11.5 4.5 12 2Zm-5 10h10l-1.2 10H8.2Zm2.3 2 .6 6h4.2l.6-6Z"/></svg>
-    <span>Tết</span></button>
+    <span>Lịch</span></button>
+  <button type="button" data-v="v-vk">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h2v9H7Zm4-1h2v10h-2Zm4 1h2v9h-2ZM4 13h16a1 1 0 0 1 1 1 7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7 1 1 0 0 1 1-1Z"/></svg>
+    <span>Văn khấn</span></button>
 </nav>
 
 <!-- Hướng dẫn cách xem lịch -->
@@ -174,8 +200,8 @@
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="remind-h">
     <h2 id="remind-h">Nhắc mùng 1, rằm</h2>
     <p class="sub">Tờ Lịch báo cho bạn vào những ngày cúng: mùng 1, rằm và các ngày lễ âm lịch như ông Công ông Táo, Vu Lan, Trung Thu.</p>
-    <label class="switch"><input type="checkbox" id="r-morning"><span>Sáng hôm đó, lúc 6 giờ 30</span></label>
-    <label class="switch"><input type="checkbox" id="r-evening"><span>Tối hôm trước, lúc 19 giờ, để kịp mua hoa quả</span></label>
+    <label class="switch"><input type="checkbox" id="r-morning"><span>Sáng hôm đó, lúc 6 giờ</span></label>
+    <label class="switch"><input type="checkbox" id="r-evening"><span>Tối hôm trước, lúc 18 giờ, để kịp mua hoa quả</span></label>
     <p class="result" id="r-status" hidden></p>
     <div class="panel-foot">
       <button class="btn solid" id="r-close" type="button">Xong</button>
@@ -187,8 +213,13 @@
 <script src="vendor/capacitor.js"></script>
 <script src="vendor/app.js"></script>
 <script src="vendor/local-notifications.js"></script>
+<script src="keep.js"></script>
 <script src="lunar.js"></script>
 <script src="tuoi.js"></script>
+<script src="vankhan.js"></script>
+<script src="giaothua.js"></script>
+<script src="so.js"></script>
+<script src="wx.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

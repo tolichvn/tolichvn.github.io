@@ -1,0 +1,166 @@
+/* Sổ tay: lịch việc và ghi chú */
+
+.so-seg,.so-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--paper);border-radius:999px;box-shadow:var(--shadow)}
+.so-seg button,.so-mode button{border:0;background:none;border-radius:999px;min-height:40px;font-weight:600;font-size:.92rem;color:var(--muted);cursor:pointer}
+.so-seg button[aria-selected=true],.so-mode button[aria-pressed=true]{background:var(--text);color:var(--paper)}
+.so-mode{box-shadow:none;background:var(--paper-2);margin:2px 0 12px}
+.so-body{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.so-empty{color:var(--muted);margin:0 0 12px}
+
+.so-fab{position:fixed;right:max(16px,calc(50% - 304px));bottom:calc(var(--tabs) + var(--sb) + 16px);z-index:4;width:58px;height:58px;border-radius:50%;border:0;background:var(--red);box-shadow:0 10px 22px -8px rgba(120,10,20,.6);display:grid;place-items:center;cursor:pointer}
+.so-fab svg{width:30px;height:30px;fill:#fff}
+.so-fab:active{transform:scale(.95)}
+
+/* Tuần */
+.so-whead{display:flex;align-items:center;gap:8px}
+.so-arrow{width:42px;min-height:42px;padding:0;font-size:1.25rem;flex:none}
+.so-wtitle{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0}
+.so-wtitle b{font-family:var(--display);font-size:1.15rem}
+.so-wtitle small{color:var(--muted);font-size:.8rem}
+.so-link{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:.86rem;padding:2px 6px;cursor:pointer}
+.so-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.so-dd{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 9px;border:2px solid transparent;border-radius:12px;background:var(--paper-2);cursor:pointer;min-width:0;color:var(--text)}
+.so-dd small{font-size:.7rem;font-weight:600;color:var(--muted)}
+.so-dd b{font-family:var(--display);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.so-dd i{font-style:normal;font-size:.66rem;color:var(--muted)}
+.so-dd.t7 b{color:var(--green)}.so-dd.cn b{color:var(--red)}
+.so-dd.today{border-color:var(--gold)}
+.so-dd.on{background:var(--text)}
+.so-dd.on small,.so-dd.on b,.so-dd.on i{color:var(--paper)}
+.so-dot{position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.so-dd.on .so-dot{background:var(--gold)}
+.so-good{margin:12px 0 0;font-size:.86rem;color:var(--muted)}
+.so-good b{color:var(--ink);font-weight:600}
+
+/* Danh sách việc */
+.so-tl{list-style:none;margin:0;padding:0}
+.so-item{display:grid;grid-template-columns:auto 3.6em 1fr;align-items:start;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.so-tl .so-item:first-child,.so-today .so-item:first-child{border-top:0;padding-top:2px}
+.so-chk{width:30px;height:30px;margin-top:1px;border-radius:50%;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;padding:0}
+.so-chk svg{width:18px;height:18px;fill:transparent}
+.so-chk[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.so-chk[aria-pressed=true] svg{fill:#fff}
+.so-time{display:flex;flex-direction:column;line-height:1.25;padding-top:4px}
+.so-time b{font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
+.so-time b.allday{font-size:.78rem;color:var(--muted)}
+.so-time small{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.so-ibody{position:relative;display:flex;flex-direction:column;gap:1px;border:0;background:none;padding:3px 26px 0 0;text-align:left;font:inherit;color:var(--text);cursor:pointer;min-width:0}
+.so-ibody b{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.so-ibody span{font-size:.82rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.so-bell{position:absolute;right:0;top:4px}
+.so-bell svg{width:17px;height:17px;fill:var(--muted)}
+.so-item.done .so-ibody b{color:var(--muted);text-decoration:line-through}
+
+/* Ô việc trên tờ lịch */
+.so-today .so-thead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.so-today h2{margin:0}
+.so-today ul{list-style:none;margin:0;padding:0}
+.so-today .so-thead .so-link{min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
+.so-today .so-none{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;color:var(--muted);font-size:.92rem}
+.so-today .so-none .btn{min-height:38px;padding:4px 14px;flex:none}
+.so-more{margin:8px 0 0}
+.cell .tdot{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.cell.today .tdot{background:var(--gold-text)}
+
+/* Ghi chú */
+.so-search,.so-field input,.so-field select,.so-field textarea{width:100%;min-width:0;border:1px solid var(--line);background:var(--paper-2);border-radius:10px;padding:10px 12px;font:inherit;font-size:1rem;color:var(--text)}
+.so-field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+.so-search{margin-bottom:12px}
+.so-nlist{display:grid;gap:8px}
+.so-note{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;border-radius:12px;background:var(--paper-2);padding:12px 14px;font:inherit;color:var(--text);cursor:pointer}
+.so-ntop{display:flex;align-items:center;gap:8px}
+.so-ntop b{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-pin svg{width:17px;height:17px;fill:var(--red)}
+.so-note p{margin:0;font-size:.9rem;line-height:1.45;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.so-note p:empty{display:none}
+.so-note small{font-size:.76rem;color:var(--muted)}
+
+/* Bảng sửa */
+.so-panel{display:flex;flex-direction:column;max-height:92vh}
+.so-fields{display:flex;flex-direction:column;gap:12px;overflow:auto;padding:4px 2px 2px;margin:4px -2px 0}
+.so-field{display:flex;flex-direction:column;gap:5px;font-size:.86rem;font-weight:600;color:var(--muted)}
+.so-field input.bad{border-color:var(--red);outline:2px solid var(--red)}
+.so-field textarea{resize:vertical;line-height:1.5}
+.so-area{width:100%;border:1px solid var(--line);background:var(--paper-2);border-radius:10px;padding:12px;font:inherit;font-size:1rem;line-height:1.55;color:var(--text);resize:vertical}
+.so-row{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.so-row>*{min-width:0}
+/* iPhone tự giãn ô ngày, giờ ra ngoài khung: ép về đúng bề rộng */
+.so-field input[type=date],.so-field input[type=time]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;max-width:100%;min-height:44px;text-align:left}
+.so-field input::-webkit-date-and-time-value{text-align:left;margin:0}
+.so-hint{margin-top:-6px;font-size:.8rem;color:var(--muted)}
+.so-hint.good{color:var(--green);font-weight:600}
+.so-fields .switch{border-top:0;padding:4px 0}
+.so-check{list-style:none;margin:0;padding:0}
+.so-check li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.so-check input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--green)}
+.so-check input[type=text]{flex:1;min-width:0;border:0;background:none;padding:11px 0;font:inherit;font-size:1rem;color:var(--text)}
+.so-check input[type=text]:focus{outline:none}
+.so-check li:has(input:checked) input[type=text]{color:var(--muted);text-decoration:line-through}
+.so-rm{flex:none;width:34px;height:34px;border:0;background:none;font-size:1.4rem;line-height:1;color:var(--muted);cursor:pointer}
+.so-check+.so-link{margin-top:8px;padding-left:0}
+.so-foot{display:flex;gap:8px;align-items:center;padding-top:14px;margin-top:6px;border-top:1px solid var(--line)}
+.so-gap{flex:1}
+.so-del{border-color:var(--red);color:var(--red)}
+.so-del.sure{background:var(--red);color:#fff}
+
+.so-toast{position:fixed;left:50%;bottom:calc(var(--tabs) + var(--sb) + 88px);z-index:20;transform:translate(-50%,12px);background:var(--text);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.so-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.so-toast{transition:none}}
+
+/* Bản iPhone gọn: màn phụ, dòng đếm ngược Tết */
+.sub-top{display:flex;margin:-6px 0 -6px}
+.btn.wide{width:100%}
+.tet-line{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;border-radius:12px;background:var(--paper);box-shadow:var(--shadow);padding:13px 16px;font:inherit;font-weight:600;color:var(--text);text-align:left;cursor:pointer}
+.tet-line::after{content:"›";font-size:1.4rem;line-height:1;color:var(--muted)}
+.tet-line b{color:var(--red);font-family:var(--display);font-size:1.15rem}
+#v-detail>.guide-link{margin-top:0}
+
+/* Thời tiết, tranh theo trời, ảnh gửi bạn bè */
+.art-box{position:relative;line-height:0}
+.art-box::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none}
+.art-box.wx-rain::after{opacity:1;background:linear-gradient(180deg,rgba(40,60,80,.28),rgba(40,60,80,.12)),repeating-linear-gradient(105deg,transparent 0 13px,rgba(255,255,255,.5) 13px 14px,transparent 14px 31px)}
+.art-box.wx-cloud::after{opacity:1;background:linear-gradient(180deg,rgba(120,130,140,.35),rgba(120,130,140,.12))}
+.art-box.wx-night::after{opacity:1;background:linear-gradient(180deg,rgba(10,20,60,.55),rgba(10,20,60,.35))}
+.art-box.wx-night.wx-rain::after{background:linear-gradient(180deg,rgba(10,20,60,.6),rgba(10,20,60,.4)),repeating-linear-gradient(105deg,transparent 0 13px,rgba(255,255,255,.4) 13px 14px,transparent 14px 31px)}
+.wx-line{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);background:var(--paper-2);padding:8px 16px;font:inherit;font-size:.92rem;font-weight:500;color:var(--text);cursor:pointer;text-align:left}
+.wx-line[hidden]{display:none}
+.wx-line:hover .wx-val{text-decoration:underline}
+.wx-ic{flex:none;width:20px;height:20px}
+.wx-ic svg{width:20px;height:20px;display:block}
+.btn:disabled{opacity:.6;cursor:wait}
+select.prov{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text)}
+.lnk{background:none;border:0;padding:4px 2px;font:inherit;font-size:.86rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.card-view{position:fixed;inset:0;z-index:60;background:rgba(20,24,28,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.card-view img{max-width:100%;max-height:66vh;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.card-view p{color:#fff;text-align:center;margin:0;max-width:30em;line-height:1.45}
+.card-view div{display:flex;gap:10px}
+.card-view .btn{padding:10px 20px;font-size:1rem}
+.wx-line{background:none;border-bottom:1px solid var(--line);font-size:.86rem;padding:7px 16px;color:var(--muted)}
+.lab+select.prov{margin-top:4px}
+dialog.guide .btn.wide{min-height:46px}
+
+/* Rà gọn: nút gửi ảnh nằm trên tranh, can chi vào màn chi tiết, bảng thêm việc gập bớt */
+.art-share{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,253,247,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:1}
+.art-share svg{width:20px;height:20px;fill:var(--text)}
+.art-share:disabled{opacity:.6}
+.ccl.in-card{margin:0;padding:0;border:0;justify-content:flex-start;font-size:.92rem;gap:4px 16px}
+.so-opt{border-top:1px solid var(--line);padding-top:10px}
+.so-opt summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--ink);padding:2px 0}
+.so-opt .so-fields{margin-top:10px;overflow:visible}
+.saying.up{margin:8px 0 0;padding:0;border:0;font-size:1rem;color:var(--muted)}
+
+/* Bàn phím đang mở: khung nhập phủ kín phần màn còn thấy */
+/* Nền kín kéo dài xuống dưới bàn phím (bàn phím iOS mới trong suốt, không che được trang phía sau) */
+.so-modal.kb{background:var(--paper);align-items:flex-start}
+.so-modal.kb .so-panel{max-height:none;border-radius:0;padding-top:calc(var(--st) + 14px);padding-bottom:14px}
+.so-panel input:focus-visible,.so-panel select:focus-visible,.so-panel textarea:focus-visible{outline-offset:-2px}
+
+/* Dãy nút chọn một */
+.so-chips{display:flex;flex-wrap:wrap;gap:8px}
+.so-chip{min-height:40px;padding:8px 14px;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;font:inherit;font-size:.92rem;font-weight:600;color:var(--text);cursor:pointer}
+.so-chip.on{background:var(--text);border-color:var(--text);color:var(--paper)}
+
+/* Ô ngày không xuống dòng, kể cả khi bật chữ to */
+.so-field input[type=date],.so-field input[type=time]{white-space:nowrap;overflow:hidden}
+html.lg-text .so-field input[type=date],html.lg-text .so-field input[type=time]{font-size:.88rem;padding-left:10px;padding-right:8px}
+.so-field[hidden]{display:none}
