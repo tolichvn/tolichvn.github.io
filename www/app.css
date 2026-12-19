@@ -279,3 +279,5 @@ html.lg-text .daynav .btn{padding:7px 10px;font-size:.82rem}
 #vk-one .tz-copy{display:flex;width:100%;margin-top:12px}
 #vk-one .tz-h3{margin:18px 0 8px;font-size:1rem;font-weight:700}
 #vk-box .card+.card{margin-top:12px}
+
+.wall-prev{margin:12px auto 0;max-width:230px;min-height:120px;display:grid;place-items:center;color:var(--muted);font-size:.9rem;text-align:center}.wall-prev img{display:block;width:100%;border-radius:22px;box-shadow:0 8px 24px rgba(20,30,35,.25)}.wall-act{display:flex;justify-content:center;margin-top:14px}.wall-steps{margin:8px 0 0;padding-left:1.3em;line-height:1.5}.wall-steps li{margin-bottom:8px}

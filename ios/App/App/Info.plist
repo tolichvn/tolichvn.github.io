@@ -56,5 +56,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Tờ Lịch lưu tấm hình tờ lịch hôm nay vào Ảnh khi bạn bấm Lưu ảnh.</string>
 </dict>
 </plist>
