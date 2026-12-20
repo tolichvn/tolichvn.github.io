@@ -85,6 +85,27 @@
   }
   function goodHoursText(I) { return L.goodHours(I.dayChi).map(function (h) { return L.hourName(I.dayCan, h) + " (" + L.hourRange(h) + ")"; }); }
 
+  /* Mục "Chi tiết lịch âm hôm nay" ở trang chủ: cùng câu chữ với .github/home-today.js.
+     Bot chỉ chạy sau 0 giờ một lúc, nên trình duyệt tự viết lại theo ngày hôm nay để không lệch với tờ lịch. */
+  function homeDetailLines(s) {
+    var I = L.dayInfo(s.d, s.m, s.y), Lu = I.lunar, G = L.dayGod(Lu.m, I.dayChi), T = L.tuoi(I.dayCan, I.dayChi, s.y);
+    var K = L.ngayKy(Lu.d, Lu.m, I.dayChi), H = L.huong(I.dayCan), dmy = s.d + "/" + s.m + "/" + s.y, hours = [[], []];
+    for (var j = 0; j < 12; j++) hours[I.hd[j] === "1" ? 0 : 1].push(L.hourName(I.dayCan, j) + " (" + L.hourRange(j) + ")");
+    function tuoiText(arr) { return arr.map(function (x) { return x.chi + " (" + x.con + ")"; }).join(", "); }
+    return [
+      L.WD[I.dow] + ", ngày " + dmy + " dương lịch là ngày " + Lu.d + " tháng " + L.LM[Lu.m] + (Lu.leap ? " (nhuận)" : "") + " năm " + I.year + " âm lịch. Ngày " + I.day + ", tháng " + I.month + ", năm " + I.year + ", tiết " + I.term + ". Ngũ hành nạp âm của ngày: " + L.napAm(I.dayCan, I.dayChi) + ".",
+      "Thần coi ngày: " + G.name + (G.good ? " (hoàng đạo)" : " (hắc đạo)") + ". Trực " + L.TRUC[I.truc] + "." + (K.length ? " Ngày " + K.map(function (k) { return k.name; }).join(", ") + "." : "") + " Tuổi hợp: " + tuoiText(T.hop) + ". Tuổi kỵ: " + tuoiText(T.ky) + ".",
+      "Giờ hoàng đạo ngày " + dmy + ": " + hours[0].join(", ") + ".",
+      "Giờ hắc đạo: " + hours[1].join(", ") + ".",
+      "Hướng xuất hành: Hỷ thần hướng " + H.hy + ", Tài thần hướng " + H.tai + "."
+    ];
+  }
+  function renderHomeDetail(today) {
+    var box = $("[data-home=detail]"); if (!box) return;
+    var ps = $$("p", box), lines = homeDetailLines(today); if (ps.length < lines.length) return;
+    lines.forEach(function (t, i) { if (ps[i].textContent !== t) ps[i].textContent = t; });
+  }
+
   /* ---------- Trang chủ: lịch âm hôm nay ---------- */
   function initToday() {
     var root = $("#today"); if (!root) return;
@@ -105,6 +126,7 @@
     $("#next-day").onclick = function () { sel = shift(sel, 1); draw(); };
     $("#btn-today").onclick = function () { sel = { y: today.y, m: today.m, d: today.d }; draw(); };
     draw();
+    renderHomeDetail(today);
   }
 
   /* ---------- Giờ hoàng đạo ---------- */
