@@ -73,7 +73,7 @@ enum WallWeather {
         guard let p = place() else { return nil }
         let tag = String(format: "%.3f,%.3f", p.lat, p.lon)
         if let u = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=\(p.lat)&longitude=\(p.lon)&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=Asia%2FBangkok") {
-            var req = URLRequest(url: u); req.timeoutInterval = 5
+            var req = URLRequest(url: u); req.timeoutInterval = 8
             if let (data, _) = try? await URLSession.shared.data(for: req),
                let j = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any], let dl = j["daily"] as? [String: Any],
                let time = dl["time"] as? [String], let codes = dl["weather_code"] as? [NSNumber],

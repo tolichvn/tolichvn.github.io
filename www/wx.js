@@ -198,5 +198,5 @@
   }
   setInterval(refresh, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
-  window.TLWx = { closeDialog: function () { var d = $("#wx-dlg"); if (d && d.open) { d.close(); return true; } var c = $(".card-view"); if (c) { c.remove(); return true; } return false; } };
+  window.TLWx = { openDialog: wxDialog, place: function () { return PLACE; }, closeDialog: function () { var d = $("#wx-dlg"); if (d && d.open) { d.close(); return true; } var c = $(".card-view"); if (c) { c.remove(); return true; } return false; } };
 })();
