@@ -43,7 +43,7 @@
     var s = 0, why = [], t = {};
     if (p.chi === 6) { s += 2; t.tuoi = 1; why.push("Ngọ lục hợp năm Mùi"); }
     else if (tamHop(p.chi, YX)) { s += 2; t.tuoi = 1; why.push(CHI[p.chi] + " tam hợp năm Mùi"); if (p.tamTai) { s -= 1; why.push("nhưng năm nay đang Tam tai"); } }
-    if (canHop(YC, p.can)) { s += 1; t.can = 1; why.push("can Nhâm hợp can Đinh"); }
+    if (canHop(YC, p.can)) { s += 1; t.can = 1; why.push("can Nhâm hợp can Đinh của năm"); }
     var r = hanhRel(p.hanh, YH);
     if (r === "khac") { s -= 1; why.push("mệnh " + p.hanh + " khắc mệnh Thủy của năm"); }
     else { s += 1; t.menh = 1; why.push("mệnh " + p.hanh + (r === "hoa" ? " hòa" : " hợp") + " mệnh Thủy của năm"); }
@@ -78,6 +78,16 @@
     if (ht && ht.neg) s += ". Điểm trừ: " + ht.neg;
     return s;
   }
+  /* Câu đầy đủ: "Với gia chủ: ...; với năm Đinh Mùi: ..." ghép từ hai mảng lý do */
+  function full(hostWhy, yearWhy, g) {
+    function join(a) { return a.join(", ").replace(/, nhưng /g, " nhưng "); }
+    var h = (hostWhy || []).map(function (w) { return w.replace(/ của gia chủ$/, "").replace(/ tuổi gia chủ$/, " tuổi " + CHI[g.chi]); });
+    var y = (yearWhy || []).map(function (w) { return w.replace(/ của năm$/, "").replace(/ năm Mùi$/, " với Mùi"); });
+    var out = [];
+    if (h.length) out.push("Với gia chủ: " + join(h));
+    if (y.length) out.push((out.length ? "với" : "Với") + " năm Đinh Mùi: " + join(y));
+    return out.join("; ") + ".";
+  }
   function level(t) { return t >= 5 ? { lv: 2, text: "Rất hợp" } : t >= 3 ? { lv: 1, text: "Hợp" } : { lv: 0, text: "Tạm được" }; }
   function byFit(a, b) { return b.score - a.score || Math.abs(a.p.age - 38) - Math.abs(b.p.age - 38); }
 
@@ -92,7 +102,7 @@
       var t = a.s + b.s, why = b.why.concat(a.why);
       var cav = !!(p.tamTai || b.t.neg), lvl = level(t);
       if (cav && lvl.lv >= 1) lvl = { lv: 1, text: "Hợp, có kiêng" };
-      list.push({ p: p, score: t, level: lvl, cav: cav, why: why, short: short(b.t, a.t) });
+      list.push({ p: p, score: t, level: lvl, cav: cav, why: why, short: short(b.t, a.t), full: full(b.why, a.why, g) });
     }
     list.sort(byFit);
     var pick = list.filter(function (x) { return x.score >= 3; }).slice(0, n || 6);
@@ -127,7 +137,21 @@
     return list.slice(0, n || 8);
   }
 
-  var api = { suggest: suggest, general: general, person: person, YEAR: YEAR };
+  /* Một người cụ thể (sinh năm py) xông cho gia chủ sinh năm gy: mức và lý do, kể cả khi bị loại */
+  function check(gy, py) {
+    var g = person(gy), p = person(py), a = vsYear(p), b = vsHost(p, g), outs = [];
+    if (b.out) outs.push(b.out);
+    if (a.out) outs.push(a.out);
+    if (outs.length) return { host: g, p: p, out: outs, verdict: { lv: -1, text: "Nên tránh" } };
+    var t = a.s + b.s, cav = !!(p.tamTai || b.t.neg), v;
+    if (t >= 3) v = cav ? { lv: 1, text: "Hợp, có kiêng" } : level(t);
+    else if (t >= 1) v = { lv: 0, text: "Tạm được" };
+    else v = { lv: 0, text: "Kém hợp" };
+    return { host: g, p: p, out: null, score: t, cav: cav, verdict: v, why: b.why.concat(a.why), full: full(b.why, a.why, g), short: short(b.t, a.t) };
+  }
+
+  var api = { suggest: suggest, general: general, person: person, check: check, YEAR: YEAR, FROM: FROM, TO: TO,
+    rel: { lucHop: lucHop, tamHop: tamHop, xung: xung, hai: hai, hinh: hinh, canHop: canHop, canPha: canPha, hanhRel: hanhRel, HANH: HANH, THAI_TUE: THAI_TUE } };
   root.XongDat = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
@@ -178,6 +202,7 @@
       nm.appendChild(el("span", "tz-pill " + ["xd-so", "ok", "good"][it.level.lv], it.level.text));
       m.appendChild(nm);
       m.appendChild(el("span", "xd-why", it.short + "."));
+      m.appendChild(el("span", "xd-why", it.full));
       if (it.p.tamTai) m.appendChild(el("span", "xd-tt", "Năm nay tuổi này đang Tam tai, có nhà kiêng"));
       li.appendChild(m);
       ul.appendChild(li);
@@ -209,7 +234,48 @@
     var y = val();
     if (!y) { out.innerHTML = ""; pv.textContent = "Nhập năm sinh từ 1920 đến 2026."; inp.focus(); return; }
     store(y); show(y);
+    if (ig && !ig.value) ig.value = y;
   });
   var saved = load();
   if (saved) { inp.value = saved; show(saved); }
+
+  /* ---------- Ô "Tuổi này xông cho nhà tôi được không?" ---------- */
+  var cbox = document.getElementById("xd-check"), ig = null;
+  if (cbox) {
+    var np = cbox.querySelector("noscript"); if (np) np.parentNode.removeChild(np);
+    cbox.classList.add("tz");
+    cbox.appendChild(el("p", "tz-sub", "Nhập năm sinh âm lịch của chủ nhà và của người định mời."));
+    var cf = el("form", "tz-form"), ip = el("input"), cgo = el("button", "btn solid", "Xem"), cpv = el("p", "tz-preview"), cout = el("div", "xd-out");
+    ig = el("input");
+    [[ig, "Gia chủ", "Năm sinh gia chủ"], [ip, "Người xông", "Năm sinh người định mời"]].forEach(function (x) {
+      x[0].type = "text"; x[0].inputMode = "numeric"; x[0].maxLength = 4; x[0].placeholder = x[1]; x[0].setAttribute("aria-label", x[2]); x[0].autocomplete = "off";
+    });
+    cgo.type = "submit";
+    cf.appendChild(ig); cf.appendChild(ip); cf.appendChild(cgo); cbox.appendChild(cf); cbox.appendChild(cpv); cbox.appendChild(cout);
+    cout.setAttribute("aria-live", "polite");
+    if (saved) ig.value = saved;
+    var yr = function (i) { var y = +String(i.value).replace(/\D/g, ""); return y >= 1920 && y <= 2026 ? y : null; };
+    cf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var gy = yr(ig), py = yr(ip);
+      cout.innerHTML = "";
+      if (!gy || !py) { cpv.textContent = "Nhập đủ hai năm sinh, từ 1920 đến 2026."; (gy ? ip : ig).focus(); return; }
+      cpv.textContent = "";
+      var C = check(gy, py), bad = C.verdict.lv < 0, kind = bad ? "bad" : C.verdict.lv >= 1 && !C.cav ? "good" : "ok";
+      cout.appendChild(el("p", "xd-host", "Gia chủ " + C.host.name + " " + gy + " (mệnh " + C.host.napAm + "), người xông " + C.p.name + " " + py + " (mệnh " + C.p.napAm + ")"));
+      var sum = el("div", "tz-sum " + kind);
+      sum.appendChild(el("span", "tz-pill", C.verdict.text));
+      sum.appendChild(el("p", null, bad ? "Dân gian thường kiêng mời tuổi này." : C.verdict.lv >= 1 ? "Dân gian cho là hợp để mời xông nhà." : C.verdict.text === "Tạm được" ? "Không xung khắc lớn, nhưng chưa phải tuổi hợp nhất." : "Không bị kiêng hẳn, nhưng điểm trừ nhiều hơn điểm hợp."));
+      cout.appendChild(sum);
+      if (bad) {
+        var ul = el("ul", "xd-avoid");
+        C.out.forEach(function (o) { ul.appendChild(el("li", null, o + ".")); });
+        cout.appendChild(ul);
+      } else {
+        cout.appendChild(el("p", "tz-prep", C.full));
+        if (C.p.tamTai) cout.appendChild(el("span", "xd-tt", "Năm 2027 tuổi này đang Tam tai, có nhà kiêng"));
+      }
+      cout.appendChild(el("p", "tz-note", "Theo quan niệm dân gian, chỉ để tham khảo. Nhà nào không kiêng thì mời ai cũng được."));
+    });
+  }
 })(typeof window !== "undefined" ? window : this);
