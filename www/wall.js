@@ -11,7 +11,7 @@
   function build() {
     dlg = document.createElement("dialog"); dlg.className = "guide"; dlg.id = "wall-dlg"; dlg.setAttribute("aria-labelledby", "wall-h");
     dlg.innerHTML = '<div class="guide-in"><div class="guide-top"><h2 id="wall-h">Hình nền màn hình khoá</h2><button class="guide-x" type="button" data-x aria-label="Đóng">×</button></div>' +
-      '<p>Đặt tờ lịch hôm nay làm hình nền màn hình khoá. Mở máy là thấy ngày dương, ngày âm và giờ hoàng đạo.</p>' +
+      '<p>Đặt tờ lịch hôm nay làm hình nền màn hình khoá. Mở máy là thấy ngày dương, ngày âm và giờ tốt trong ngày.</p>' +
       '<div class="wall-prev" id="wall-prev" aria-live="polite">Đang vẽ tấm hình hôm nay…</div>' +
       '<div class="wall-act"><button class="btn solid" type="button" id="wall-save">Lưu ảnh hôm nay</button></div>' +
       '<p class="result" id="wall-msg" hidden></p>' +

@@ -7,7 +7,7 @@ struct WallDay {
     var weekday = "", fest: [String] = []
     var lunarDay = 0, lunarMonth = "", leap = false
     var canChiDay = "", canChiMonth = "", canChiYear = ""
-    var godGood = false, goodHours: [String] = []
+    var godGood = false, goodHours = ""   // giờ tốt viết bằng số: "3h–7h, 9h–11h"
     var tetN: Int? = nil, tetYear = ""
     var art = ""
 }
@@ -23,7 +23,7 @@ enum WallData {
       if ((Lu.y === 2027 && Lu.m === 1 && Lu.d <= 10) || (Lu.y === 2026 && Lu.m === 12 && Lu.d >= 23)) art = "tet-2027";
       return JSON.stringify({ dow: I.dow, weekday: L.WD[I.dow], fest: fest.map(function (f) { return typeof f === "string" ? f : (f.name || f.t || String(f)); }),
         lunarDay: Lu.d, lunarMonth: L.LM[Lu.m], leap: !!Lu.leap, canChiDay: I.day, canChiMonth: I.month, canChiYear: I.year,
-        godGood: !!G.good, goodHours: L.goodHours(I.dayChi).map(function (i) { return L.CHI[i]; }), tet: tet, art: art });
+        godGood: !!G.good, goodHours: L.goodHoursShort(I.dayChi).replace(/\\u2060/g, ""), tet: tet, art: art });
     }
     """
 
@@ -41,7 +41,7 @@ enum WallData {
         r.fest = o["fest"] as? [String] ?? []
         r.lunarDay = o["lunarDay"] as? Int ?? 0; r.lunarMonth = o["lunarMonth"] as? String ?? ""; r.leap = o["leap"] as? Bool ?? false
         r.canChiDay = o["canChiDay"] as? String ?? ""; r.canChiMonth = o["canChiMonth"] as? String ?? ""; r.canChiYear = o["canChiYear"] as? String ?? ""
-        r.godGood = o["godGood"] as? Bool ?? false; r.goodHours = o["goodHours"] as? [String] ?? []
+        r.godGood = o["godGood"] as? Bool ?? false; r.goodHours = o["goodHours"] as? String ?? ""
         if let t = o["tet"] as? [String: Any] { r.tetN = t["n"] as? Int; r.tetYear = t["year"] as? String ?? "" }
         r.art = o["art"] as? String ?? "w00"
         return r.lunarDay > 0 ? r : nil

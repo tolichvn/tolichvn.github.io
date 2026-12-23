@@ -135,12 +135,12 @@ enum WallRender {
                     draw("ÂM LỊCH", x: lc, y: yy + 26, font: font("bvp-600", 28), color: muted, kern: 4)
                     draw(String(d.lunarDay), x: lc, y: yy + 140, font: font("lora-700", 136), color: textC)
                     draw("Tháng " + d.lunarMonth + (d.leap ? " nhuận" : ""), x: lc, y: yy + 190, font: font("bvp-600", 36), color: textC)
-                    draw(d.godGood ? "NGÀY HOÀNG ĐẠO" : "NGÀY HẮC ĐẠO", x: rc2, y: yy + 26, font: font("bvp-700", 28), color: d.godGood ? green : red, kern: 4)
-                    draw(d.canChiDay, x: rc2, y: yy + 124, font: font("lora-700", 76), color: textC)
-                    draw("Tháng \(d.canChiMonth) · Năm \(d.canChiYear)", x: rc2, y: yy + 190, font: font("bvp-500", 30), color: muted)
+                    draw("HÔM NAY LÀ", x: rc2, y: yy + 26, font: font("bvp-600", 28), color: muted, kern: 4)
+                    draw(d.godGood ? "Ngày tốt" : "Ngày xấu", x: rc2, y: yy + 124, font: font("lora-700", 76), color: d.godGood ? green : red)
+                    draw((d.godGood ? "Hoàng đạo" : "Hắc đạo") + " · ngày " + d.canChiDay, x: rc2, y: yy + 190, font: font("bvp-500", 32), color: muted)
                 case "hours":
-                    draw("GIỜ HOÀNG ĐẠO", x: cx, y: yy + 26, font: font("bvp-600", 28), color: muted, kern: 4)
-                    draw(d.goodHours.joined(separator: "  ·  "), x: cx, y: yy + 80, font: font("bvp-700", 42), color: hourC)
+                    draw("GIỜ TỐT HÔM NAY", x: cx, y: yy + 26, font: font("bvp-600", 28), color: muted, kern: 4)
+                    draw(d.goodHours.replacingOccurrences(of: ", ", with: "  ·  "), x: cx, y: yy + 80, font: font("bvp-700", 42), color: hourC)
                 case "tet":
                     if let n = d.tetN {
                         draw(n == 0 ? "Hôm nay là mùng 1 Tết \(d.tetYear)" : "Còn \(n) ngày nữa đến Tết \(d.tetYear)", x: cx, y: yy + 28, font: font("bvp-700", 34), color: red)
