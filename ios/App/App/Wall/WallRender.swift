@@ -136,8 +136,8 @@ enum WallRender {
                     draw(String(d.lunarDay), x: lc, y: yy + 140, font: font("lora-700", 136), color: textC)
                     draw("Tháng " + d.lunarMonth + (d.leap ? " nhuận" : ""), x: lc, y: yy + 190, font: font("bvp-600", 36), color: textC)
                     draw("HÔM NAY LÀ", x: rc2, y: yy + 26, font: font("bvp-600", 28), color: muted, kern: 4)
-                    draw(d.godGood ? "Ngày tốt" : "Ngày xấu", x: rc2, y: yy + 124, font: font("lora-700", 76), color: d.godGood ? green : red)
-                    draw((d.godGood ? "Hoàng đạo" : "Hắc đạo") + " · ngày " + d.canChiDay, x: rc2, y: yy + 190, font: font("bvp-500", 32), color: muted)
+                    draw(d.dayWord, x: rc2, y: yy + 124, font: font("lora-700", 76), color: d.dayLevel >= 2 ? green : (d.dayLevel == 0 ? red : textC))
+                    draw(d.dayNote, x: rc2, y: yy + 190, font: font("bvp-600", 36), color: textC)
                 case "hours":
                     draw("GIỜ TỐT HÔM NAY", x: cx, y: yy + 26, font: font("bvp-600", 28), color: muted, kern: 4)
                     draw(d.goodHours.replacingOccurrences(of: ", ", with: "  ·  "), x: cx, y: yy + 80, font: font("bvp-700", 42), color: hourC)
