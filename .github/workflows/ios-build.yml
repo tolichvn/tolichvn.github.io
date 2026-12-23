@@ -1,0 +1,37 @@
+name: Build iPhone (được ios-release.yml gọi)
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build và đẩy lên App Store Connect
+        env:
+          ASC_KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ vars.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: bash ci/release.sh
+        continue-on-error: true
+      - name: Đẩy nhật ký lên nhánh ios-release-log
+        if: always()
+        run: |
+          mkdir -p out && cd out
+          echo "${GITHUB_SHA}" > SOURCE_SHA
+          git init -q && git checkout -q -b ios-release-log && git add -A
+          git -c user.name="build-bot" -c user.email="build-bot@users.noreply.github.com" commit -qm "iOS release ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-release-log

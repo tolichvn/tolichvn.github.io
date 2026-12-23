@@ -1,5 +1,7 @@
 name: Phát hành app iPhone lên TestFlight
 
+# GitHub hay thiếu máy Mac: chờ 15 phút không có máy là việc bị huỷ ("not acquired by Runner").
+# Vì vậy thử lần lượt nhiều lượt, đổi loại máy; lượt nào có máy chạy thì các lượt sau tự bỏ qua.
 on:
   push:
     branches: [ios-release]
@@ -9,27 +11,113 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    runs-on: macos-26
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - name: Build và đẩy lên App Store Connect
-        env:
-          ASC_KEY_ID: ${{ vars.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ vars.ASC_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-        run: bash ci/release.sh
-        continue-on-error: true
-      - name: Đẩy nhật ký lên nhánh ios-release-log
-        if: always()
-        run: |
-          mkdir -p out && cd out
-          echo "${GITHUB_SHA}" > SOURCE_SHA
-          git init -q && git checkout -q -b ios-release-log && git add -A
-          git -c user.name="build-bot" -c user.email="build-bot@users.noreply.github.com" commit -qm "iOS release ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-release-log
+  lan1:
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15-intel
+    secrets: inherit
+  lan2:
+    needs: lan1
+    if: always() && (needs.lan1.result == 'failure' || needs.lan1.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-26
+    secrets: inherit
+  lan3:
+    needs: lan2
+    if: always() && (needs.lan2.result == 'failure' || needs.lan2.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15
+    secrets: inherit
+  lan4:
+    needs: lan3
+    if: always() && (needs.lan3.result == 'failure' || needs.lan3.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15-intel
+    secrets: inherit
+  lan5:
+    needs: lan4
+    if: always() && (needs.lan4.result == 'failure' || needs.lan4.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-26
+    secrets: inherit
+  lan6:
+    needs: lan5
+    if: always() && (needs.lan5.result == 'failure' || needs.lan5.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15
+    secrets: inherit
+  lan7:
+    needs: lan6
+    if: always() && (needs.lan6.result == 'failure' || needs.lan6.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15-intel
+    secrets: inherit
+  lan8:
+    needs: lan7
+    if: always() && (needs.lan7.result == 'failure' || needs.lan7.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-26
+    secrets: inherit
+  lan9:
+    needs: lan8
+    if: always() && (needs.lan8.result == 'failure' || needs.lan8.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15
+    secrets: inherit
+  lan10:
+    needs: lan9
+    if: always() && (needs.lan9.result == 'failure' || needs.lan9.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15-intel
+    secrets: inherit
+  lan11:
+    needs: lan10
+    if: always() && (needs.lan10.result == 'failure' || needs.lan10.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-26
+    secrets: inherit
+  lan12:
+    needs: lan11
+    if: always() && (needs.lan11.result == 'failure' || needs.lan11.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15
+    secrets: inherit
+  lan13:
+    needs: lan12
+    if: always() && (needs.lan12.result == 'failure' || needs.lan12.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15-intel
+    secrets: inherit
+  lan14:
+    needs: lan13
+    if: always() && (needs.lan13.result == 'failure' || needs.lan13.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-26
+    secrets: inherit
+  lan15:
+    needs: lan14
+    if: always() && (needs.lan14.result == 'failure' || needs.lan14.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15
+    secrets: inherit
+  lan16:
+    needs: lan15
+    if: always() && (needs.lan15.result == 'failure' || needs.lan15.result == 'cancelled')
+    uses: ./.github/workflows/ios-build.yml
+    with:
+      runner: macos-15-intel
+    secrets: inherit
