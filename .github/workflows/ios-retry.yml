@@ -1,0 +1,33 @@
+name: Canh máy Mac cho bản iPhone
+
+# Chờ 15 phút không có máy Mac là GitHub huỷ việc ("not acquired by Runner"), chưa chạy bước nào.
+# Việc này ngồi canh lần phát hành cùng commit: hụt máy thì chạy lại, đã có máy thì thôi, dù kết quả ra sao.
+on:
+  push:
+    branches: [ios-release]
+
+permissions:
+  actions: write
+
+jobs:
+  canh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - run: |
+          sleep 20
+          id=$(gh api "repos/$R/actions/workflows/ios-release.yml/runs?head_sha=$GITHUB_SHA&event=push" -q '.workflow_runs[0].id')
+          [ -n "$id" ] || { echo "Không thấy lần phát hành"; exit 1; }
+          for i in $(seq 1 680); do
+            st=$(gh api "repos/$R/actions/runs/$id" -q '.status + " " + (.conclusion // "") + " " + (.run_attempt|tostring)') || { sleep 30; continue; }
+            if [ "${st%% *}" = completed ]; then
+              n=$(gh api "repos/$R/actions/runs/$id/jobs" -q '[.jobs[].steps[]?] | length')
+              echo "$(date +%H:%M) $st, số bước đã chạy: $n"
+              [ "$n" -gt 0 ] && exit 0
+              gh api -X POST "repos/$R/actions/runs/$id/rerun" > /dev/null && echo "Đã chạy lại"
+            fi
+            sleep 30
+          done
