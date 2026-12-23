@@ -1,0 +1,9 @@
+name: Thử máy chạy
+on:
+  push:
+    branches: [ci-probe]
+permissions: {}
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps: [{run: "echo ok"}]
