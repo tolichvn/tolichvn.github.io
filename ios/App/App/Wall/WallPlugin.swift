@@ -29,8 +29,11 @@ public class WallPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func openShortcuts(_ call: CAPPluginCall) {
+        // Chỉ mở app Phím tắt hoặc link phím tắt iCloud
+        let ready = call.getString("url") ?? ""
+        let target = ready.hasPrefix("https://www.icloud.com/shortcuts/") ? ready : "shortcuts://"
         DispatchQueue.main.async {
-            guard let u = URL(string: "shortcuts://") else { call.reject("bad url"); return }
+            guard let u = URL(string: target) else { call.reject("bad url"); return }
             UIApplication.shared.open(u, options: [:]) { ok in
                 if ok { call.resolve() } else { call.reject("Chưa mở được Phím tắt") }
             }
