@@ -9,7 +9,9 @@ public class WallPlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "Wall"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "preview", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "save", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "save", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openShortcuts", returnType: CAPPluginReturnPromise)
     ]
 
     @objc func preview(_ call: CAPPluginCall) {
@@ -18,6 +20,20 @@ public class WallPlugin: CAPPlugin, CAPBridgedPlugin {
             guard let r = await WallRender.make(pixel: CGSize(width: 660, height: (px.height * k).rounded())),
                   let data = r.image.jpegData(compressionQuality: 0.85) else { call.reject("Chưa tạo được hình"); return }
             call.resolve(["data": "data:image/jpeg;base64," + data.base64EncodedString(), "iso": r.iso])
+        }
+    }
+
+    /// Bản iOS đang chạy (cách cài khác nhau) và các lần Phím tắt đã lấy hình.
+    @objc func status(_ call: CAPPluginCall) {
+        call.resolve(["ios": ProcessInfo.processInfo.operatingSystemVersion.majorVersion, "runs": WallLog.all()])
+    }
+
+    @objc func openShortcuts(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard let u = URL(string: "shortcuts://") else { call.reject("bad url"); return }
+            UIApplication.shared.open(u, options: [:]) { ok in
+                if ok { call.resolve() } else { call.reject("Chưa mở được Phím tắt") }
+            }
         }
     }
 

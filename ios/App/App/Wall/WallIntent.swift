@@ -17,8 +17,16 @@ struct WallpaperIntent: AppIntent {
         guard let r = await WallRender.make(date: date), let data = r.image.pngData() else {
             throw WallError.failed
         }
+        WallLog.add()
         return .result(value: IntentFile(data: data, filename: "to-lich-\(r.iso).png", type: .png))
     }
+}
+
+/// Nhớ mười lần gần nhất Phím tắt lấy hình, để màn hướng dẫn báo hôm nay đã tự chạy hay chưa.
+enum WallLog {
+    private static let key = "wall_runs"
+    static func all() -> [Double] { UserDefaults.standard.array(forKey: key) as? [Double] ?? [] }
+    static func add() { UserDefaults.standard.set(Array((all() + [Date().timeIntervalSince1970]).suffix(10)), forKey: key) }
 }
 
 @available(iOS 16.0, *)
