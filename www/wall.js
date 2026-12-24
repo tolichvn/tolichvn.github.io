@@ -46,16 +46,16 @@
   function how(ios) {
     var n = ios >= 27;
     return '<ol class="wall-steps">' +
-      '<li><b>Tạo phím tắt.</b> Trong Phím tắt, bấm dấu <b>+</b>. Tìm <b>Tờ Lịch</b>, chọn <b>Hình nền tờ lịch hôm nay</b>. Tìm tiếp <b>Đặt ảnh hình nền</b> rồi thêm vào, chỉ giữ <b>Màn hình khoá</b>. Bấm mũi tên tròn ở cuối, tắt <b>Hiển thị xem trước</b>.</li>' +
+      '<li><b>Tạo phím tắt.</b> Trong Phím tắt, bấm dấu <b>+</b>. Tìm <b>Tờ Lịch</b>, chọn <b>Hình nền tờ lịch hôm nay</b>. Tìm tiếp <b>Đặt ảnh hình nền</b> rồi thêm vào, chỉ giữ <b>Màn hình khoá</b>. Bấm mũi tên tròn ở cuối, tắt cả <b>Hiển thị bản xem trước</b> và <b>Cắt xén đến chủ thể</b>.</li>' +
       '<li><b>Chạy thử một lần.</b> Bấm nút ▶. Máy hỏi gì thì chọn <b>Luôn cho phép</b>. Bỏ qua bước này thì ban đêm máy hỏi mà không ai bấm, hình sẽ không đổi.</li>' +
-      (n ? '<li><b>Hẹn giờ.</b> Mở lại phím tắt, bấm <b>Sửa</b>, vào <b>Tự động hoá</b>, thêm <b>Thời gian trong ngày</b>, đặt <b>00:00</b>, lặp lại <b>Hằng ngày</b>. Nhớ bật công tắc <b>Tự động hoá</b>. Nếu ở mục <b>Thông tin</b>, phần <b>Quyền riêng tư</b> có nút cho chạy khi máy khoá thì bật lên.</li>'
+      (n ? '<li><b>Hẹn giờ.</b> Mở lại phím tắt, bấm <b>Sửa</b>. Ở ô tìm kiếm, vào <b>Tự động hoá</b>, chọn <b>Thời gian trong ngày</b>. Bấm chữ <b>Thời gian</b>, vặn thành <b>00:00</b> (đang sẵn 00:00 thì vặn đi rồi vặn lại). Bấm mũi tên tròn bên cạnh, bật <b>Tự động hoá</b>, lặp lại <b>Hằng ngày</b>. Còn dòng “Định cấu hình Thời gian” là chưa hẹn được. Bấm <b>‹</b> để lưu.</li>'
          : '<li><b>Hẹn giờ.</b> Vào thẻ <b>Tự động hoá</b>, bấm dấu <b>+</b>, chọn <b>Thời gian trong ngày</b>. Đặt <b>00:00</b>, lặp lại <b>Hằng ngày</b>, chọn <b>Chạy ngay lập tức</b> (không thấy thì vuốt lên). Bấm <b>Tiếp</b>, chọn phím tắt vừa tạo.</li>') +
       '<li><b>Thử khi khoá máy.</b> Đặt giờ thành 2 phút nữa rồi khoá máy. Mở lại màn này, dòng ở trên báo đúng giờ đó là được. Xong đặt lại 00:00.</li>' +
       '</ol>' +
       '<p>Nên hẹn thêm một lần lúc <b>6 giờ sáng</b>: đêm lỡ hụt thì sáng vẫn đổi, thời tiết cũng mới hơn.</p>' +
       '<details><summary>Sáng ra vẫn là tờ hôm qua?</summary>' +
       '<p><b>Dòng ở trên báo hôm nay chưa lấy hình:</b> giờ hẹn chưa chạy. ' + (n ? 'Mở phím tắt, bấm <b>Sửa</b>, xem công tắc <b>Tự động hoá</b> đã bật và lặp lại <b>Hằng ngày</b> chưa.' : 'Vào thẻ <b>Tự động hoá</b>, bấm vào giờ hẹn, đổi <b>Chạy sau khi xác nhận</b> thành <b>Chạy ngay lập tức</b>.') + '</p>' +
-      '<p><b>Dòng ở trên báo đã lấy hình mà màn hình khoá vẫn cũ:</b> bước đặt hình nền bị kẹt. Bấm ▶ chạy tay một lần, chọn <b>Luôn cho phép</b>, và tắt <b>Hiển thị xem trước</b>. Màn hình khoá đang dùng cũng phải là loại hình nền từ ảnh, không phải màu hay biểu tượng.</p></details>';
+      '<p><b>Dòng ở trên báo đã lấy hình mà màn hình khoá vẫn cũ:</b> bước đặt hình nền bị kẹt. Bấm ▶ chạy tay một lần, chọn <b>Luôn cho phép</b>, và tắt <b>Hiển thị bản xem trước</b>. Màn hình khoá đang dùng cũng phải là loại hình nền từ ảnh, không phải màu hay biểu tượng.</p></details>';
   }
   /* Giờ Việt Nam, như tấm hình */
   function vn(ms) { var d = new Date(ms + 7 * 36e5), z = function (n) { return (n < 10 ? "0" : "") + n; }; return { day: d.getUTCDate() + "/" + (d.getUTCMonth() + 1) + "/" + d.getUTCFullYear(), hm: z(d.getUTCHours()) + ":" + z(d.getUTCMinutes()) }; }
